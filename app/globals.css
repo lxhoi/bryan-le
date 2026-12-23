@@ -38,20 +38,24 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 
 /* Round cursor, see components/Cursor.tsx */
 [data-cursor] *:not(input, textarea) { cursor: none; }
-.cursor { position: fixed; z-index: 40; top: 0; left: 0; pointer-events: none; opacity: 0; }
-.cursor[data-on] { opacity: 1; }
-.cursor::before {
+.cursor { display: contents; }
+.cursor > * { position: fixed; z-index: 40; top: 0; left: 0; translate: var(--x) var(--y); pointer-events: none; opacity: 0; }
+.cursor[data-on] .cursor-dot { opacity: 1; }
+.cursor-dot::before {
   content: ""; position: absolute; width: 40px; height: 40px; margin: -20px; border-radius: 50%;
   background: var(--primary); box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--ink);
   transform: scale(0.35); transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s;
 }
-.cursor[data-over]::before { transform: none; background: color-mix(in srgb, var(--primary) 35%, transparent); box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--ink); }
-.cursor-label {
-  position: absolute; left: 32px; top: 0; white-space: nowrap; color: var(--primary); opacity: 0; transform: translate(-8px, -50%);
-  transition: opacity 0.2s, transform 0.25s var(--ease);
+.cursor[data-over] .cursor-dot::before { transform: none; background: color-mix(in srgb, var(--primary) 35%, transparent); box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--ink); }
+/* White in difference mode inverts whatever is underneath. This only works while no parent
+   makes its own layer, which is why .cursor itself has no position or opacity. */
+.cursor .cursor-label {
+  white-space: nowrap; color: #fff; mix-blend-mode: difference;
+  transform: translate(24px, -50%); transition: opacity 0.2s, transform 0.25s var(--ease);
 }
-.cursor[data-flip] .cursor-label { left: auto; right: 32px; transform: translate(8px, -50%); }
-.cursor[data-project] .cursor-label { opacity: 1; transform: translate(0, -50%); }
+.cursor[data-flip] .cursor-label { transform: translate(calc(-100% - 32px), -50%); }
+.cursor[data-on][data-project] .cursor-label { opacity: 1; transform: translate(32px, -50%); }
+.cursor[data-on][data-project][data-flip] .cursor-label { transform: translate(calc(-100% - 32px), -50%); }
 
 /* Frame: header, side navigation, content */
 .shell[data-asking] { --ask: 380px; }

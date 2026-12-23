@@ -14,11 +14,11 @@ const LABEL_ROOM = 180;
 /** Round pointer for mouse users. Touch screens and text fields keep the system one. */
 export function Cursor() {
   const path = usePathname();
-  const dot = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const refresh = useRef<() => void>(undefined);
 
   useEffect(() => {
-    const el = dot.current;
+    const el = box.current;
     if (!el) return;
     const root = document.documentElement;
     let at: { x: number; y: number } | undefined;
@@ -36,7 +36,8 @@ export function Cursor() {
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return hide();
       at = { x: e.clientX, y: e.clientY };
-      el.style.translate = `${at.x}px ${at.y}px`;
+      el.style.setProperty("--x", `${at.x}px`);
+      el.style.setProperty("--y", `${at.y}px`);
       el.toggleAttribute("data-flip", at.x > window.innerWidth - LABEL_ROOM);
       root.dataset.cursor = "round";
       show(e.target instanceof Element ? e.target : null);
@@ -59,7 +60,8 @@ export function Cursor() {
   useEffect(() => refresh.current?.(), [path]);
 
   return (
-    <div ref={dot} className="cursor" aria-hidden="true">
+    <div ref={box} className="cursor" aria-hidden="true">
+      <span className="cursor-dot" />
       <span className="cursor-label"><T text={l("View project", "Xem dự án")} /></span>
     </div>
   );
