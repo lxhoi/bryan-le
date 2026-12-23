@@ -145,26 +145,6 @@ export const projects: Project[] = [
   project({ slug: "project-eight", title: l("Project Eight", "Dự án tám"), status: l("Shipped 2023", "Ra mắt 2023"), art: "steps", ratio: 16 / 9 }),
 ];
 
-export type Play = {
-  title: Text;
-  note: Text;
-  category: Text;
-  art: Art;
-  image?: string;
-  ratio: number;
-};
-
-export const play: Play[] = [
-  { title: l("Experiment one", "Thử nghiệm một"), note: l("Side project", "Dự án cá nhân"), category: "Code", art: "curve", ratio: 3 / 4 },
-  { title: l("Experiment two", "Thử nghiệm hai"), note: "Hackathon", category: "Hackathon", art: "dots", ratio: 16 / 9 },
-  { title: l("Experiment three", "Thử nghiệm ba"), note: l("Concept", "Ý tưởng"), category: l("Design concept", "Ý tưởng thiết kế"), art: "sun", ratio: 1 },
-  { title: l("Experiment four", "Thử nghiệm bốn"), note: "Hackathon", category: "Hackathon", art: "steps", ratio: 4 / 3 },
-  { title: l("Experiment five", "Thử nghiệm năm"), note: l("Concept", "Ý tưởng"), category: l("Design concept", "Ý tưởng thiết kế"), art: "orbit", ratio: 1 },
-  { title: l("Experiment six", "Thử nghiệm sáu"), note: l("Side project", "Dự án cá nhân"), category: "Code", art: "waves", ratio: 4 / 3 },
-  { title: l("Experiment seven", "Thử nghiệm bảy"), note: l("Concept", "Ý tưởng"), category: l("Design concept", "Ý tưởng thiết kế"), art: "tiles", ratio: 4 / 5 },
-  { title: l("Experiment eight", "Thử nghiệm tám"), note: l("Side project", "Dự án cá nhân"), category: "Code", art: "bars", ratio: 16 / 9 },
-];
-
 export type Note = { text: Text; from: Text };
 
 export const notes: Note[] = [

@@ -10,7 +10,6 @@ import { LangSwitch, useText } from "./Lang";
 
 const links = [
   { href: "/", label: l("Work", "Dự án") },
-  { href: "/fun/", label: l("Fun", "Vui") },
   { href: "/notes/", label: l("Notes", "Ghi chú") },
   { href: "/about/", label: l("About", "Về tôi") },
 ];

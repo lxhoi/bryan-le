@@ -17,7 +17,7 @@ npm run build    # static site in /out
 - **Words, projects, links:** everything is in `content/site.ts`. The current content is placeholder text.
 - **Languages:** words are written in pairs, `l("English", "Tiếng Việt")`. The VI / EN button switches between them and remembers the choice.
 - **Contact:** set `email` and `phone` under `site`; the email, phone, Zalo and WhatsApp links use them.
-- **Pictures:** put files in `public/` and set `image` on the project, experiment or photo. Until then a drawn cover is shown.
+- **Pictures:** put files in `public/` and set `image` on the project or photo. Until then a drawn cover is shown.
 - **Logo:** `public/brand/` holds the wordmark (gold and white) and the mark. `app/icon.svg` is the favicon and `app/opengraph-image.png` is the picture shown when the link is shared.
 - **Colours and fonts:** the variables at the top of `app/globals.css`. The primary colour is `--primary: #d6a653`. Text uses the darker `--primary-text`, because the primary is too light to read at small sizes.
 
@@ -27,7 +27,6 @@ npm run build    # static site in /out
 | --- | --- |
 | `/` | Work, a two-column project grid |
 | `/projects/[slug]/` | Case study with a table of contents |
-| `/fun/` | Experiments, with a category filter |
 | `/notes/` | Note wall. Visitor notes are saved in their own browser only |
 | `/about/` | Bio, experience and photos |
 

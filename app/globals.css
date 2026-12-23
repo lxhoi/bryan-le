@@ -102,14 +102,9 @@ main { padding: var(--start) calc(var(--gutter) + var(--ask)) 0 var(--side); tra
 .card-line span { color: var(--ink-3); }
 .card-line p { color: var(--ink-2); }
 
-/* Fun, notes and photos */
+/* Notes and photos */
 .masonry { columns: 4; column-gap: 16px; animation: arrive 0.6s var(--ease) both; }
 .masonry li { break-inside: avoid; padding-bottom: 20px; }
-.masonry h2 { margin-top: 8px; line-height: 1.4; }
-.masonry li > p { color: var(--ink-2); line-height: 1.4; }
-.filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 20px; color: var(--ink-3); }
-.filters button { padding: 4px 8px; }
-.filters button[aria-pressed="true"] { background: var(--primary); color: var(--ink); }
 
 .notes li { padding-bottom: 16px; }
 .note { display: flex; flex-direction: column; min-height: 148px; padding: 16px; background: var(--panel); border: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -169,7 +164,7 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 
 @media (hover: hover) {
   .top-name:hover .logo { background-color: var(--primary); }
-  .top a:not(.top-name):hover, .side a:hover, .foot a:hover, .filters button:hover, .note-new:hover, .ask-open:hover, .lang:hover { color: var(--ink); }
+  .top a:not(.top-name):hover, .side a:hover, .foot a:hover, .note-new:hover, .ask-open:hover, .lang:hover { color: var(--ink); }
   .side a[aria-current]:hover { color: var(--primary-text); }
   .note-new:hover { border-color: var(--primary-text); }
   .card:hover .art svg, .card:hover .art img { transform: scale(1.03); }
