@@ -5,6 +5,7 @@ import { Art } from "@/components/Art";
 import { Contents } from "@/components/Contents";
 import { Footer } from "@/components/Footer";
 import { T } from "@/components/Lang";
+import { Shot } from "@/components/Shot";
 import { projects } from "@/content/site";
 import { en, l } from "@/content/text";
 
@@ -51,9 +52,21 @@ export default async function CaseStudy({ params }: Props) {
             <p className="study-label"><T text={s.label} /></p>
             <h2 className="serif"><T text={s.title} /></h2>
             {s.body.map((b) => <p key={en(b)}><T text={b} /></p>)}
+            {s.compare && (
+              <table className="compare">
+                <thead>
+                  <tr><td /><th scope="col"><T text={s.compare.before} /></th><th scope="col"><T text={s.compare.after} /></th></tr>
+                </thead>
+                <tbody>
+                  {s.compare.rows.map((row) => (
+                    <tr key={en(row.label)}><th scope="row"><T text={row.label} /></th><td><T text={row.before} /></td><td><T text={row.after} /></td></tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
             {s.figure && (
               <figure>
-                <Art name={s.figure.art} image={s.figure.image} ratio={16 / 9} />
+                {s.figure.image ? <Shot {...s.figure} /> : <Art name={s.figure.art ?? "steps"} ratio={16 / 9} />}
                 <figcaption><T text={s.figure.caption} /></figcaption>
               </figure>
             )}

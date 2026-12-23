@@ -1,22 +1,38 @@
 // All the words and pictures on the site live in this file.
-// Everything below is placeholder content: replace it with your own.
+// Everything below is placeholder content, except peopleDesk (see peopledesk.ts): replace it with your own.
 //
 // Words come in pairs: l("English", "Tiếng Việt"). A plain "string" shows in both languages.
 //
 // To use a real picture, put it in /public (for example /public/work/one.jpg)
 // and set `image: "/work/one.jpg"`. Without `image`, the drawn `art` is shown.
 
+import { peopledesk } from "./peopledesk";
 import { l, type Text } from "./text";
 
 export type Art =
   | "sun" | "orbit" | "bars" | "dots" | "tiles" | "waves" | "curve" | "steps";
+
+export type Figure = {
+  caption: Text;
+  /** A drawn placeholder, used until there is an `image`. */
+  art?: Art;
+  image?: string;
+  /** For a GIF: the picture shown to people who ask for less motion. */
+  still?: string;
+  /** Shape of `image` as width / height. */
+  ratio?: number;
+  /** What `image` shows, for people who can't see it. */
+  alt?: Text;
+};
 
 export type Section = {
   id: string;
   label: Text;
   title: Text;
   body: Text[];
-  figure?: { art: Art; image?: string; caption: Text };
+  figure?: Figure;
+  /** A before and after table. */
+  compare?: { before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
   child?: boolean;
 };
 
@@ -135,7 +151,7 @@ const project = (
 
 // Cards fill the two columns in turn: left, right, left, right.
 export const projects: Project[] = [
-  project({ slug: "project-one", title: l("Project One", "Dự án một"), status: l("Shipped 2026", "Ra mắt 2026"), art: "sun", ratio: 16 / 9 }),
+  peopledesk,
   project({ slug: "project-two", title: l("Project Two", "Dự án hai"), status: l("Shipped 2026", "Ra mắt 2026"), art: "orbit", ratio: 5 / 4 }),
   project({ slug: "project-three", title: l("Project Three", "Dự án ba"), status: l("Contract 2025", "Hợp đồng 2025"), art: "tiles", ratio: 13 / 9 }),
   project({ slug: "project-four", title: l("Project Four", "Dự án bốn"), status: l("Shipped 2025", "Ra mắt 2025"), art: "waves", ratio: 16 / 9 }),
