@@ -23,6 +23,7 @@
 html { scroll-behavior: smooth; background: var(--paper); -webkit-text-size-adjust: 100%; }
 body { font: 400 16.5px/1.5 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
+a, button, .card-line *, .lang span, .study-next span, .ask-body li span { transition: color 0.3s ease; }
 button, input, textarea { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; }
 button { cursor: pointer; }
 ul { list-style: none; }
@@ -171,11 +172,11 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 
 @media (hover: hover) {
   .top-name:hover .logo { background-color: var(--primary); }
-  .top a:not(.top-name):hover, .side a:hover, .foot a:hover, .note-new:hover, .ask-open:hover, .lang:hover { color: var(--ink); }
-  .side a[aria-current]:hover { color: var(--primary-text); }
+  /* Any words you can press turn gold. Skipped: buttons that are already gold, and cards, where only the title line changes. */
+  :is(a, button):not(.primary, .skip, .card):hover, :is(a, button):not(.primary, .skip, .card):hover *,
+  .card-line:hover, .card-line:hover * { color: var(--primary); }
   .note-new:hover { border-color: var(--primary-text); }
   .card:hover .art svg, .card:hover .art img { transform: scale(1.03); }
-  .ask-body li button:hover { color: var(--primary-text); }
 }
 
 @container (min-width: 1200px) { .masonry { columns: 5; } }
