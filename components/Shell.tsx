@@ -45,10 +45,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <>
           <header className="top">
             <Link className="top-name" href="/">
-              <picture>
-                <source media="(max-width: 760px)" srcSet="/brand/mark.svg" width="398" height="328" />
-                <img src="/brand/logo-main.svg" alt={site.name} width="2456" height="328" />
-              </picture>
+              <span className="logo" role="img" aria-label={site.name} />
             </Link>
             <p className="top-tagline">{t(site.tagline)}</p>
           </header>
