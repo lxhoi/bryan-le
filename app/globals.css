@@ -44,8 +44,9 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 .cursor-dot::before {
   content: ""; position: absolute; width: 40px; height: 40px; margin: -20px; border-radius: 50%;
   background: var(--primary); box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--ink);
-  transform: scale(0.35); transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s;
+  transform: scale(0.35); transition: 0.2s var(--ease); transition-property: transform, background, box-shadow, width, height, margin, border-radius;
 }
+.cursor[data-text] .cursor-dot::before { width: 2px; height: 26px; margin: -13px -1px; border-radius: 2px; box-shadow: 0 0 0 1px var(--ink); transform: none; }
 .cursor[data-over] .cursor-dot::before { transform: none; background: color-mix(in srgb, var(--primary) 35%, transparent); box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--ink); }
 /* White in difference mode inverts whatever is underneath. This only works while no parent
    makes its own layer, which is why .cursor itself has no position or opacity. */
