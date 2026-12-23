@@ -58,7 +58,7 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 .top-tagline { position: absolute; top: 0; left: calc(var(--side) - var(--gutter)); white-space: nowrap; }
 .top-name { display: block; }
 /* The logo file is used as a stencil, so it always takes the text colour around it. */
-.logo { display: block; height: 20px; aspect-ratio: 2456 / 328; background: currentColor; mask: url("/brand/logo-main.svg") center / contain no-repeat; }
+.logo { display: block; height: 20px; aspect-ratio: 2456 / 328; background: currentColor; mask: url("/brand/logo-main.svg") center / contain no-repeat; transition: background-color 0.5s ease; }
 .crumbs { display: flex; gap: 8px; }
 .crumbs-here { color: var(--ink); }
 .side { position: fixed; z-index: 6; top: var(--start); left: var(--gutter); display: flex; flex-direction: column; align-items: flex-start; color: var(--ink-3); }
@@ -168,7 +168,8 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .ask-mail a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 @media (hover: hover) {
-  .top a:hover, .side a:hover, .foot a:hover, .filters button:hover, .note-new:hover, .ask-open:hover, .lang:hover { color: var(--ink); }
+  .top-name:hover .logo { background-color: var(--primary); }
+  .top a:not(.top-name):hover, .side a:hover, .foot a:hover, .filters button:hover, .note-new:hover, .ask-open:hover, .lang:hover { color: var(--ink); }
   .side a[aria-current]:hover { color: var(--primary-text); }
   .note-new:hover { border-color: var(--primary-text); }
   .card:hover .art svg, .card:hover .art img { transform: scale(1.03); }
