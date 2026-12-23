@@ -3,7 +3,7 @@
   /* The primary is too light to read as small text on the page background,
      so words use this darker shade of it. */
   --primary-text: #85601c;
-  --paper: #f4f3f1;
+  --paper: #fff;
   --panel: #ebe9e5;
   --ink: #22303a;
   --ink-2: #56616a;
@@ -34,12 +34,6 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 6px 12px; background: var(--primary); transform: translateY(-60px); }
 .skip:focus { transform: none; }
-
-/* Paper grain over the whole page */
-.shell::after {
-  content: ""; position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: 0.2; mix-blend-mode: multiply;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .9 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* Round cursor, see components/Cursor.tsx */
 [data-cursor] *:not(input, textarea) { cursor: none; }
