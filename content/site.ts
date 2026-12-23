@@ -56,7 +56,7 @@ export const site = {
 // Shown at the bottom of every page and in the question panel.
 export const contacts: { label: Text; url: string }[] = [
   { label: "Email", url: `mailto:${site.email}` },
-  { label: "+84 812 914 786", url: `tel:+${site.phone}` },
+  { label: "Phone", url: `tel:+${site.phone}` },
   { label: "Zalo", url: `https://zalo.me/${site.phone}` },
   { label: "WhatsApp", url: `https://wa.me/${site.phone}` },
 ];
