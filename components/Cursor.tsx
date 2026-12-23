@@ -1,40 +1,66 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { l } from "@/content/text";
+import { T } from "./Lang";
 
 const PRESSABLE = "a, button, summary, label, [role='button']";
 const TYPABLE = "input, textarea";
+const PROJECT = ".card .art";
+/** Space the label needs beside the pointer before it moves to the other side. */
+const LABEL_ROOM = 180;
 
 /** Round pointer for mouse users. Touch screens and text fields keep the system one. */
 export function Cursor() {
+  const path = usePathname();
   const dot = useRef<HTMLDivElement>(null);
+  const refresh = useRef<() => void>(undefined);
 
   useEffect(() => {
     const el = dot.current;
     if (!el) return;
     const root = document.documentElement;
+    let at: { x: number; y: number } | undefined;
 
+    const show = (target: Element | null) => {
+      el.toggleAttribute("data-on", !target?.closest(TYPABLE));
+      el.toggleAttribute("data-over", !!target?.closest(PRESSABLE));
+      el.toggleAttribute("data-project", !!target?.closest(PROJECT));
+    };
     const hide = () => {
-      delete el.dataset.on;
+      at = undefined;
+      el.removeAttribute("data-on");
       delete root.dataset.cursor;
     };
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return hide();
-      const target = e.target instanceof Element ? e.target : null;
-      el.style.translate = `${e.clientX}px ${e.clientY}px`;
+      at = { x: e.clientX, y: e.clientY };
+      el.style.translate = `${at.x}px ${at.y}px`;
+      el.toggleAttribute("data-flip", at.x > window.innerWidth - LABEL_ROOM);
       root.dataset.cursor = "round";
-      el.toggleAttribute("data-on", !target?.closest(TYPABLE));
-      el.toggleAttribute("data-over", !!target?.closest(PRESSABLE));
+      show(e.target instanceof Element ? e.target : null);
     };
+    // The page can change under a still pointer, by scrolling or opening a link.
+    refresh.current = () => at && show(document.elementFromPoint(at.x, at.y));
+    const onScroll = () => refresh.current?.();
 
     window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     root.addEventListener("pointerleave", hide);
     return () => {
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", onScroll);
       root.removeEventListener("pointerleave", hide);
       hide();
     };
   }, []);
 
-  return <div ref={dot} className="cursor" aria-hidden="true" />;
+  useEffect(() => refresh.current?.(), [path]);
+
+  return (
+    <div ref={dot} className="cursor" aria-hidden="true">
+      <span className="cursor-label"><T text={l("View project", "Xem dự án")} /></span>
+    </div>
+  );
 }
