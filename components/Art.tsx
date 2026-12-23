@@ -1,6 +1,6 @@
 import type { Art as ArtName } from "@/content/site";
 
-const gold = "#D6A653";
+const gold = "#D7B67D";
 const deep = "#22303A";
 const bone = "#EAE4D6";
 const mist = "#B7C7CC";

@@ -16,4 +16,4 @@
 ## Nội dung và giao diện
 
 - Chữ, dự án và link liên hệ nằm trong `content/site.ts`. Viết chữ theo cặp `l("English", "Tiếng Việt")` để nút VI / EN hoạt động.
-- Màu và cỡ chữ nằm trong `app/globals.css`. Màu chính là `#D6A653`, nền trang là trắng.
+- Màu và cỡ chữ nằm trong `app/globals.css`. Màu chính là `#D7B67D`, nền trang là trắng.

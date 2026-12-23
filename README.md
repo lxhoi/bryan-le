@@ -19,7 +19,7 @@ npm run build    # static site in /out
 - **Contact:** set `email` and `phone` under `site`; the email, phone, Zalo and WhatsApp links use them.
 - **Pictures:** put files in `public/` and set `image` on the project or photo. Until then a drawn cover is shown.
 - **Logo:** `public/brand/` holds the wordmark (gold and white) and the mark. `app/icon.svg` is the favicon and `app/opengraph-image.png` is the picture shown when the link is shared.
-- **Colours and fonts:** the variables at the top of `app/globals.css`. The primary colour is `--primary: #d6a653`. Text uses the darker `--primary-text`, because the primary is too light to read at small sizes.
+- **Colours and fonts:** the variables at the top of `app/globals.css`. The primary colour is `--primary: #d7b67d`. Text uses the darker `--primary-text`, because the primary is too light to read at small sizes.
 
 ## Pages
 

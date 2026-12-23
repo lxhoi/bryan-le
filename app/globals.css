@@ -1,5 +1,5 @@
 :root {
-  --primary: #d6a653;
+  --primary: #d7b67d;
   /* The primary is too light to read as small text on the page background,
      so words use this darker shade of it. */
   --primary-text: #85601c;
@@ -44,7 +44,7 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
   background: var(--primary); box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--ink);
   transform: scale(0.35); transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s;
 }
-.cursor[data-over]::before { transform: none; background: rgb(214 166 83 / 0.35); box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--ink); }
+.cursor[data-over]::before { transform: none; background: color-mix(in srgb, var(--primary) 35%, transparent); box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--ink); }
 
 /* Frame: header, side navigation, content */
 .shell[data-asking] { --ask: 380px; }
