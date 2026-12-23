@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Art } from "@/components/Art";
 import { Footer } from "@/components/Footer";
+import { T } from "@/components/Lang";
 import { projects, site, type Project } from "@/content/site";
 
 function Card({ project: p, order }: { project: Project; order: number }) {
@@ -8,9 +9,9 @@ function Card({ project: p, order }: { project: Project; order: number }) {
     <>
       <Art name={p.art} image={p.image} ratio={p.ratio} />
       <div className="card-line">
-        <h2>{p.title}</h2>
+        <h2><T text={p.title} /></h2>
         <span aria-hidden="true">/</span>
-        <p>{p.status}</p>
+        <p><T text={p.status} /></p>
       </div>
     </>
   );
@@ -25,7 +26,7 @@ function Card({ project: p, order }: { project: Project; order: number }) {
 export default function Work() {
   return (
     <div className="page">
-      <h1 className="sr">{site.name}, {site.tagline}</h1>
+      <h1 className="sr">{site.name}, <T text={site.tagline} /></h1>
       <div className="work">
         {[0, 1].map((col) => (
           <div key={col} className="work-col">

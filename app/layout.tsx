@@ -5,11 +5,12 @@ import "./globals.css";
 import { Cursor } from "@/components/Cursor";
 import { Shell } from "@/components/Shell";
 import { site } from "@/content/site";
+import { en } from "@/content/text";
 
 export const metadata: Metadata = {
   metadataBase: site.url ? new URL(site.url) : undefined,
-  title: { default: `${site.name} | ${site.tagline}`, template: `%s | ${site.name}` },
-  description: site.description,
+  title: { default: `${site.name} | ${en(site.tagline)}`, template: `%s | ${site.name}` },
+  description: en(site.description),
 };
 
 export const viewport: Viewport = { themeColor: "#FFFFFF" };

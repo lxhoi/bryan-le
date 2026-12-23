@@ -1,27 +1,15 @@
-"use client";
-
-import { useState } from "react";
-import { site } from "@/content/site";
+import { contacts, site } from "@/content/site";
+import { en } from "@/content/text";
+import { T } from "./Lang";
 
 export function Footer() {
-  const [label, setLabel] = useState("Email");
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(site.email);
-      setLabel("Email copied");
-      setTimeout(() => setLabel("Email"), 2000);
-    } catch {
-      window.location.href = `mailto:${site.email}`;
-    }
-  };
-
   return (
     <footer className="foot">
       <span>© {site.name}</span>
-      <button onClick={copy} aria-live="polite">{label}</button>
-      {site.socials.filter((s) => s.url).map((s) => (
-        <a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
+      {[...contacts, ...site.socials].filter((c) => c.url).map((c) => (
+        <a key={en(c.label)} href={c.url} {...(c.url.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>
+          <T text={c.label} />
+        </a>
       ))}
     </footer>
   );

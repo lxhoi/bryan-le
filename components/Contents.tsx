@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from "react";
 import type { Section } from "@/content/site";
+import { l } from "@/content/text";
+import { useText } from "./Lang";
 
 export function Contents({ sections }: { sections: Pick<Section, "id" | "label" | "child">[] }) {
+  const t = useText();
   const [active, setActive] = useState<string | undefined>(sections[0]?.id);
 
   useEffect(() => {
@@ -21,10 +24,10 @@ export function Contents({ sections }: { sections: Pick<Section, "id" | "label" 
   }, [sections]);
 
   return (
-    <nav className="side side-contents" aria-label="On this page">
+    <nav className="side side-contents" aria-label={t(l("On this page", "Trong trang này"))}>
       {sections.map((s) => (
         <a key={s.id} href={`#${s.id}`} data-child={s.child || undefined} aria-current={s.id === active ? "location" : undefined}>
-          {s.label}
+          {t(s.label)}
         </a>
       ))}
     </nav>

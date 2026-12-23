@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { Art } from "@/components/Art";
 import { Contents } from "@/components/Contents";
 import { Footer } from "@/components/Footer";
+import { T } from "@/components/Lang";
 import { projects } from "@/content/site";
+import { en, l } from "@/content/text";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,7 +19,7 @@ export const generateStaticParams = () => studies.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = studies.find((x) => x.slug === slug);
-  return { title: p?.title, description: p?.summary };
+  return { title: p && en(p.title), description: p && en(p.summary) };
 }
 
 export default async function CaseStudy({ params }: Props) {
@@ -30,37 +32,37 @@ export default async function CaseStudy({ params }: Props) {
   return (
     <>
       <header className="top crumbs">
-        <Link href="/">← Work</Link>
+        <Link href="/">← <T text={l("Work", "Dự án")} /></Link>
         <span aria-hidden="true">/</span>
-        <span className="crumbs-here">{p.title}</span>
+        <span className="crumbs-here"><T text={p.title} /></span>
       </header>
       <Contents sections={p.sections.map(({ id, label, child }) => ({ id, label, child }))} />
       <article className="page study">
         <Art name={p.art} image={p.image} ratio={4 / 3} />
-        <h1 className="serif">{p.title}</h1>
-        <p className="study-summary">{p.summary}</p>
+        <h1 className="serif"><T text={p.title} /></h1>
+        <p className="study-summary"><T text={p.summary} /></p>
         <dl className="study-meta">
           {p.meta.map((m) => (
-            <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>
+            <div key={en(m.label)}><dt><T text={m.label} /></dt><dd><T text={m.value} /></dd></div>
           ))}
         </dl>
         {p.sections.map((s) => (
           <section key={s.id} id={s.id}>
-            <p className="study-label">{s.label}</p>
-            <h2 className="serif">{s.title}</h2>
-            {s.body.map((b) => <p key={b}>{b}</p>)}
+            <p className="study-label"><T text={s.label} /></p>
+            <h2 className="serif"><T text={s.title} /></h2>
+            {s.body.map((b) => <p key={en(b)}><T text={b} /></p>)}
             {s.figure && (
               <figure>
                 <Art name={s.figure.art} image={s.figure.image} ratio={16 / 9} />
-                <figcaption>{s.figure.caption}</figcaption>
+                <figcaption><T text={s.figure.caption} /></figcaption>
               </figure>
             )}
           </section>
         ))}
         {next !== p && (
           <Link className="study-next" href={`/projects/${next.slug}/`}>
-            <span>Next project</span>
-            <span className="serif">{next.title} →</span>
+            <span><T text={l("Next project", "Dự án tiếp theo")} /></span>
+            <span className="serif"><T text={next.title} /> →</span>
           </Link>
         )}
         <Footer />

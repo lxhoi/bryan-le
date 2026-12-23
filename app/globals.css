@@ -74,6 +74,11 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
   position: fixed; z-index: 6; top: 14px; right: calc(var(--gutter) - 12px + var(--ask)); width: 44px; height: 44px;
   display: grid; place-items: center; color: var(--ink-3); transition: right 0.45s var(--ease), color 0.2s;
 }
+.lang {
+  position: fixed; z-index: 6; top: 14px; right: calc(var(--gutter) + 32px + var(--ask)); height: 44px; padding: 0 8px;
+  display: flex; align-items: center; gap: 8px; color: var(--ink-3); transition: right 0.45s var(--ease), color 0.2s;
+}
+.lang [data-active] { color: var(--primary-text); font-weight: 600; }
 .ask-open svg { transition: transform 0.6s var(--ease); }
 .ask-open[aria-expanded="true"] { color: var(--primary-text); }
 .ask-open[aria-expanded="true"] svg { transform: rotate(90deg); }
@@ -157,10 +162,12 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .ask-body li button { padding: 8px 0; text-align: left; }
 .ask-body li span { color: var(--primary-text); }
 .ask-mail { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-2); }
+.ask-mail { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.ask-mail p { width: 100%; }
 .ask-mail a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 @media (hover: hover) {
-  .top a:hover, .side a:hover, .foot a:hover, .foot button:hover, .filters button:hover, .note-new:hover, .ask-open:hover { color: var(--ink); }
+  .top a:hover, .side a:hover, .foot a:hover, .filters button:hover, .note-new:hover, .ask-open:hover, .lang:hover { color: var(--ink); }
   .side a[aria-current]:hover { color: var(--primary-text); }
   .note-new:hover { border-color: var(--primary-text); }
   .card:hover .art svg, .card:hover .art img { transform: scale(1.03); }
@@ -184,7 +191,8 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
   .top:not(.crumbs) { top: 23px; }
   .top-name img { height: 26px; }
   .side { top: 14px; left: 56px; flex-direction: row; gap: 4px; }
-  .side a { padding: 10px 8px; }
+  .side a { padding: 10px 6px; white-space: nowrap; }
+  .lang [data-active] { display: none; }
   .side a::before { display: none; }
   .ask { width: 100%; border: 0; }
   .work { display: flex; flex-direction: column; gap: 28px; }
