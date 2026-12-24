@@ -74,14 +74,14 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 .crumbs { display: flex; gap: 8px; }
 .crumbs-here { color: var(--ink); }
 .side { position: fixed; z-index: 6; top: var(--start); left: var(--gutter); display: flex; flex-direction: column; align-items: flex-start; color: var(--ink-3); }
-.side a { position: relative; padding: 2px 0; }
+/* Every row starts at the logo's left edge; the current one moves over to make room for its dot. */
+.side a { position: relative; padding: 2px 0; transition: color 0.3s ease, padding 0.3s var(--ease); }
 .side a[data-child] { margin-left: 12px; }
 .side a::before {
-  content: ""; position: absolute; left: -13px; top: calc(50% - 3px); width: 6px; height: 6px;
+  content: ""; position: absolute; left: 0; top: calc(50% - 3px); width: 6px; height: 6px;
   border-radius: 50%; background: var(--primary); transform: scale(0); transition: transform 0.3s var(--ease);
 }
-.side a[data-child]::before { left: -25px; }
-.side a[aria-current] { color: var(--primary-text); }
+.side a[aria-current] { padding-left: 14px; color: var(--primary-text); }
 .side a[aria-current]::before { transform: none; }
 .ask-open {
   position: fixed; z-index: 6; top: 14px; right: calc(var(--gutter) - 12px + var(--ask)); width: 44px; height: 44px;
@@ -97,7 +97,7 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 .ask-open[aria-expanded="true"] svg { transform: rotate(90deg); }
 
 main { padding: var(--start) calc(var(--gutter) + var(--ask)) 0 var(--side); transition: padding 0.45s var(--ease); }
-.page { max-width: 1600px; min-height: calc(100vh - var(--start)); display: flex; flex-direction: column; container-type: inline-size; }
+.page { max-width: 1272px; min-height: calc(100vh - var(--start)); display: flex; flex-direction: column; container-type: inline-size; }
 .foot { margin-top: auto; padding: 96px 0 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--ink-3); }
 
 /* Artwork */
@@ -211,6 +211,7 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
   .side { top: 14px; left: 56px; flex-direction: row; gap: 4px; }
   .side a { padding: 10px 6px; white-space: nowrap; }
   .lang [data-active] { display: none; }
+  .side a[aria-current] { padding-left: 6px; }
   .side a::before { display: none; }
   .ask { width: 100%; border: 0; }
   .work { display: flex; flex-direction: column; gap: 28px; }
