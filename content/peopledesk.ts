@@ -43,14 +43,9 @@ export const peopledesk: Project = {
       ],
       figures: [
         {
-          image: `${pictures}/timer.gif`,
-          still: `${pictures}/timer-still.webp`,
-          ratio: 3 / 2,
-          alt: l(
-            "A yellow bar shows a timer running since yesterday. The employee opens Review time, changes the end time from 23:59 to 17:30 and saves 1 hour 50 minutes to the right day.",
-            "Thanh màu vàng báo timer chạy từ hôm qua. Nhân viên mở Review time, sửa giờ kết thúc từ 23:59 thành 17:30 rồi lưu 1 giờ 50 phút vào đúng ngày.",
-          ),
-          caption: l("A timer left on overnight: check the times first, then save. In the app, 1d means an 8-hour working day. Sample data.", "Timer để quên qua đêm: xem lại giờ rồi mới lưu. Trong app, 1d là một ngày làm việc 8 giờ. Dữ liệu mẫu."),
+          graphic: "forgotten",
+          alt: l("A bar runs from 15:40 to 10:42 the next day, 19 hours 2 minutes. Only the first part, until 17:30, was really worked: 1 hour 50 minutes.", "Một thanh chạy từ 15:40 đến 10:42 hôm sau, tổng 19 giờ 2 phút. Chỉ phần đầu, đến 17:30, là thật sự làm: 1 giờ 50 phút."),
+          caption: l("One forgotten timer, from the sample data used in this case study.", "Một timer quên tắt, lấy từ dữ liệu mẫu dùng trong bài này."),
         },
       ],
     },
@@ -116,6 +111,14 @@ export const peopledesk: Project = {
           "Mình cũng xem bốn luồng trên BambooHR, Factorial, Clockify và Workable, qua ảnh và tài liệu công khai chứ không dùng thử tài khoản. Ba quan sát đi thẳng vào thiết kế.",
         ),
       ],
+      figures: [
+        {
+          early: true,
+          graphic: "cards",
+          alt: l("82 cards sorted into 7 modules, plus 12 cards that sit outside the menu.", "82 thẻ được xếp vào 7 module, cộng 12 thẻ nằm ngoài menu."),
+          caption: l("Each small square is one feature card. Gold marks the two modules this case study covers. Cards outside the menu are sign-in, account and notifications.", "Mỗi ô nhỏ là một thẻ chức năng. Màu vàng là hai module được kể trong bài này. Thẻ ngoài menu gồm đăng nhập, tài khoản và thông báo."),
+        },
+      ],
       compare: {
         before: l("What I saw", "Quan sát"),
         after: l("What it changed", "Đã đổi gì"),
@@ -152,6 +155,14 @@ export const peopledesk: Project = {
           "AI giúp mình phác wireframe cho các luồng phức tạp. Mình đưa vào vai trò, luồng, ràng buộc và các trạng thái phải có, rồi chấm kết quả theo sáu tiêu chí.",
         ),
       ],
+      figures: [
+        {
+          image: `${pictures}/overview.webp`,
+          ratio: 1680 / 1120,
+          alt: l("Two peopleDesk home screens side by side. The admin’s opens with requests to approve; the employee’s opens with today’s hours and things to do.", "Hai màn Overview của peopleDesk đặt cạnh nhau. Màn của admin mở đầu bằng các đơn cần duyệt, màn của nhân viên mở đầu bằng giờ làm hôm nay và việc cần làm."),
+          caption: l("Two roles, one order: what needs you comes first. Admin on the left, employee on the right. Sample data.", "Hai vai trò, một thứ tự: việc cần bạn nằm trên cùng. Bên trái là admin, bên phải là nhân viên. Dữ liệu mẫu."),
+        },
+      ],
     },
     {
       id: "stop",
@@ -170,6 +181,18 @@ export const peopledesk: Project = {
           "The cost: switching tasks now brings up one more question. I accepted it because a wrong entry travels on into reports and invoices.",
           "Cái giá: đổi task giờ có thêm một câu hỏi. Mình chấp nhận, vì một dòng giờ sai sẽ đi tiếp vào báo cáo và hóa đơn.",
         ),
+      ],
+      figures: [
+        {
+          video: `${pictures}/timer.mp4`,
+          image: `${pictures}/timer.webp`,
+          ratio: 4 / 3,
+          alt: l(
+            "A yellow bar shows a timer running since yesterday. The employee opens Review time, changes the end time from 23:59 to 17:30 and saves 1 hour 50 minutes to the right day.",
+            "Thanh màu vàng báo timer chạy từ hôm qua. Nhân viên mở Review time, sửa giờ kết thúc từ 23:59 thành 17:30 rồi lưu 1 giờ 50 phút vào đúng ngày.",
+          ),
+          caption: l("A timer left on overnight: check the times first, then save. In the app, 1d means an 8-hour working day. Sample data.", "Timer để quên qua đêm: xem lại giờ rồi mới lưu. Trong app, 1d là một ngày làm việc 8 giờ. Dữ liệu mẫu."),
+        },
       ],
       child: true,
     },
@@ -203,14 +226,21 @@ export const peopledesk: Project = {
       },
       figures: [
         {
-          image: `${pictures}/step.gif`,
-          still: `${pictures}/step-still.webp`,
-          ratio: 3 / 2,
+          early: true,
+          video: `${pictures}/step.mp4`,
+          image: `${pictures}/step.webp`,
+          ratio: 4 / 3,
           alt: l(
             "HR reads Khoa Pham’s test answers and marks them passed; the next step changes to Evaluate. Maya Tran’s profile then shows a blue box: waiting for them to pick a time.",
             "HR đọc bài test của Khoa Pham và bấm Mark passed; bước tiếp theo đổi thành Evaluate. Hồ sơ của Maya Tran hiện khung màu xanh dương: đang chờ chọn giờ.",
           ),
           caption: l("Grading a test: the answer, the guide and the button are on one page. Then a candidate who is not waiting for HR. Sample data.", "Chấm bài test: câu trả lời, gợi ý chấm và nút bấm nằm chung một trang. Sau đó là một ứng viên chưa cần HR làm gì. Dữ liệu mẫu."),
+        },
+        {
+          image: `${pictures}/sides.webp`,
+          ratio: 1680 / 1120,
+          alt: l("A laptop shows Maya Tran’s profile with a blue box: waiting for them to pick a time. Beside it, a phone shows the candidate portal, where Maya chooses 21 Dec 2026, 09:00.", "Laptop hiện hồ sơ Maya Tran với khung màu xanh dương: đang chờ chọn giờ. Bên cạnh, điện thoại hiện trang ứng viên, nơi Maya chọn 21 Dec 2026, 09:00."),
+          caption: l("The same wait from both sides: HR sees who it depends on, the candidate sees what to choose.", "Cùng một khoảng chờ, nhìn từ hai phía: HR thấy đang chờ ai, ứng viên thấy mình cần chọn gì."),
         },
       ],
       child: true,
@@ -235,9 +265,14 @@ export const peopledesk: Project = {
       ],
       figures: [
         {
-          image: `${pictures}/offer.gif`,
-          still: `${pictures}/offer-still.webp`,
-          ratio: 3 / 2,
+          graphic: "path",
+          alt: l("In the first version a person went from the final decision straight to hired, and the Offer stage stayed at 0. Now they stop at Offer until they answer, and are hired after that.", "Ở bản đầu, ứng viên đi thẳng từ quyết định cuối sang đã tuyển, vòng Offer luôn bằng 0. Bây giờ họ dừng ở Offer cho đến khi trả lời, rồi mới được ghi là đã tuyển."),
+          caption: l("What changed: the wait now has a place of its own.", "Điểm thay đổi: khoảng chờ giờ có chỗ riêng."),
+        },
+        {
+          video: `${pictures}/offer.mp4`,
+          image: `${pictures}/offer.webp`,
+          ratio: 4 / 3,
           alt: l(
             "HR previews and sends an offer to Khoa Pham, who stays in the Offer round. HR then confirms the hire and the status changes to Hired.",
             "HR xem trước và gửi offer cho Khoa Pham, người này vẫn ở vòng Offer. Sau đó HR xác nhận tuyển và trạng thái đổi thành Hired.",
@@ -274,8 +309,8 @@ export const peopledesk: Project = {
       ],
       figures: [
         {
-          image: `${pictures}/status.webp`,
-          ratio: 1600 / 706,
+          image: `${pictures}/bars.webp`,
+          ratio: 1680 / 840,
           alt: l("Three bars built from one component: a running timer in blue, a timer left on since yesterday in yellow, and a candidate ready for an offer in yellow.", "Ba thanh dùng cùng một component: timer đang chạy màu xanh dương, timer quên tắt từ hôm qua màu vàng, và ứng viên sẵn sàng nhận offer màu vàng."),
           caption: l("One component: a running timer, a forgotten timer, a candidate’s next step.", "Một component: timer đang chạy, timer quên tắt, bước tiếp theo của ứng viên."),
         },

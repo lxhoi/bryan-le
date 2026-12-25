@@ -154,8 +154,61 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .study section > p:not(.study-label) { font-size: 17.6px; line-height: 1.65; color: var(--ink-2); margin-bottom: 12px; }
 .study figure { margin-top: 24px; }
 .study figcaption { margin-top: 8px; color: var(--ink-3); }
-.shot { display: block; overflow: hidden; border: 1px solid var(--line); }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A case study uses one typeface: weight does the work the serif does elsewhere. */
+body:has(.study) .serif { font-family: var(--sans); font-weight: 560; letter-spacing: -0.02em; }
+.shot, .clip { position: relative; overflow: hidden; }
+.shot img, .clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clip-toggle {
+  position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 2px 10px rgb(34 48 58 / 0.25);
+}
+
+/* Drawn animations, see components/Graphic.tsx. The plain styles are the last frame;
+   data-state adds the motion, held on its first frame until the drawing is on screen. */
+.graphic { position: relative; overflow: clip; padding: 56px 40px; background: #f5f2eb; container-type: inline-size; }
+.graphic i { display: block; }
+.graphic-again { position: absolute; right: 12px; top: 6px; min-height: 44px; padding: 0 8px; color: var(--ink-2); }
+.graphic[data-state="wait"] * { animation-play-state: paused !important; }
+
+.gone-numbers { display: flex; flex-wrap: wrap; gap: 16px 56px; color: var(--ink-2); }
+.gone-big { display: block; font-size: clamp(48px, 13cqw, 96px); font-weight: 560; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.gone-numbers p:not(.gone-real) .gone-big { color: var(--ink-3); }
+.gone-track { position: relative; height: 56px; margin-top: 40px; }
+.gone-track i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; transform-origin: left; }
+.gone-ran { width: 100%; background: repeating-linear-gradient(-45deg, #c9c6bd 0 2px, #e8e4da 2px 10px); }
+.gone-worked { width: var(--worked); background: var(--primary); }
+.gone-times { position: relative; height: 24px; margin-top: 8px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.gone-times span { position: absolute; left: 0; white-space: nowrap; }
+.gone-times span:nth-child(2) { left: max(var(--worked), 56px); color: var(--primary-text); font-weight: 600; }
+.gone-times span:nth-child(3) { left: auto; right: 0; }
+.graphic[data-state] .gone-ran { animation: widen 2.2s linear both; }
+.graphic[data-state] :is(.gone-worked, .gone-real, .gone-times span:nth-child(2)) { animation: fade 0.7s 2.6s var(--ease) both; }
+
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; }
+.cards p { font-size: 15px; line-height: 1.35; min-height: 2.7em; display: flex; flex-direction: column; justify-content: flex-end; color: var(--ink-2); }
+.cards p span { font-weight: 600; color: var(--ink); }
+.cards div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.cards i { width: 18px; height: 22px; border-radius: 3px; background: #a9b4b8; }
+.cards [data-told] i { background: var(--primary); }
+.graphic[data-state] .cards i { animation: gather 1.5s calc(0.5s + var(--d)) var(--ease) both; }
+.graphic[data-state] .cards p { animation: fade 0.6s 1.9s var(--ease) both; }
+
+.path { display: grid; gap: 48px; }
+.path-row { position: relative; }
+.path-row > p { color: var(--ink-2); margin-bottom: 40px; }
+.path ol { position: relative; display: flex; justify-content: space-between; list-style: none; }
+.path ol::before { content: ""; position: absolute; top: 9px; left: 48px; right: 48px; height: 2px; background: #cfcabd; }
+.path li { position: relative; width: 96px; text-align: center; font-size: 15px; line-height: 1.35; }
+.path li i { position: relative; width: 20px; height: 20px; margin: 0 auto 12px; border-radius: 50%; background: #f5f2eb; border: 2px solid var(--ink-3); }
+.path li em { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-style: normal; font-weight: 600; color: var(--primary-text); }
+.path [data-kind="skip"] li:nth-child(2) { color: var(--ink-3); }
+.path [data-kind="skip"] li:nth-child(2) i { border-style: dashed; }
+.path [data-kind="skip"] em { color: var(--ink-3); font-weight: 400; }
+.path b { position: absolute; top: calc(1.5em + 40px - 4px); left: calc(100% - 62px); width: 28px; height: 28px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px var(--ink); }
+.graphic[data-state] [data-kind="skip"] b { animation: skip 1.2s 0.6s cubic-bezier(0.5, 0, 0.3, 1) both; }
+.graphic[data-state] [data-kind="wait"] b { animation: stay 4.4s 2.2s both; }
+.graphic[data-state] [data-kind="skip"] em { animation: fade 0.5s 1.6s both; }
+.graphic[data-state] [data-kind="wait"] em { animation: fade 0.5s 3.2s both; }
 .compare { width: 100%; margin-top: 24px; border-collapse: collapse; text-align: left; line-height: 1.45; }
 .compare :is(th, td) { width: 39%; padding: 12px 16px 12px 0; vertical-align: top; font-weight: 400; border-bottom: 1px solid var(--line); }
 .compare :is(th, td):first-child { width: 22%; }
@@ -220,9 +273,16 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
   .study h1 { font-size: 37.4px; }
   .study h2 { font-size: 27.5px; }
   .study section { padding-top: 64px; }
+  .graphic { padding: 52px 16px 32px; }
+  .cards { grid-template-columns: 1fr 1fr; }
   .note textarea, .note input { font-size: 17.6px; }
 }
 
+@keyframes fade { from { opacity: 0; } }
+@keyframes widen { from { transform: scaleX(0); } }
+@keyframes gather { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+@keyframes skip { from { left: 34px; } 50% { transform: translateY(-26px); } }
+@keyframes stay { 0% { left: 34px; animation-timing-function: var(--ease); } 22%, 72% { left: calc(50% - 14px); animation-timing-function: var(--ease); } }
 @keyframes arrive { from { opacity: 0; filter: blur(10px); } }
 @keyframes slide { from { transform: translateX(100%); } }
 @keyframes spin { to { transform: rotate(360deg); } }

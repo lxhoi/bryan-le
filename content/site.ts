@@ -12,13 +12,19 @@ import { l, type Text } from "./text";
 export type Art =
   | "sun" | "orbit" | "bars" | "dots" | "tiles" | "waves" | "curve" | "steps";
 
+export type Graphic = "forgotten" | "cards" | "path";
+
 export type Figure = {
   caption: Text;
   /** A drawn placeholder, used until there is an `image`. */
   art?: Art;
   image?: string;
-  /** For a GIF: the picture shown to people who ask for less motion. */
-  still?: string;
+  /** A silent MP4. `image` is then the picture shown before it plays. */
+  video?: string;
+  /** A drawn animation from components/Graphic.tsx, instead of an `image`. */
+  graphic?: Graphic;
+  /** Shown above the section's table instead of below it. */
+  early?: boolean;
   /** Shape of `image` as width / height. */
   ratio?: number;
   /** What `image` shows, for people who can't see it. */

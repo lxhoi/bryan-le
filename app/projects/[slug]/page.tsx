@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Art } from "@/components/Art";
+import { Clip } from "@/components/Clip";
 import { Contents } from "@/components/Contents";
 import { Footer } from "@/components/Footer";
+import { Graphic } from "@/components/Graphic";
 import { T } from "@/components/Lang";
 import { Shot } from "@/components/Shot";
-import { projects } from "@/content/site";
+import { projects, type Figure } from "@/content/site";
 import { en, l } from "@/content/text";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,6 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = studies.find((x) => x.slug === slug);
   return { title: p && en(p.title), description: p && en(p.summary) };
 }
+
+const Figures = ({ list }: { list?: Figure[] }) =>
+  list?.map((f) => (
+    <figure key={en(f.caption)}>
+      {f.graphic ? <Graphic name={f.graphic} alt={f.alt} /> : f.video ? <Clip {...f} /> : f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
+      <figcaption><T text={f.caption} /></figcaption>
+    </figure>
+  ));
 
 export default async function CaseStudy({ params }: Props) {
   const { slug } = await params;
@@ -52,6 +62,7 @@ export default async function CaseStudy({ params }: Props) {
             <p className="study-label"><T text={s.label} /></p>
             <h2 className="serif"><T text={s.title} /></h2>
             {s.body.map((b) => <p key={en(b)}><T text={b} /></p>)}
+            <Figures list={s.figures?.filter((f) => f.early)} />
             {s.compare && (
               <table className="compare">
                 <thead>
@@ -64,12 +75,7 @@ export default async function CaseStudy({ params }: Props) {
                 </tbody>
               </table>
             )}
-            {s.figures?.map((f) => (
-              <figure key={en(f.caption)}>
-                {f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
-                <figcaption><T text={f.caption} /></figcaption>
-              </figure>
-            ))}
+            <Figures list={s.figures?.filter((f) => !f.early)} />
           </section>
         ))}
         {next !== p && (

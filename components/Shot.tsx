@@ -3,13 +3,13 @@
 import type { Figure } from "@/content/site";
 import { useText } from "./Lang";
 
-/** A screenshot or GIF at its own shape. People who ask for less motion get the still picture. */
-export function Shot({ image, still, ratio, alt }: Pick<Figure, "image" | "still" | "ratio" | "alt">) {
+/** A picture at its own shape. */
+export function Shot({ image, ratio, alt }: Pick<Figure, "image" | "ratio" | "alt">) {
   const t = useText();
   return (
-    <picture className="shot" style={{ aspectRatio: ratio }}>
-      {still && <source media="(prefers-reduced-motion: reduce)" srcSet={still} />}
+    <div className="shot" style={{ aspectRatio: ratio }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={image} alt={alt ? t(alt) : ""} loading="lazy" />
-    </picture>
+    </div>
   );
 }
