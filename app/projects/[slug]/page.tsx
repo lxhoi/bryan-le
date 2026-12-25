@@ -5,7 +5,6 @@ import { Art } from "@/components/Art";
 import { Clip } from "@/components/Clip";
 import { Contents } from "@/components/Contents";
 import { Footer } from "@/components/Footer";
-import { Graphic } from "@/components/Graphic";
 import { T } from "@/components/Lang";
 import { Shot } from "@/components/Shot";
 import { projects, type Figure } from "@/content/site";
@@ -28,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const Figures = ({ list }: { list?: Figure[] }) =>
   list?.map((f) => (
     <figure key={en(f.caption)}>
-      {f.graphic ? <Graphic name={f.graphic} alt={f.alt} /> : f.video ? <Clip {...f} /> : f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
+      {f.video ? <Clip {...f} /> : f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
       <figcaption><T text={f.caption} /></figcaption>
     </figure>
   ));

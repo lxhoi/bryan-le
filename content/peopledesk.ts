@@ -41,13 +41,6 @@ export const peopledesk: Project = {
           "Ghi giờ và tuyển dụng đều kéo dài qua nhiều bước, nhiều ngày. Chỗ dễ sai là lúc không rõ một bước đã xong hay còn chờ. Vì vậy peopleDesk luôn nói đang chờ gì, và đặt bước tiếp theo ngay bên cạnh.",
         ),
       ],
-      figures: [
-        {
-          graphic: "forgotten",
-          alt: l("A bar runs from 15:40 to 10:42 the next day, 19 hours 2 minutes. Only the first part, until 17:30, was really worked: 1 hour 50 minutes.", "Một thanh chạy từ 15:40 đến 10:42 hôm sau, tổng 19 giờ 2 phút. Chỉ phần đầu, đến 17:30, là thật sự làm: 1 giờ 50 phút."),
-          caption: l("One forgotten timer, from the sample data used in this case study.", "Một timer quên tắt, lấy từ dữ liệu mẫu dùng trong bài này."),
-        },
-      ],
     },
     {
       id: "problem",
@@ -111,14 +104,6 @@ export const peopledesk: Project = {
           "Mình cũng xem bốn luồng trên BambooHR, Factorial, Clockify và Workable, qua ảnh và tài liệu công khai chứ không dùng thử tài khoản. Ba quan sát đi thẳng vào thiết kế.",
         ),
       ],
-      figures: [
-        {
-          early: true,
-          graphic: "cards",
-          alt: l("82 cards sorted into 7 modules, plus 12 cards that sit outside the menu.", "82 thẻ được xếp vào 7 module, cộng 12 thẻ nằm ngoài menu."),
-          caption: l("Each small square is one feature card. Gold marks the two modules this case study covers. Cards outside the menu are sign-in, account and notifications.", "Mỗi ô nhỏ là một thẻ chức năng. Màu vàng là hai module được kể trong bài này. Thẻ ngoài menu gồm đăng nhập, tài khoản và thông báo."),
-        },
-      ],
       compare: {
         before: l("What I saw", "Quan sát"),
         after: l("What it changed", "Đã đổi gì"),
@@ -154,14 +139,6 @@ export const peopledesk: Project = {
           "AI helped me draft wireframes for the complex flows. I gave it the role, the flow, the limits and the states it had to cover, then judged the result against six criteria.",
           "AI giúp mình phác wireframe cho các luồng phức tạp. Mình đưa vào vai trò, luồng, ràng buộc và các trạng thái phải có, rồi chấm kết quả theo sáu tiêu chí.",
         ),
-      ],
-      figures: [
-        {
-          image: `${pictures}/overview.webp`,
-          ratio: 1680 / 1120,
-          alt: l("Two peopleDesk home screens side by side. The admin’s opens with requests to approve; the employee’s opens with today’s hours and things to do.", "Hai màn Overview của peopleDesk đặt cạnh nhau. Màn của admin mở đầu bằng các đơn cần duyệt, màn của nhân viên mở đầu bằng giờ làm hôm nay và việc cần làm."),
-          caption: l("Two roles, one order: what needs you comes first. Admin on the left, employee on the right. Sample data.", "Hai vai trò, một thứ tự: việc cần bạn nằm trên cùng. Bên trái là admin, bên phải là nhân viên. Dữ liệu mẫu."),
-        },
       ],
     },
     {
@@ -236,12 +213,6 @@ export const peopledesk: Project = {
           ),
           caption: l("Grading a test: the answer, the guide and the button are on one page. Then a candidate who is not waiting for HR. Sample data.", "Chấm bài test: câu trả lời, gợi ý chấm và nút bấm nằm chung một trang. Sau đó là một ứng viên chưa cần HR làm gì. Dữ liệu mẫu."),
         },
-        {
-          image: `${pictures}/sides.webp`,
-          ratio: 1680 / 1120,
-          alt: l("A laptop shows Maya Tran’s profile with a blue box: waiting for them to pick a time. Beside it, a phone shows the candidate portal, where Maya chooses 21 Dec 2026, 09:00.", "Laptop hiện hồ sơ Maya Tran với khung màu xanh dương: đang chờ chọn giờ. Bên cạnh, điện thoại hiện trang ứng viên, nơi Maya chọn 21 Dec 2026, 09:00."),
-          caption: l("The same wait from both sides: HR sees who it depends on, the candidate sees what to choose.", "Cùng một khoảng chờ, nhìn từ hai phía: HR thấy đang chờ ai, ứng viên thấy mình cần chọn gì."),
-        },
       ],
       child: true,
     },
@@ -264,11 +235,6 @@ export const peopledesk: Project = {
         ),
       ],
       figures: [
-        {
-          graphic: "path",
-          alt: l("In the first version a person went from the final decision straight to hired, and the Offer stage stayed at 0. Now they stop at Offer until they answer, and are hired after that.", "Ở bản đầu, ứng viên đi thẳng từ quyết định cuối sang đã tuyển, vòng Offer luôn bằng 0. Bây giờ họ dừng ở Offer cho đến khi trả lời, rồi mới được ghi là đã tuyển."),
-          caption: l("What changed: the wait now has a place of its own.", "Điểm thay đổi: khoảng chờ giờ có chỗ riêng."),
-        },
         {
           video: `${pictures}/offer.mp4`,
           image: `${pictures}/offer.webp`,
@@ -306,14 +272,6 @@ export const peopledesk: Project = {
           "I adapted a design system based on Ant Design v6 to peopleDesk’s colours and type. Both flows use only what that system already has. When a piece was missing, I changed the design instead of drawing a one-off.",
           "Mình tùy biến bộ design system dựa trên Ant Design v6 theo màu và chữ của peopleDesk. Cả hai luồng chỉ dùng những gì bộ đó có sẵn. Khi thiếu một phần, mình đổi thiết kế thay vì vẽ thêm một kiểu riêng.",
         ),
-      ],
-      figures: [
-        {
-          image: `${pictures}/bars.webp`,
-          ratio: 1680 / 840,
-          alt: l("Three bars built from one component: a running timer in blue, a timer left on since yesterday in yellow, and a candidate ready for an offer in yellow.", "Ba thanh dùng cùng một component: timer đang chạy màu xanh dương, timer quên tắt từ hôm qua màu vàng, và ứng viên sẵn sàng nhận offer màu vàng."),
-          caption: l("One component: a running timer, a forgotten timer, a candidate’s next step.", "Một component: timer đang chạy, timer quên tắt, bước tiếp theo của ứng viên."),
-        },
       ],
     },
     {
