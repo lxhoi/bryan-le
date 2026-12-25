@@ -41,6 +41,17 @@ export const peopledesk: Project = {
           "Ghi giờ và tuyển dụng đều kéo dài qua nhiều bước, nhiều ngày. Chỗ dễ sai là lúc không rõ một bước đã xong hay còn chờ. Vì vậy peopleDesk luôn nói đang chờ gì, và đặt bước tiếp theo ngay bên cạnh.",
         ),
       ],
+      figures: [
+        {
+          image: `${pictures}/laptop-time.webp`,
+          ratio: 4 / 3,
+          alt: l(
+            "A laptop up close with Time tracking open. A yellow bar reads 19:02, started Wednesday at 15:40, check the times before you save them.",
+            "Cận cảnh laptop đang mở Time tracking. Thanh màu vàng ghi 19:02, bắt đầu thứ Tư lúc 15:40, nhắc xem lại giờ trước khi lưu.",
+          ),
+          caption: l("The morning after: the bar says how long, which task and since when. Sample data.", "Sáng hôm sau: thanh timer ghi rõ đã chạy bao lâu, cho task nào, từ lúc nào. Dữ liệu mẫu."),
+        },
+      ],
     },
     {
       id: "problem",
@@ -139,6 +150,17 @@ export const peopledesk: Project = {
           "AI helped me draft wireframes for the complex flows. I gave it the role, the flow, the limits and the states it had to cover, then judged the result against six criteria.",
           "AI giúp mình phác wireframe cho các luồng phức tạp. Mình đưa vào vai trò, luồng, ràng buộc và các trạng thái phải có, rồi chấm kết quả theo sáu tiêu chí.",
         ),
+      ],
+      figures: [
+        {
+          image: `${pictures}/laptop-overview.webp`,
+          ratio: 4 / 3,
+          alt: l(
+            "A laptop with the admin Overview: four company figures on top, then a list of requests under Needs your action, beside the day schedule.",
+            "Laptop mở màn Overview của admin: bốn con số của công ty ở trên, bên dưới là danh sách Needs your action, cạnh lịch trong ngày.",
+          ),
+          caption: l("The direction I chose, as an admin sees it. Sample data.", "Hướng đã chọn, trên màn của admin. Dữ liệu mẫu."),
+        },
       ],
     },
     {
