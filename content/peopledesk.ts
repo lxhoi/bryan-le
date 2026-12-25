@@ -20,8 +20,9 @@ export const peopledesk: Project = {
   image: `${pictures}/cover.webp`,
   ratio: 4 / 3,
   meta: [
-    { label: l("Role", "Vai trò"), value: l("UX designer: audit, card sorting, competitor review, flows, screens", "UX designer: audit, card sorting, xem đối thủ, user flow, thiết kế màn") },
-    { label: l("Working with", "Làm cùng"), value: l("A mentor, who supplied the base design system and reviewed", "Mentor, người đưa bộ design system gốc và review") },
+    { label: l("Role", "Vai trò"), value: l("Sole UX designer: audit, card sorting, competitor review, flows, screens", "UX designer, tự làm: audit, card sorting, xem đối thủ, user flow, thiết kế màn") },
+    { label: l("Duration", "Thời gian"), value: l("3 months", "3 tháng") },
+    { label: l("Guidance", "Hướng dẫn"), value: l("A mentor supplied the base design system and reviewed the work", "Một mentor đưa bộ design system gốc và review") },
     { label: l("Scope", "Phạm vi"), value: l("Time tracking (redesign) and Hiring (new), web app for desktop", "Time tracking (thiết kế lại) và Hiring (làm mới), web app cho desktop") },
     { label: l("Status", "Tình trạng"), value: l("Working prototype with sample data, not tested with users yet", "Bản chạy thử với dữ liệu mẫu, chưa thử với người dùng") },
   ],
