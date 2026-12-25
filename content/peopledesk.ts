@@ -148,8 +148,8 @@ export const peopledesk: Project = {
           "Mình vẽ cùng một màn Overview theo hai hướng và chọn hướng giống một bàn làm việc: menu cố định, thẻ trắng, màu dành cho trạng thái. Admin bắt đầu ngày bằng việc rà hạn chót và chuyển qua lại giữa các phần suốt ngày. Cái giá là bề ngang: menu lấy bớt chỗ của tên công việc dài, nên mình cho thu gọn được.",
         ),
         l(
-          "AI helped me draft wireframes for the complex flows and build the working app. For wireframes, I gave it the role, the flow, the limits and the states it had to cover, then judged the result against six criteria.",
-          "AI giúp mình phác wireframe cho các luồng phức tạp và dựng app chạy được. Với wireframe, mình đưa vào vai trò, luồng, ràng buộc và các trạng thái phải có, rồi chấm kết quả theo sáu tiêu chí.",
+          "AI helped me draft wireframes for the complex flows. I gave it the role, the flow, the limits and the states it had to cover, then judged the result against six criteria.",
+          "AI giúp mình phác wireframe cho các luồng phức tạp. Mình đưa vào vai trò, luồng, ràng buộc và các trạng thái phải có, rồi chấm kết quả theo sáu tiêu chí.",
         ),
       ],
     },
