@@ -266,6 +266,16 @@ export const peopledesk: Project = {
           ),
           caption: l("Grading a test: the answer, the guide and the button are on one page. Then a candidate who is not waiting for HR. Sample data.", "Chấm bài test: câu trả lời, gợi ý chấm và nút bấm nằm chung một trang. Sau đó là một ứng viên chưa cần HR làm gì. Dữ liệu mẫu."),
         },
+        {
+          video: `${pictures}/slot.mp4`,
+          image: `${pictures}/slot.webp`,
+          ratio: 4 / 3,
+          alt: l(
+            "Maya Tran opens her candidate page, picks 22 December instead of 21 December and confirms. The status changes from Invited to Confirmed and an email arrives.",
+            "Maya Tran mở trang của ứng viên, đổi từ 21/12 sang 22/12 rồi xác nhận. Trạng thái đổi từ Invited thành Confirmed và có email báo.",
+          ),
+          caption: l("The other side of the wait: the candidate picks a time and the status changes. Emails are simulated. Sample data.", "Phía bên kia của khoảng chờ: ứng viên chọn giờ và trạng thái đổi theo. Email chỉ là mô phỏng. Dữ liệu mẫu."),
+        },
       ],
       child: true,
     },
@@ -288,6 +298,17 @@ export const peopledesk: Project = {
         ),
       ],
       figures: [
+        {
+          early: true,
+          video: `${pictures}/stages.mp4`,
+          image: `${pictures}/stages.webp`,
+          ratio: 4 / 3,
+          alt: l(
+            "The Job postings table counts candidates in each stage. For Product Designer, the Offer column shows 1.",
+            "Bảng Job postings đếm ứng viên ở từng vòng. Ở tin Product Designer, cột Offer ghi 1.",
+          ),
+          caption: l("The column that gave it away. Now it counts people who are in the Offer round. Sample data.", "Chính cột này làm lộ ra lỗi. Giờ nó đếm được người đang ở vòng Offer. Dữ liệu mẫu."),
+        },
         {
           video: `${pictures}/offer.mp4`,
           image: `${pictures}/offer.webp`,
