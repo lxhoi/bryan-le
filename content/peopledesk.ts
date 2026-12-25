@@ -1,6 +1,7 @@
 // Case study: peopleDesk. Facts come from CASESTUDY.md and CONTEXT.md in the people-desk repo.
 // The app has sample data and no user testing yet, so nothing here may claim a measured result.
 // The previous version is only called "the old peopleDesk": its former name must not appear here or in a picture.
+// Its screens are not cleared for publishing: do not add pictures of the old app, even with the name removed.
 
 import type { Project } from "./site";
 import { l } from "./text";
@@ -83,20 +84,6 @@ export const peopledesk: Project = {
           },
         ],
       },
-      figures: [
-        {
-          image: `${pictures}/before-timer.webp`,
-          ratio: 2486 / 1830,
-          alt: l("Old peopleDesk: a table of tasks where every row has a pause or play button and a tick, including rows with no start time.", "peopleDesk bản cũ: bảng task, dòng nào cũng có nút chạy hoặc tạm dừng và dấu tick, kể cả dòng chưa có giờ bắt đầu."),
-          caption: l("Before: rows 4 and 5 have no start time, yet offer a pause button. Which one is running?", "Trước: dòng 4 và 5 chưa có giờ bắt đầu nhưng vẫn có nút tạm dừng. Task nào đang chạy?"),
-        },
-        {
-          image: `${pictures}/before-weekly.webp`,
-          ratio: 2486 / 1768,
-          alt: l("Old peopleDesk: the Weekly view set to 01/01/2023 to 31/01/2023, above a table where every row is dated 03/09/2023.", "peopleDesk bản cũ: chế độ Weekly chọn từ 01/01/2023 đến 31/01/2023, còn mọi dòng trong bảng ghi ngày 03/09/2023."),
-          caption: l("Before: the chosen period and the dates in the table do not match.", "Trước: kỳ đang chọn và ngày trong bảng không khớp nhau."),
-        },
-      ],
     },
     {
       id: "hiring-gap",
