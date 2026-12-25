@@ -1,5 +1,6 @@
 // Case study: peopleDesk. Facts come from CASESTUDY.md and CONTEXT.md in the people-desk repo.
 // The app has sample data and no user testing yet, so nothing here may claim a measured result.
+// The previous version is only called "the old peopleDesk": its former name must not appear here or in a picture.
 
 import type { Project } from "./site";
 import { l } from "./text";
@@ -11,150 +12,299 @@ export const peopledesk: Project = {
   title: "peopleDesk",
   status: l("Working prototype 2026", "Bản chạy thử 2026"),
   summary: l(
-    "Redesigning time off in an HR app, so the facts behind a decision sit next to the button that makes it.",
-    "Thiết kế lại phần nghỉ phép trong một app nhân sự, để thông tin cần cho quyết định nằm ngay cạnh nút bấm.",
+    "Redesigning time tracking and adding hiring to an HR app, so people always know what is done, what is waiting and what to do next.",
+    "Thiết kế lại phần ghi giờ và làm mới phần tuyển dụng cho một app nhân sự, để người dùng luôn biết việc nào đã xong, việc nào còn chờ và cần làm gì tiếp.",
   ),
   art: "steps",
   image: `${pictures}/cover.webp`,
   ratio: 4 / 3,
   meta: [
-    { label: l("Product", "Sản phẩm"), value: l("Internal web app for HR and team operations", "Web app nội bộ cho nhân sự và vận hành team") },
-    { label: l("This story covers", "Phạm vi bài này"), value: l("One leave request, from asking to approval", "Một đơn nghỉ, từ lúc xin đến lúc được duyệt") },
-    { label: l("Status", "Tình trạng"), value: l("Working prototype with sample data", "Bản chạy thử, dùng dữ liệu mẫu") },
-    { label: l("Evidence", "Căn cứ"), value: l("Design audit and competitor review, no user testing yet", "Audit thiết kế và xem đối thủ, chưa thử với người dùng") },
+    { label: l("Role", "Vai trò"), value: l("UX designer: audit, card sorting, competitor review, flows, screens", "UX designer: audit, card sorting, xem đối thủ, user flow, thiết kế màn") },
+    { label: l("Working with", "Làm cùng"), value: l("A mentor, who supplied the base design system and reviewed", "Mentor, người đưa bộ design system gốc và review") },
+    { label: l("Scope", "Phạm vi"), value: l("Time tracking (redesign) and Hiring (new), web app for desktop", "Time tracking (thiết kế lại) và Hiring (làm mới), web app cho desktop") },
+    { label: l("Status", "Tình trạng"), value: l("Working prototype with sample data, not tested with users yet", "Bản chạy thử với dữ liệu mẫu, chưa thử với người dùng") },
   ],
   sections: [
     {
-      id: "ten-days",
-      label: l("Starting point", "Điểm bắt đầu"),
-      title: l("Five kinds of leave, and every one said “10 days”.", "Năm loại nghỉ, loại nào cũng ghi “10 days”."),
+      id: "overview",
+      label: l("Overview", "Tổng quan"),
+      title: l("The timer says 19 hours. You worked for less than two.", "Đồng hồ báo 19 giờ. Bạn làm chưa đến hai giờ."),
       body: [
         l(
-          "Ten days granted, used, or left? The previous HR app did not say. On the other side of the request, the screens I audited listed leave as pending, approved or rejected, but showed no button to approve or reject it.",
-          "10 ngày được cấp, đã dùng hay còn lại? App nhân sự cũ không nói rõ. Ở phía người duyệt, các màn mình audit có ghi đơn đang chờ, đã duyệt hay bị từ chối, nhưng không thấy nút nào để duyệt hoặc từ chối.",
+          "You forgot to stop the timer yesterday afternoon. Saving 19 hours is wrong. Deleting it loses the work you did do.",
+          "Chiều hôm qua bạn quên tắt timer. Lưu 19 giờ thì sai, mà xóa đi thì mất luôn phần đã làm.",
         ),
         l(
-          "The app held leave data without helping anyone decide. In peopleDesk, I followed a single request through the product and put the information and the action in the same place.",
-          "App có dữ liệu nghỉ phép nhưng không giúp ai ra quyết định. Với peopleDesk, mình đi theo một đơn nghỉ qua toàn bộ sản phẩm và đưa thông tin về cùng chỗ với hành động.",
+          "Tracking time and hiring someone both stretch over many steps and many days. They go wrong when nobody can tell whether a step is finished or still waiting. So peopleDesk always says what it is waiting for, and puts the next step right beside it.",
+          "Ghi giờ và tuyển dụng đều kéo dài qua nhiều bước, nhiều ngày. Chỗ dễ sai là lúc không rõ một bước đã xong hay còn chờ. Vì vậy peopleDesk luôn nói đang chờ gì, và đặt bước tiếp theo ngay bên cạnh.",
         ),
+      ],
+      figures: [
+        {
+          image: `${pictures}/timer.gif`,
+          still: `${pictures}/timer-still.webp`,
+          ratio: 3 / 2,
+          alt: l(
+            "A yellow bar shows a timer running since yesterday. The employee opens Review time, changes the end time from 23:59 to 17:30 and saves 1 hour 50 minutes to the right day.",
+            "Thanh màu vàng báo timer chạy từ hôm qua. Nhân viên mở Review time, sửa giờ kết thúc từ 23:59 thành 17:30 rồi lưu 1 giờ 50 phút vào đúng ngày.",
+          ),
+          caption: l("A timer left on overnight: check the times first, then save. In the app, 1d means an 8-hour working day. Sample data.", "Timer để quên qua đêm: xem lại giờ rồi mới lưu. Trong app, 1d là một ngày làm việc 8 giờ. Dữ liệu mẫu."),
+        },
       ],
     },
     {
-      id: "audit",
-      label: l("Audit", "Audit"),
-      title: l("The gaps were between screens.", "Chỗ hở nằm giữa các màn hình."),
+      id: "problem",
+      label: l("Problem", "Vấn đề"),
+      title: l("The old version never said whether your time was saved.", "Bản cũ không cho biết giờ đã được lưu hay chưa."),
       body: [
         l(
-          "I audited 91 desktop screens of the previous app and logged 144 product issues: 1 critical, 119 major and 24 minor. Read one at a time, they look like small repairs. Read along the path of a leave request, they show the same break again and again: what you need to know is on one screen, and what you need to do is on another, or missing.",
-          "Mình audit 91 màn desktop của app cũ và ghi lại 144 lỗi sản phẩm: 1 nghiêm trọng, 119 lớn và 24 nhỏ. Đọc từng lỗi thì giống những chỗ cần sửa lặt vặt. Đọc theo đường đi của một đơn nghỉ thì thấy cùng một chỗ đứt lặp lại: điều cần biết ở một màn, việc cần làm ở màn khác, hoặc không có.",
-        ),
-        l(
-          "A review of BambooHR, Factorial, Clockify and Workable, from their public material, gave me the rule for the redesign: put the facts a decision needs beside the action.",
-          "Khi xem BambooHR, Factorial, Clockify và Workable qua tài liệu công khai, mình rút ra quy tắc cho bản thiết kế lại: đặt thông tin cần cho quyết định ngay cạnh hành động.",
+          "The brief asked for one place for daily HR work, with less manual effort in repeated tasks such as logging hours, approving leave and hiring. I began by auditing 91 screens of the old peopleDesk and logged 144 product issues: 1 critical, 119 major and 24 minor. Three of the major ones shaped the time tracking work.",
+          "Brief yêu cầu gom các việc nhân sự hằng ngày về một nơi, và giảm thao tác thủ công ở những việc lặp lại như ghi giờ, duyệt nghỉ và tuyển dụng. Mình bắt đầu bằng việc audit 91 màn của peopleDesk bản cũ và ghi lại 144 lỗi sản phẩm: 1 nghiêm trọng, 119 lớn và 24 nhỏ. Ba trong số các lỗi lớn đã định hình phần ghi giờ.",
         ),
       ],
       compare: {
-        before: l("Previous app", "App cũ"),
-        after: "peopleDesk",
+        before: l("Old peopleDesk", "peopleDesk bản cũ"),
+        after: l("Now", "Bản mới"),
         rows: [
-          { label: l("Days left", "Số ngày còn lại"), before: l("“10 days” on every type", "Loại nào cũng ghi “10 days”"), after: l("Left, used and pending, on the Overview", "Còn lại, đã dùng, đang chờ, ngay trên Overview") },
-          { label: l("Asking", "Xin nghỉ"), before: l("Time off sits inside My Info, with no request button on that screen", "Time off nằm trong My Info, màn đó không có nút xin nghỉ"), after: l("From the Overview, Leave requests, or a day short of hours", "Từ Overview, Leave requests hoặc từ ngày thiếu giờ") },
-          { label: l("Deciding", "Duyệt đơn"), before: l("Status only, no approve or reject button found", "Chỉ có trạng thái, không thấy nút duyệt hay từ chối"), after: l("Approve or reject on the Overview, with undo", "Duyệt hoặc từ chối ngay trên Overview, có hoàn tác") },
-          { label: l("Who else is off", "Ai cũng nghỉ"), before: l("A separate calendar with names turned sideways", "Lịch riêng, tên người xoay dọc"), after: l("Written on the request", "Ghi ngay trên đơn") },
-          { label: l("Half days", "Nghỉ nửa ngày"), before: l("Available", "Có"), after: l("Not built yet", "Chưa làm") },
+          {
+            label: l("Timer state", "Trạng thái timer"),
+            before: l("A pause button on tasks that never started, a tick on every row", "Nút tạm dừng ở cả task chưa bắt đầu, dòng nào cũng có dấu tick"),
+            after: l("One bar for the one running timer: how long, which task, since when", "Một thanh cho timer đang chạy: bao lâu, task nào, từ lúc nào"),
+          },
+          {
+            label: l("Period", "Kỳ đang xem"),
+            before: l("“Weekly” covers all of January, while the rows say September", "“Weekly” chọn cả tháng 1, còn các dòng ghi tháng 9"),
+            after: l("The day, its week and both totals on one screen", "Ngày, tuần và hai số tổng trên cùng một màn"),
+          },
+          {
+            label: l("Way in", "Lối vào"),
+            before: l("Inside My Info, under Performance", "Trong My Info, dưới mục Performance"),
+            after: l("Its own item in the main menu", "Một mục riêng trên menu chính"),
+          },
+        ],
+      },
+      figures: [
+        {
+          image: `${pictures}/before-timer.webp`,
+          ratio: 2486 / 1830,
+          alt: l("Old peopleDesk: a table of tasks where every row has a pause or play button and a tick, including rows with no start time.", "peopleDesk bản cũ: bảng task, dòng nào cũng có nút chạy hoặc tạm dừng và dấu tick, kể cả dòng chưa có giờ bắt đầu."),
+          caption: l("Before: rows 4 and 5 have no start time, yet offer a pause button. Which one is running?", "Trước: dòng 4 và 5 chưa có giờ bắt đầu nhưng vẫn có nút tạm dừng. Task nào đang chạy?"),
+        },
+        {
+          image: `${pictures}/before-weekly.webp`,
+          ratio: 2486 / 1768,
+          alt: l("Old peopleDesk: the Weekly view set to 01/01/2023 to 31/01/2023, above a table where every row is dated 03/09/2023.", "peopleDesk bản cũ: chế độ Weekly chọn từ 01/01/2023 đến 31/01/2023, còn mọi dòng trong bảng ghi ngày 03/09/2023."),
+          caption: l("Before: the chosen period and the dates in the table do not match.", "Trước: kỳ đang chọn và ngày trong bảng không khớp nhau."),
+        },
+      ],
+    },
+    {
+      id: "hiring-gap",
+      label: l("Hiring", "Tuyển dụng"),
+      title: l("Hiring was only a word in the menu.", "Tuyển dụng mới chỉ là một chữ trên menu."),
+      body: [
+        l(
+          "The old version had a Hiring item and no screens behind it. There was nothing to fix, so the question became what to design first. The brief called for several rounds: posting a job, managing candidates, tests and automatic emails. I put one thing ahead of the rest: anyone opening a candidate should see which round they are in and who has to act.",
+          "Bản cũ có mục Hiring nhưng không có màn nào phía sau. Không có gì để sửa, nên câu hỏi là thiết kế phần nào trước. Brief cần tuyển dụng nhiều vòng: đăng tin, quản lý ứng viên, bài test và email tự động. Mình ưu tiên một điều trước hết: mở một ứng viên ra là thấy họ đang ở vòng nào và ai cần làm gì.",
+        ),
+        l(
+          "Two people sit at the centre. An employee logs hours every day and needs to be sure they were saved. An HR admin moves many candidates through many rounds and must not lose anyone. I drew both from the brief and the audit, not from interviews, so I treat them as assumptions.",
+          "Có hai người dùng ở trung tâm. Nhân viên ghi giờ mỗi ngày và cần biết chắc giờ đã được lưu. Admin nhân sự đưa nhiều ứng viên qua nhiều vòng và không được bỏ sót ai. Mình dựng hai chân dung này từ brief và audit, chưa qua phỏng vấn, nên vẫn coi là giả định.",
+        ),
+      ],
+      child: true,
+    },
+    {
+      id: "research",
+      label: l("Research", "Khám phá"),
+      title: l("What I learned, and what it changed.", "Mình học được gì, và đã đổi gì."),
+      body: [
+        l(
+          "Sorting 82 feature cards gave 12 groups, which I merged into 7 modules. Time tracking left Performance and joined projects. Skills tests, first a group of their own, moved into Hiring, because for a candidate a test is simply one of the rounds.",
+          "Mình xếp 82 thẻ chức năng thành 12 nhóm, rồi gộp còn 7 module. Ghi giờ rời khỏi Performance để đứng cùng dự án. Bài test ban đầu là một nhóm riêng, sau đó được đưa vào Hiring, vì với ứng viên, bài test chỉ là một trong các vòng.",
+        ),
+        l(
+          "I also followed four flows across BambooHR, Factorial, Clockify and Workable, using public screenshots and help pages rather than live accounts. Three observations went straight into the design.",
+          "Mình cũng xem bốn luồng trên BambooHR, Factorial, Clockify và Workable, qua ảnh và tài liệu công khai chứ không dùng thử tài khoản. Ba quan sát đi thẳng vào thiết kế.",
+        ),
+      ],
+      compare: {
+        before: l("What I saw", "Quan sát"),
+        after: l("What it changed", "Đã đổi gì"),
+        rows: [
+          {
+            label: l("Clockify, timer", "Clockify, timer"),
+            before: l("Confirms after the timer stops, and lets you undo a deleted entry", "Có thông báo sau khi dừng timer, và cho hoàn tác khi xóa bản ghi giờ"),
+            after: l("Stopping says what was saved and where, with Undo", "Dừng timer thì báo đã lưu bao nhiêu, vào đâu, kèm Undo"),
+          },
+          {
+            label: l("Workable, profile", "Workable, hồ sơ"),
+            before: l("Keeps the candidate’s profile next to the actions", "Đặt hồ sơ ứng viên cạnh các hành động"),
+            after: l("Answers, grading guide and decision share one page", "Câu trả lời, gợi ý chấm và nút quyết định nằm chung một trang"),
+          },
+          {
+            label: l("Workable, emails", "Workable, email"),
+            before: l("Separates rejecting someone from emailing them", "Tách việc loại ứng viên khỏi việc gửi email"),
+            after: l("Sending an offer does not mark anyone as hired", "Gửi offer không tự chuyển ai thành đã tuyển"),
+          },
         ],
       },
     },
     {
-      id: "approve",
-      label: l("Approving", "Duyệt đơn"),
-      title: l("Everything needed to say yes fits on one row.", "Đủ thông tin để duyệt, gói trong một dòng."),
+      id: "direction",
+      label: l("Direction", "Định hướng"),
+      title: l("Work that needs attention comes first.", "Việc cần xử lý đứng trước."),
       body: [
         l(
-          "A waiting request sits at the top of the Admin’s to-do list on the Overview. The row gives the type of leave, the dates, the number of days and who else is away then. Approve and Reject are on the same row.",
-          "Đơn đang chờ nằm đầu danh sách việc trên Overview của Admin. Dòng đó ghi loại nghỉ, ngày nghỉ, số ngày và ai cũng nghỉ trong thời gian ấy. Nút Approve và Reject nằm cùng dòng.",
+          "I drew the same Overview in two directions and chose the one built like a workspace: a fixed menu, white cards, colour kept for status. An admin starts the day by checking deadlines and moves between areas all day. The price is width, since the menu takes room from long task names, so it can be collapsed.",
+          "Mình vẽ cùng một màn Overview theo hai hướng và chọn hướng giống một bàn làm việc: menu cố định, thẻ trắng, màu dành cho trạng thái. Admin bắt đầu ngày bằng việc rà hạn chót và chuyển qua lại giữa các phần suốt ngày. Cái giá là bề ngang: menu lấy bớt chỗ của tên công việc dài, nên mình cho thu gọn được.",
         ),
         l(
-          "One click is quick to get wrong, so each decision can be undone from the message that confirms it. To keep the list honest, I also took out three sample tasks whose buttons only hid the row. Everything left leads to something the app can really do.",
-          "Bấm một lần thì cũng dễ bấm nhầm, nên mỗi quyết định đều hoàn tác được ngay trong thông báo xác nhận. Mình cũng bỏ ba việc mẫu mà nút bấm chỉ làm ẩn dòng đi. Những việc còn lại đều dẫn tới thứ app làm được thật.",
-        ),
-        l(
-          "The cost: the Leave requests page has not caught up. There, approval still sits in a row menu, with no undo.",
-          "Cái giá: trang Leave requests chưa theo kịp. Ở đó, duyệt đơn vẫn nằm trong menu của dòng và chưa hoàn tác được.",
+          "AI helped me draft wireframes for the complex flows and build the working app. For wireframes, I gave it the role, the flow, the limits and the states it had to cover, then judged the result against six criteria.",
+          "AI giúp mình phác wireframe cho các luồng phức tạp và dựng app chạy được. Với wireframe, mình đưa vào vai trò, luồng, ràng buộc và các trạng thái phải có, rồi chấm kết quả theo sáu tiêu chí.",
         ),
       ],
-      figure: {
-        image: `${pictures}/approve.gif`,
-        still: `${pictures}/approve-still.webp`,
-        ratio: 1680 / 1140,
-        alt: l(
-          "The Admin approves An Nguyễn’s leave on the Overview, a message confirms it, and Undo brings the request back.",
-          "Admin duyệt đơn nghỉ của An Nguyễn trên Overview, thông báo xác nhận hiện ra, rồi bấm Undo để đưa đơn trở lại.",
-        ),
-        caption: l("Approve, then undo, without leaving the Overview. Sample data.", "Duyệt rồi hoàn tác, không cần rời Overview. Dữ liệu mẫu."),
-      },
     },
     {
-      id: "ask",
-      label: l("Asking", "Xin nghỉ"),
-      title: l("A short day is where the question comes up.", "Ngày thiếu giờ là lúc câu hỏi xuất hiện."),
+      id: "stop",
+      label: l("Stopping a timer", "Dừng timer"),
+      title: l("Decision 1: stopped does not mean correct.", "Quyết định 1: đã dừng chưa chắc đã đúng."),
       body: [
         l(
-          "Seven hours logged out of eight leaves two options: log the missing hour, or ask for time off. Time tracking now says how much is missing and links to the request beside it. The form opens with that day already filled in.",
-          "Ghi 7 trên 8 giờ thì có hai cách: ghi thêm giờ còn thiếu, hoặc xin nghỉ. Time tracking giờ báo rõ còn thiếu bao nhiêu và đặt link xin nghỉ ngay bên cạnh. Form mở ra với ngày đó đã điền sẵn.",
+          "The first version of the new app looked tidy. Starting another task stopped the old timer and saved it. But a timer that belonged to a past day was saved to today, and nobody was asked.",
+          "Bản đầu của app mới trông rất gọn: bấm sang task khác thì timer cũ tự dừng và lưu. Nhưng timer thuộc về một ngày đã qua lại bị lưu vào hôm nay, và không ai được hỏi lại.",
         ),
         l(
-          "This link also exposes a gap. The form only takes whole days, so it cannot match a single missing hour. The previous app did offer half days, and peopleDesk needs them back.",
-          "Đường link này cũng làm lộ một chỗ thiếu. Form chỉ nhận nghỉ cả ngày nên không khớp với một giờ còn thiếu. App cũ có nghỉ nửa ngày, và peopleDesk cần đưa phần này trở lại.",
+          "Now there are two paths. On a normal day, Stop saves at once, says how much went to which task, and offers Undo. If the timer started on an earlier day, or would push the day past eight hours, the app asks you to check first. The timer keeps running until you save.",
+          "Giờ có hai đường. Ngày bình thường, bấm Stop là lưu ngay, báo đã lưu bao nhiêu vào task nào và có nút Undo. Nếu timer chạy từ hôm trước, hoặc sẽ làm tổng ngày vượt tám giờ, app hỏi lại trước. Timer vẫn chạy cho đến khi bạn lưu.",
+        ),
+        l(
+          "The cost: switching tasks now brings up one more question. I accepted it because a wrong entry travels on into reports and invoices.",
+          "Cái giá: đổi task giờ có thêm một câu hỏi. Mình chấp nhận, vì một dòng giờ sai sẽ đi tiếp vào báo cáo và hóa đơn.",
         ),
       ],
-      figure: {
-        image: `${pictures}/request.gif`,
-        still: `${pictures}/request-still.webp`,
-        ratio: 1680 / 1140,
-        alt: l(
-          "From a day that is one hour short, an employee opens the leave form with the date filled in, types a reason and submits it. The request shows as pending.",
-          "Từ ngày thiếu một giờ, nhân viên mở form xin nghỉ đã điền sẵn ngày, nhập lý do rồi gửi. Đơn hiện trạng thái đang chờ.",
-        ),
-        caption: l("From one hour short to a pending request. Sample data.", "Từ một giờ còn thiếu đến đơn đang chờ duyệt. Dữ liệu mẫu."),
-      },
+      child: true,
     },
     {
-      id: "balance",
-      label: l("Still open", "Còn bỏ ngỏ"),
-      title: l("The balance is clear, but one step too early.", "Số dư đã rõ, nhưng xuất hiện sớm một bước."),
+      id: "next-step",
+      label: l("Next step", "Bước tiếp theo"),
+      title: l("Decision 2: every candidate has one next step.", "Quyết định 2: mỗi ứng viên có một bước tiếp theo."),
       body: [
         l(
-          "“10 days” became “8 of 12 days left”, with the days used and the days waiting for approval underneath. That answers the question this story began with.",
-          "“10 days” đã thành “8 of 12 days left”, bên dưới ghi số ngày đã dùng và số ngày đang chờ duyệt. Câu hỏi ở đầu bài đã có lời đáp.",
+          "HR opens a profile after a few days away and has to remember: am I waiting for them, or are they waiting for me? The first version showed every button all the time, even those that made no sense yet. One of them, Accept, could move a person two rounds ahead.",
+          "HR mở một hồ sơ sau vài ngày và phải nhớ lại: mình đang chờ họ, hay họ đang chờ mình? Bản đầu hiện mọi nút mọi lúc, kể cả những nút chưa hợp lý. Trong đó, nút Accept có thể đưa một người nhảy qua hai vòng.",
         ),
         l(
-          "It is on the Overview, though, and not in the request form, where people pick their dates. By my own rule, that is the wrong place to stop. Next, the form should show the balance after the request, count working days only, and warn when two requests overlap.",
-          "Nhưng số dư đang nằm trên Overview, chưa có trong form xin nghỉ, nơi người ta chọn ngày. Theo đúng quy tắc mình đặt ra thì chưa thể dừng ở đây. Bước tiếp theo, form cần cho thấy số dư sau khi gửi đơn, chỉ tính ngày làm việc và cảnh báo khi hai đơn trùng nhau.",
+          "Now each profile opens with a short note on where things stand, and only the actions that fit. Yellow means the hiring team has to act. Blue means the candidate does. The list repeats the same status, so you can find who needs you without opening anyone.",
+          "Giờ mỗi hồ sơ mở đầu bằng một dòng nói rõ tình hình, và chỉ có những nút hợp lúc đó. Màu vàng là đội tuyển dụng cần làm. Màu xanh dương là đang chờ ứng viên. Danh sách cũng ghi trạng thái đó, nên không cần mở từng người mới biết ai đang cần bạn.",
+        ),
+        l(
+          "The cost: anything out of order takes one more click. Evaluating someone who has not replied yet, for example, sits in the “…” menu.",
+          "Cái giá: làm khác thứ tự thì tốn thêm một lần bấm. Ví dụ, đánh giá một người chưa trả lời nằm trong menu “…”.",
         ),
       ],
-      figure: {
-        image: `${pictures}/balance.webp`,
-        ratio: 2310 / 860,
-        alt: l(
-          "Overview cards: a to-do list on the left, and on the right the annual leave balance, 8 of 12 days left, 2 used and 2 pending.",
-          "Các thẻ trên Overview: bên trái là danh sách việc cần làm, bên phải là số dư phép năm, còn 8 trên 12 ngày, đã dùng 2 và đang chờ 2.",
-        ),
-        caption: l("The leave balance on the employee’s Overview. Sample policy and data.", "Số dư phép trên Overview của nhân viên. Chính sách và dữ liệu mẫu."),
+      compare: {
+        before: l("The app says", "App ghi"),
+        after: l("First button", "Nút đầu tiên"),
+        rows: [
+          { label: l("Test handed in", "Đã nộp bài test"), before: "Grade assessment", after: "Mark passed" },
+          { label: l("Invited, no reply", "Đã mời, chưa trả lời"), before: "Waiting for them to pick a time", after: "Change times" },
+          { label: l("Asked to move it", "Xin đổi giờ"), before: "They asked for a different time.", after: "Offer new times" },
+          { label: l("Interview over", "Đã phỏng vấn xong"), before: "The interview is done. Decide if they pass this stage.", after: "Evaluate" },
+        ],
       },
+      figures: [
+        {
+          image: `${pictures}/step.gif`,
+          still: `${pictures}/step-still.webp`,
+          ratio: 3 / 2,
+          alt: l(
+            "HR reads Khoa Pham’s test answers and marks them passed; the next step changes to Evaluate. Maya Tran’s profile then shows a blue box: waiting for them to pick a time.",
+            "HR đọc bài test của Khoa Pham và bấm Mark passed; bước tiếp theo đổi thành Evaluate. Hồ sơ của Maya Tran hiện khung màu xanh dương: đang chờ chọn giờ.",
+          ),
+          caption: l("Grading a test: the answer, the guide and the button are on one page. Then a candidate who is not waiting for HR. Sample data.", "Chấm bài test: câu trả lời, gợi ý chấm và nút bấm nằm chung một trang. Sau đó là một ứng viên chưa cần HR làm gì. Dữ liệu mẫu."),
+        },
+      ],
+      child: true,
+    },
+    {
+      id: "offer",
+      label: l("Sending an offer", "Gửi offer"),
+      title: l("Decision 3: an offer sent is not a hire.", "Quyết định 3: gửi offer chưa phải là đã tuyển."),
+      body: [
+        l(
+          "Between sending an offer and hearing yes there is a wait. In the first version, passing the final decision led straight to confirming the hire. The clue was small: the Offer column always showed zero.",
+          "Giữa lúc gửi offer và lúc nhận được câu trả lời là một khoảng chờ. Ở bản đầu, qua vòng quyết định cuối là sang thẳng bước xác nhận tuyển. Dấu hiệu lộ ra rất nhỏ: cột Offer lúc nào cũng bằng 0.",
+        ),
+        l(
+          "Now HR reads the email before it goes, and the dialog says the person stays in this round until the hire is confirmed. After sending, the next step becomes Confirm hire. Only that marks them as hired and sends the welcome email.",
+          "Giờ HR đọc trước email rồi mới gửi, và hộp thoại nói rõ người này vẫn ở vòng Offer cho đến khi xác nhận tuyển. Gửi xong, bước tiếp theo đổi thành Confirm hire. Chỉ khi xác nhận, họ mới được ghi là đã tuyển và nhận email chào mừng.",
+        ),
+        l(
+          "The cost: one more confirmation. If the person has already said yes on the phone, “Offer already accepted” goes straight to it.",
+          "Cái giá: thêm một lần xác nhận. Nếu ứng viên đã đồng ý qua điện thoại, nút “Offer already accepted” đi thẳng tới bước đó.",
+        ),
+      ],
+      figures: [
+        {
+          image: `${pictures}/offer.gif`,
+          still: `${pictures}/offer-still.webp`,
+          ratio: 3 / 2,
+          alt: l(
+            "HR previews and sends an offer to Khoa Pham, who stays in the Offer round. HR then confirms the hire and the status changes to Hired.",
+            "HR xem trước và gửi offer cho Khoa Pham, người này vẫn ở vòng Offer. Sau đó HR xác nhận tuyển và trạng thái đổi thành Hired.",
+          ),
+          caption: l("Offer, wait, confirm: three separate states. Emails are simulated. Sample data.", "Gửi offer, chờ, xác nhận: ba trạng thái tách biệt. Email chỉ là mô phỏng. Dữ liệu mẫu."),
+        },
+      ],
+      child: true,
+    },
+    {
+      id: "found",
+      label: l("Checking", "Kiểm tra"),
+      title: l("All three mistakes were in the new app, not the old one.", "Cả ba lỗi đều nằm trong app mới, không phải bản cũ."),
+      body: [
+        l(
+          "They appeared only when the new app was checked against the feature list and each flow was run from start to finish in each role, with help from AI. That is a self-check, not a test with users.",
+          "Chúng chỉ lộ ra khi đối chiếu app mới với danh sách chức năng và chạy trọn từng luồng theo từng vai trò, có AI hỗ trợ. Đây là tự kiểm tra, không phải kiểm thử với người dùng.",
+        ),
+      ],
+    },
+    {
+      id: "system",
+      label: "Design system",
+      title: l("Two flows, one way of saying where things stand.", "Hai luồng, một cách nói trạng thái."),
+      body: [
+        l(
+          "The timer bar and the candidate’s next step are the same component with the same recipe: the state in words, then the action. Colour supports the words and never replaces them.",
+          "Thanh timer và bước tiếp theo của ứng viên là cùng một component với cùng công thức: trạng thái bằng chữ, rồi đến hành động. Màu chỉ hỗ trợ, không thay cho chữ.",
+        ),
+        l(
+          "I adapted a design system based on Ant Design v6 to peopleDesk’s colours and type. Both flows use only what that system already has. When a piece was missing, I changed the design instead of drawing a one-off.",
+          "Mình tùy biến bộ design system dựa trên Ant Design v6 theo màu và chữ của peopleDesk. Cả hai luồng chỉ dùng những gì bộ đó có sẵn. Khi thiếu một phần, mình đổi thiết kế thay vì vẽ thêm một kiểu riêng.",
+        ),
+      ],
+      figures: [
+        {
+          image: `${pictures}/status.webp`,
+          ratio: 1600 / 706,
+          alt: l("Three bars built from one component: a running timer in blue, a timer left on since yesterday in yellow, and a candidate ready for an offer in yellow.", "Ba thanh dùng cùng một component: timer đang chạy màu xanh dương, timer quên tắt từ hôm qua màu vàng, và ứng viên sẵn sàng nhận offer màu vàng."),
+          caption: l("One component: a running timer, a forgotten timer, a candidate’s next step.", "Một component: timer đang chạy, timer quên tắt, bước tiếp theo của ứng viên."),
+        },
+      ],
     },
     {
       id: "unproven",
-      label: l("What I don’t know", "Điều chưa biết"),
-      title: l("It works on screen. People have not tried it yet.", "Trên màn hình thì chạy được. Chưa có ai dùng thử."),
+      label: l("Result and limits", "Kết quả và giới hạn"),
+      title: l("It runs from start to finish. People have not tried it yet.", "App chạy được từ đầu đến cuối. Chưa có ai dùng thử."),
       body: [
         l(
-          "Both recordings come from the running prototype. The problems come from reviewing screens, not from watching people, and I have no baseline to compare with. So I can’t say this is faster or easier.",
-          "Hai đoạn ghi hình đều quay từ bản đang chạy. Các vấn đề được tìm ra khi xem màn hình, không phải khi quan sát người dùng, và mình chưa có số liệu gốc để so sánh. Vì vậy mình chưa thể nói bản này nhanh hơn hay dễ dùng hơn.",
+          "Both flows work with sample data: from starting a timer to the report, and from a job post to a confirmed hire. I have no user tests and no numbers from before the redesign, so I can’t say it is faster or easier. Hiring rests on the brief and on other products; I have not interviewed HR staff or candidates.",
+          "Cả hai luồng chạy được với dữ liệu mẫu: từ lúc bấm giờ đến báo cáo, và từ tin tuyển dụng đến khi xác nhận tuyển. Mình chưa thử với người dùng và không có số liệu trước khi thiết kế lại, nên chưa thể nói bản này nhanh hơn hay dễ dùng hơn. Phần Hiring dựa trên brief và các sản phẩm khác, mình chưa phỏng vấn HR hay ứng viên.",
         ),
         l(
-          "The first test is small: about five people each send one request and approve one. I will note whether they finish, how often they open another screen to check something, and where they get stuck. If the rule holds, that second number should be close to zero.",
-          "Bài thử đầu tiên sẽ nhỏ: khoảng năm người, mỗi người gửi một đơn và duyệt một đơn. Mình sẽ ghi lại họ có làm xong không, phải mở màn khác để kiểm tra bao nhiêu lần và kẹt ở đâu. Nếu quy tắc trên đúng, số lần mở màn khác sẽ gần bằng không.",
+          "The next step is a test with about five people, each trying two things: fix a forgotten timer, and take a candidate from a test to an offer. I will note whether they finish, which other screens they open and where they get stuck. Five people can show me problems, not percentages.",
+          "Bước tiếp theo là cho khoảng năm người thử hai việc: sửa một timer quên tắt, và đưa một ứng viên từ bài test đến offer. Mình sẽ ghi lại họ có làm xong không, phải mở thêm màn nào và kẹt ở đâu. Năm người đủ để thấy lỗi, chưa đủ để nói về tỷ lệ.",
         ),
       ],
     },

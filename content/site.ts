@@ -30,7 +30,7 @@ export type Section = {
   label: Text;
   title: Text;
   body: Text[];
-  figure?: Figure;
+  figures?: Figure[];
   /** A before and after table. */
   compare?: { before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
   child?: boolean;
@@ -102,7 +102,7 @@ const outline: Section[] = [
     body: [
       l("Describe what people were trying to do and where it broke down. One real quote, recording or number does more than a paragraph of background.", "Mô tả người dùng đang cố làm gì và bị vướng ở đâu. Một câu trích dẫn, đoạn ghi hình hay con số thật có giá trị hơn cả đoạn văn bối cảnh."),
     ],
-    figure: { art: "dots", caption: l("Evidence: a screenshot, a journey or a chart", "Bằng chứng: ảnh chụp màn hình, hành trình hoặc biểu đồ") },
+    figures: [{ art: "dots", caption: l("Evidence: a screenshot, a journey or a chart", "Bằng chứng: ảnh chụp màn hình, hành trình hoặc biểu đồ") }],
   },
   {
     id: "exploration",
@@ -111,7 +111,7 @@ const outline: Section[] = [
     body: [
       l("Show two or three directions side by side and explain what each one got right.", "Đặt hai hoặc ba hướng cạnh nhau và giải thích điểm hay của từng hướng."),
     ],
-    figure: { art: "tiles", caption: l("Early directions", "Các hướng ban đầu") },
+    figures: [{ art: "tiles", caption: l("Early directions", "Các hướng ban đầu") }],
     child: true,
   },
   {
@@ -130,7 +130,7 @@ const outline: Section[] = [
     body: [
       l("Use large images or short videos, with one caption each. Point at the details you would want a colleague to notice.", "Dùng ảnh lớn hoặc video ngắn, mỗi cái một chú thích. Chỉ ra những chi tiết bạn muốn đồng nghiệp chú ý."),
     ],
-    figure: { art: "steps", caption: l("The final design", "Thiết kế cuối cùng") },
+    figures: [{ art: "steps", caption: l("The final design", "Thiết kế cuối cùng") }],
   },
   {
     id: "reflection",

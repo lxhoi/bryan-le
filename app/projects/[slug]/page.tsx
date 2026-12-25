@@ -64,12 +64,12 @@ export default async function CaseStudy({ params }: Props) {
                 </tbody>
               </table>
             )}
-            {s.figure && (
-              <figure>
-                {s.figure.image ? <Shot {...s.figure} /> : <Art name={s.figure.art ?? "steps"} ratio={16 / 9} />}
-                <figcaption><T text={s.figure.caption} /></figcaption>
+            {s.figures?.map((f) => (
+              <figure key={en(f.caption)}>
+                {f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
+                <figcaption><T text={f.caption} /></figcaption>
               </figure>
-            )}
+            ))}
           </section>
         ))}
         {next !== p && (
