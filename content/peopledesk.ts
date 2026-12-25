@@ -63,6 +63,17 @@ export const peopledesk: Project = {
           "Brief yêu cầu gom các việc nhân sự hằng ngày về một nơi, và giảm thao tác thủ công ở những việc lặp lại như ghi giờ, duyệt nghỉ và tuyển dụng. Mình bắt đầu bằng việc audit 91 màn của peopleDesk bản cũ và ghi lại 144 lỗi sản phẩm: 1 nghiêm trọng, 119 lớn và 24 nhỏ. Ba trong số các lỗi lớn đã định hình phần ghi giờ.",
         ),
       ],
+      figures: [
+        {
+          image: `${pictures}/laptop-week.webp`,
+          ratio: 4 / 3,
+          alt: l(
+            "A laptop on dark stone with the Week view of Time tracking: three tasks, one column per day, today highlighted, daily totals along the bottom.",
+            "Laptop trên nền đá tối mở Time tracking theo tuần: ba task, mỗi ngày một cột, hôm nay được tô màu, hàng dưới cùng là tổng từng ngày.",
+          ),
+          caption: l("The week in the new version: each day’s total sits under its column. Sample data.", "Một tuần trong bản mới: tổng của từng ngày nằm ngay dưới cột ngày đó. Dữ liệu mẫu."),
+        },
+      ],
       compare: {
         before: l("Old peopleDesk", "peopleDesk bản cũ"),
         after: l("Now", "Bản mới"),
@@ -98,6 +109,17 @@ export const peopledesk: Project = {
           "Two people sit at the centre. An employee logs hours every day and needs to be sure they were saved. An HR admin moves many candidates through many rounds and must not lose anyone. I drew both from the brief and the audit, not from interviews, so I treat them as assumptions.",
           "Có hai người dùng ở trung tâm. Nhân viên ghi giờ mỗi ngày và cần biết chắc giờ đã được lưu. Admin nhân sự đưa nhiều ứng viên qua nhiều vòng và không được bỏ sót ai. Mình dựng hai chân dung này từ brief và audit, chưa qua phỏng vấn, nên vẫn coi là giả định.",
         ),
+      ],
+      figures: [
+        {
+          image: `${pictures}/laptop-candidates.webp`,
+          ratio: 4 / 3,
+          alt: l(
+            "A laptop up close with the Candidates list. Each row shows the job, the stage and the next step, such as Evaluate candidate.",
+            "Cận cảnh laptop mở danh sách Candidates. Mỗi dòng ghi vị trí ứng tuyển, vòng hiện tại và bước tiếp theo, ví dụ Evaluate candidate.",
+          ),
+          caption: l("Every candidate across all jobs, each with a round and a next step. Sample data.", "Ứng viên của mọi vị trí, ai cũng có vòng hiện tại và bước tiếp theo. Dữ liệu mẫu."),
+        },
       ],
       child: true,
     },
@@ -191,6 +213,15 @@ export const peopledesk: Project = {
             "Thanh màu vàng báo timer chạy từ hôm qua. Nhân viên mở Review time, sửa giờ kết thúc từ 23:59 thành 17:30 rồi lưu 1 giờ 50 phút vào đúng ngày.",
           ),
           caption: l("A timer left on overnight: check the times first, then save. In the app, 1d means an 8-hour working day. Sample data.", "Timer để quên qua đêm: xem lại giờ rồi mới lưu. Trong app, 1d là một ngày làm việc 8 giờ. Dữ liệu mẫu."),
+        },
+        {
+          image: `${pictures}/laptop-report.webp`,
+          ratio: 4 / 3,
+          alt: l(
+            "A laptop up close with the Team report: total time, billable share and billable amount, then time per project.",
+            "Cận cảnh laptop mở Team report: tổng giờ, tỷ lệ giờ tính phí và số tiền, bên dưới là giờ theo từng dự án.",
+          ),
+          caption: l("Where the hours end up: in the team report they become an amount to bill. Sample data.", "Nơi các giờ đã ghi đi tới: trong báo cáo nhóm, chúng thành số tiền tính cho khách. Dữ liệu mẫu."),
         },
       ],
       child: true,
