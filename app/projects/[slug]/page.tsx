@@ -50,7 +50,7 @@ export default async function CaseStudy({ params }: Props) {
       <Contents sections={p.sections.map(({ id, label, child }) => ({ id, label, child }))} />
       <article className="page study">
         <Art name={p.art} image={p.image} ratio={4 / 3} />
-        <h1 className="serif"><T text={p.title} /></h1>
+        <h1 className="title"><T text={p.title} /></h1>
         <p className="study-summary"><T text={p.summary} /></p>
         <dl className="study-meta">
           {p.meta.map((m) => (
@@ -60,7 +60,7 @@ export default async function CaseStudy({ params }: Props) {
         {p.sections.map((s) => (
           <section key={s.id} id={s.id}>
             <p className="study-label"><T text={s.label} /></p>
-            <h2 className="serif"><T text={s.title} /></h2>
+            <h2 className="title"><T text={s.title} /></h2>
             {s.body.map((b) => <p key={en(b)}><T text={b} /></p>)}
             <Figures list={s.figures?.filter((f) => f.early)} />
             {s.compare && (
@@ -81,7 +81,7 @@ export default async function CaseStudy({ params }: Props) {
         {next !== p && (
           <Link className="study-next" href={`/projects/${next.slug}/`}>
             <span><T text={l("Next project", "Dự án tiếp theo")} /></span>
-            <span className="serif"><T text={next.title} /> →</span>
+            <span className="title"><T text={next.title} /> →</span>
           </Link>
         )}
         <Footer />

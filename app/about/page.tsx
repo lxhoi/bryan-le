@@ -11,7 +11,7 @@ export default function About() {
   return (
     <div className="page">
       <div className="bio">
-        <h1 className="serif"><T text={about.intro} /></h1>
+        <h1 className="title"><T text={about.intro} /></h1>
         {about.body.map((p) => <p key={en(p)}><T text={p} /></p>)}
       </div>
       <h2 className="sr"><T text={l("Experience", "Kinh nghiệm")} /></h2>

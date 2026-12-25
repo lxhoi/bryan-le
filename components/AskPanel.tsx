@@ -36,7 +36,7 @@ export function AskPanel({ onClose }: { onClose: () => void }) {
             </div>
           ))}
         </div>
-        {asked.length === 0 && <p className="serif ask-greeting">{t(ask.greeting)}</p>}
+        {asked.length === 0 && <p className="title ask-greeting">{t(ask.greeting)}</p>}
         <ul>
           {left.map((i) => (
             <li key={i}>

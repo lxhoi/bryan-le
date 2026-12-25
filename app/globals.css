@@ -16,7 +16,6 @@
   --ask: 0px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --sans: "Hanken Grotesk Variable", system-ui, sans-serif;
-  --serif: "Newsreader Variable", Georgia, serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,7 +30,8 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--primary-text); outline-offset: 3px; }
 ::selection { background: var(--primary); color: var(--ink); }
 
-.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.012em; }
+/* The site uses one typeface, so titles stand out by weight. */
+.title { font-weight: 560; letter-spacing: -0.02em; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 6px 12px; background: var(--primary); transform: translateY(-60px); }
 .skip:focus { transform: none; }
@@ -154,8 +154,6 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .study section > p:not(.study-label) { font-size: 17.6px; line-height: 1.65; color: var(--ink-2); margin-bottom: 12px; }
 .study figure { margin-top: 24px; }
 .study figcaption { margin-top: 8px; color: var(--ink-3); }
-/* A case study uses one typeface: weight does the work the serif does elsewhere. */
-body:has(.study) .serif { font-family: var(--sans); font-weight: 560; letter-spacing: -0.02em; }
 .shot, .clip { position: relative; overflow: hidden; }
 .shot img, .clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .clip-toggle {
@@ -217,7 +215,7 @@ body:has(.study) .serif { font-family: var(--sans); font-weight: 560; letter-spa
 .compare td { color: var(--ink-2); }
 .compare td:last-child { color: var(--ink); }
 .study-next { margin-top: 96px; padding: 24px 0; border-block: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; color: var(--ink-2); }
-.study-next .serif { font-size: 26.4px; color: var(--ink); }
+.study-next .title { font-size: 26.4px; color: var(--ink); }
 
 /* Ask panel */
 .ask { position: fixed; z-index: 10; inset: 0 0 0 auto; width: 380px; display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line); animation: slide 0.45s var(--ease) both; }

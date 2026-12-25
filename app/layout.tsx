@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/hanken-grotesk";
-import "@fontsource-variable/newsreader";
 import "./globals.css";
 import { Cursor } from "@/components/Cursor";
 import { Shell } from "@/components/Shell";
