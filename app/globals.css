@@ -36,11 +36,11 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 .skip { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 6px 12px; background: var(--primary); transform: translateY(-60px); }
 .skip:focus { transform: none; }
 
-/* Light paper grain over the whole page. Opacity sets how strong it is. It never catches clicks. */
+/* Light paper grain over the whole page. Opacity sets how strong it is; a larger viewBox makes finer grain. It never catches clicks. */
 body::after {
   content: ""; position: fixed; z-index: 50; inset: 0; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px;
-  mix-blend-mode: multiply; opacity: 0.3;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px;
+  mix-blend-mode: multiply; opacity: 0.2;
 }
 
 /* Round cursor, see components/Cursor.tsx */
