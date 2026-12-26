@@ -27,7 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const Figures = ({ list }: { list?: Figure[] }) =>
   list?.map((f) => (
     <figure key={en(f.caption)}>
-      {f.video ? <Clip {...f} /> : f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
+      {f.pair ? (
+        <div className="pair">
+          {f.pair.map((x) => (
+            <div key={x.image}><p className="pair-label"><T text={x.label} /></p><Shot image={x.image} alt={x.alt} ratio={x.ratio ?? f.ratio} /></div>
+          ))}
+        </div>
+      ) : f.video ? <Clip {...f} /> : f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
       <figcaption><T text={f.caption} /></figcaption>
     </figure>
   ));
@@ -74,7 +80,24 @@ export default async function CaseStudy({ params }: Props) {
                 </tbody>
               </table>
             )}
+            {s.groups && (
+              <div className="groups">
+                {s.groups.map((g) => (
+                  <div key={en(g.title)} data-moved={g.moved || undefined}>
+                    <h3><T text={g.title} /></h3>
+                    <ul>{g.items.map((x) => <li key={en(x)}><T text={x} /></li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            )}
+            {s.flows?.map((f) => (
+              <div className="flow" key={en(f.title)}>
+                <h3><T text={f.title} /></h3>
+                <ol>{f.steps.map((x) => <li key={en(x.text)} data-ask={x.ask || undefined}><T text={x.text} /></li>)}</ol>
+              </div>
+            ))}
             <Figures list={s.figures?.filter((f) => !f.early)} />
+            {s.source && <p className="study-source"><T text={l("Source: ", "Nguồn: ")} /><T text={s.source} /></p>}
           </section>
         ))}
         {next !== p && (

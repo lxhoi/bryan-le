@@ -23,6 +23,8 @@ export type Figure = {
   early?: boolean;
   /** Shape of `image` as width / height. */
   ratio?: number;
+  /** Two pictures one above the other, such as before and after. Each has its own label. */
+  pair?: { label: Text; image: string; alt: Text; ratio?: number }[];
   /** What `image` shows, for people who can't see it. */
   alt?: Text;
 };
@@ -35,6 +37,12 @@ export type Section = {
   figures?: Figure[];
   /** A before and after table. */
   compare?: { before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
+  /** Short lists side by side, such as the areas of a menu. `moved` gives one the accent colour. */
+  groups?: { title: Text; items: Text[]; moved?: boolean }[];
+  /** Steps of a user flow. `ask` marks a step where the app stops to ask. */
+  flows?: { title: Text; steps: { text: Text; ask?: boolean }[] }[];
+  /** Where the claims in this section come from. */
+  source?: Text;
   child?: boolean;
 };
 
