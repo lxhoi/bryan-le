@@ -71,8 +71,8 @@ export const peopledesk: Project = {
       title: l("Three screens, three questions they could not answer.", "Ba màn, ba câu hỏi chưa trả lời được."),
       body: [
         l(
-          "Each pair starts with what the audit found, then what changed. The app name in the original screens has been replaced with peopleDesk; the rest is as it was.",
-          "Mỗi cặp bắt đầu từ lỗi trong audit, rồi đến chỗ đã đổi. Tên app trong ảnh bản đầu được thay bằng peopleDesk, phần còn lại giữ nguyên.",
+          "Each pair starts with what the audit found, then what changed. The app name and logo in the original screens have been replaced with peopleDesk; the rest is as it was.",
+          "Mỗi cặp bắt đầu từ lỗi trong audit, rồi đến chỗ đã đổi. Tên và logo trong ảnh bản đầu được thay bằng peopleDesk, phần còn lại giữ nguyên.",
         ),
       ],
       figures: [
