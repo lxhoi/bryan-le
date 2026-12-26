@@ -124,13 +124,16 @@ const drawings: Record<ArtName, { bg: string; draw: () => React.ReactNode }> = {
   },
 };
 
-export function Art({ name, image, ratio, alt = "" }: { name: ArtName; image?: string; ratio: number; alt?: string }) {
+export function Art({ name, image, gif, ratio, alt = "" }: { name: ArtName; image?: string; gif?: string; ratio: number; alt?: string }) {
   const { bg, draw } = drawings[name];
   return (
     <div className="art" style={{ aspectRatio: ratio, background: image ? undefined : bg }}>
       {image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt={alt} loading="lazy" />
+        <picture>
+          {gif && <source srcSet={gif} media="(prefers-reduced-motion: no-preference)" />}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt={alt} loading="lazy" />
+        </picture>
       ) : (
         <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}>
           {draw()}

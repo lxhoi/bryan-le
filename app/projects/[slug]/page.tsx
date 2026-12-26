@@ -54,7 +54,7 @@ export default async function CaseStudy({ params }: Props) {
       </header>
       <Contents sections={p.sections.map(({ id, label, child }) => ({ id, label, child }))} />
       <article className="page study">
-        <Art name={p.art} image={p.image} ratio={4 / 3} />
+        {p.video ? <Clip video={p.video.src} image={p.image} ratio={4 / 3} alt={p.video.alt} /> : <Art name={p.art} image={p.image} ratio={4 / 3} />}
         <h1 className="title"><T text={p.title} /></h1>
         <p className="study-summary"><T text={p.summary} /></p>
         <dl className="study-meta">

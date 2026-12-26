@@ -7,7 +7,7 @@ import { projects, site, type Project } from "@/content/site";
 function Card({ project: p, order }: { project: Project; order: number }) {
   const inner = (
     <>
-      <Art name={p.art} image={p.image} ratio={p.ratio} />
+      <Art name={p.art} image={p.image} gif={p.gif} ratio={p.ratio} />
       <div className="card-line">
         <h2><T text={p.title} /></h2>
         <span aria-hidden="true">/</span>

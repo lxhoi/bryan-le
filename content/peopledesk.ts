@@ -20,6 +20,14 @@ export const peopledesk: Project = {
   ),
   art: "steps",
   image: `${pictures}/cover.webp`,
+  video: {
+    src: `${pictures}/cover.mp4`,
+    alt: l(
+      "Pieces of the app in turn: a leave request approved on the dashboard, a forgotten timer corrected from 23:59 to 17:30, a request that shows it uses 3 of 10 days left, and a permission change with a summary before saving.",
+      "Lần lượt từng phần của app: duyệt đơn nghỉ ngay trên dashboard, sửa timer quên tắt từ 23:59 thành 17:30, đơn xin nghỉ cho thấy dùng 3 trong 10 ngày còn lại, và đổi quyền có bản tóm tắt trước khi lưu.",
+    ),
+  },
+  gif: `${pictures}/cover.gif`,
   ratio: 4 / 3,
   meta: [
     { label: l("Role", "Vai trò"), value: l("Sole UX designer: audit, card sorting, competitor review, flows, screens", "UX designer, tự làm: audit, card sorting, xem đối thủ, user flow, thiết kế màn") },

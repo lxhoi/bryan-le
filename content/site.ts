@@ -55,6 +55,10 @@ export type Project = {
   summary: Text;
   art: Art;
   image?: string;
+  /** A silent MP4 at the top of the case study. `image` is then the picture shown before it plays. */
+  video?: { src: string; alt: Text };
+  /** An animated GIF for the card on the Work page. Visitors who ask for less motion see `image`. */
+  gif?: string;
   /** Cover shape as width / height. */
   ratio: number;
   /** Set this to link the card to another site instead of a case study. */

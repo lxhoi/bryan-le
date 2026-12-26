@@ -150,7 +150,7 @@ main { padding: var(--start) calc(var(--gutter) + var(--ask)) 0 var(--side); tra
 .study { max-width: 840px; margin-inline: auto; padding-right: 0; }
 main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .shell[data-asking] main:has(.study) { padding-right: calc(var(--gutter) + var(--ask)); }
-.study > .art { animation: arrive 0.7s var(--ease) both; }
+.study > :is(.art, .clip) { animation: arrive 0.7s var(--ease) both; }
 .study h1 { margin-top: 40px; font-size: 44px; line-height: 1.15; }
 .study-summary { margin-top: 8px; font-size: 18.7px; color: var(--ink-2); }
 .study-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
