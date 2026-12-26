@@ -213,7 +213,6 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .compare thead th:first-of-type .icon { color: var(--ink-3); }
 .compare[data-kind="lead"] tbody td:last-child { position: relative; padding-left: 28px; }
 .compare[data-kind="lead"] thead th:last-child { padding-left: 28px; }
-.compare[data-kind="lead"] tbody td:nth-child(2) { padding-right: 24px; }
 .compare[data-kind="lead"] tbody td:last-child::before {
   content: "→"; position: absolute; left: -13px; top: 12px; width: 26px; height: 26px; display: grid; place-items: center;
   border-radius: 50%; background: var(--primary); line-height: 1;
