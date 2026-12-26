@@ -26,7 +26,7 @@ export const peopledesk: Project = {
     { label: l("Duration", "Thời gian"), value: l("3 months", "3 tháng") },
     { label: l("Tools", "Công cụ"), value: l("Figma, a design system based on Ant Design v6, AI for wireframe drafts", "Figma, design system dựa trên Ant Design v6, AI để phác wireframe") },
     { label: l("Guidance", "Hướng dẫn"), value: l("A mentor supplied the base design system and reviewed the work", "Một mentor đưa bộ design system gốc và review") },
-    { label: l("Scope", "Phạm vi"), value: l("Redesign of two flows, Time tracking and Leave, web app for desktop", "Thiết kế lại hai luồng: ghi giờ và nghỉ phép, web app cho desktop") },
+    { label: l("Scope", "Phạm vi"), value: l("Redesign of Time tracking and Leave, with the dashboard and permissions around them, web app for desktop", "Thiết kế lại ghi giờ và nghỉ phép, cùng dashboard và phân quyền đi kèm, web app cho desktop") },
     { label: l("Status", "Tình trạng"), value: l("Working prototype with sample data, not tested with users yet", "Bản chạy thử với dữ liệu mẫu, chưa thử với người dùng") },
   ],
   sections: [
@@ -53,8 +53,8 @@ export const peopledesk: Project = {
           "Mình audit 91 màn của bản đầu và ghi lại 144 lỗi sản phẩm. Có tới 119 lỗi ở mức lớn, nên chỉ nhìn mức độ thì không biết bắt đầu từ đâu. Vì vậy mình gom lại thành 18 nhóm vấn đề và tìm nguyên nhân.",
         ),
         l(
-          "I picked two flows that had complete screens in the original version: time tracking and leave. Their issues looked unrelated: a pause button, a date filter, a balance, a form. Side by side they share one cause: a number or a button appears without what it is based on. Parts of the app that had no original screens are left out of this case study.",
-          "Mình chọn hai luồng có đủ màn ở bản đầu: ghi giờ và nghỉ phép. Các lỗi trông không liên quan: một nút tạm dừng, một bộ lọc ngày, một số dư, một biểu mẫu. Đặt cạnh nhau thì chúng chung một gốc: con số hoặc nút bấm hiện ra mà thiếu căn cứ đi kèm. Những phần bản đầu chưa có màn nào thì không nằm trong bài này.",
+          "I picked two flows that had complete screens in the original version: time tracking and leave. Their issues looked unrelated: a pause button, a date filter, a balance, a form. Side by side they share one cause: a number or a button appears without what it is based on. The dashboard and permissions had the same problem, so they are here too. Parts of the app that had no original screens are left out.",
+          "Mình chọn hai luồng có đủ màn ở bản đầu: ghi giờ và nghỉ phép. Các lỗi trông không liên quan: một nút tạm dừng, một bộ lọc ngày, một số dư, một biểu mẫu. Đặt cạnh nhau thì chúng chung một gốc: con số hoặc nút bấm hiện ra mà thiếu căn cứ đi kèm. Dashboard và phân quyền cũng mắc lỗi đó nên có trong bài. Những phần bản đầu chưa có màn nào thì không.",
         ),
       ],
       source: l("UX/UI audit of the original version, 91 screens. Effects on users are hypotheses, not observed.", "Audit UX/UI bản đầu, 91 màn. Tác động tới người dùng là giả thuyết, chưa quan sát thực tế."),
@@ -141,6 +141,111 @@ export const peopledesk: Project = {
         },
       ],
       source: l("Audit issues UX-59, UX-62, UX-63 and UX-107. The third original screen starts further down the page. New screens use sample data.", "Lỗi UX-59, UX-62, UX-63 và UX-107 trong audit. Ảnh thứ ba của bản đầu lấy từ giữa trang. Màn mới dùng dữ liệu mẫu."),
+      child: true,
+    },
+    {
+      id: "overview-before-after",
+      label: l("Dashboard, before and after", "Dashboard, trước và sau"),
+      title: l("Nine cards, and none says what to do first.", "Chín thẻ, và không thẻ nào nói việc cần làm trước."),
+      body: [
+        l("Both flows start on the dashboard, so I redesigned it with them. The original had one page for everyone. An employee’s own days off sat on the same page as the number of people without a pay rise, and a leave request waiting for approval was nowhere on it.", "Cả hai luồng đều bắt đầu từ dashboard, nên mình thiết kế lại nó cùng lúc. Bản đầu có một trang chung cho mọi người. Số ngày nghỉ của một nhân viên nằm cùng trang với số người chưa được tăng lương, còn đơn nghỉ đang chờ duyệt thì không có ở đâu cả."),
+        l("I started from the job rather than the cards. Each role now opens its own Overview, and near the top is work that can be finished right there. News did not disappear, it moved: birthdays, holidays and people off share one day schedule.", "Mình bắt đầu từ công việc chứ không từ các thẻ. Giờ mỗi vai trò mở ra một Overview riêng, và gần đầu trang là việc có thể xử lý ngay tại đó. Tin tức không mất đi mà chuyển chỗ: sinh nhật, ngày lễ và người đang nghỉ nằm chung trong một lịch theo ngày."),
+      ],
+      compare: {
+        before: l("Original version", "Bản đầu"),
+        after: l("Now", "Bây giờ"),
+        rows: [
+          {
+            label: l("Days off", "Số ngày nghỉ"),
+            before: l("“10 days”", "“10 days”"),
+            after: l("“10 of 12 days left in 2026”", "“10 of 12 days left in 2026”"),
+          },
+          {
+            label: l("Leave waiting for approval", "Đơn nghỉ chờ duyệt"),
+            before: l("Not on the dashboard", "Không có trên dashboard"),
+            after: l("In the first list, with Reject and Approve", "Nằm trong danh sách đầu, có Reject và Approve"),
+          },
+          {
+            label: l("The cost", "Cái giá"),
+            before: l("One page to maintain", "Chỉ phải giữ một trang"),
+            after: l("Three pages that must stay consistent", "Ba trang phải luôn khớp nhau"),
+          },
+        ],
+      },
+      figures: [
+        {
+          ratio: 1440 / 828,
+          pair: [
+            { label: before, image: `${pictures}/overview-before.webp`, alt: l("Original Overview: four balances of 10 days, two team members, a lunch due 11 days ago, then more cards below.", "Overview ở bản đầu: bốn số dư 10 days, hai người trong team, một bữa trưa đã qua 11 ngày, rồi thêm các thẻ bên dưới.") },
+            { label: after, image: `${pictures}/overview-after.webp`, alt: l("New Overview for Admin: company figures, eight items that need action with Approve, Open or Review, and a day schedule.", "Overview mới của Admin: số liệu công ty, tám việc cần xử lý với nút Approve, Open hoặc Review, và lịch trong ngày.") },
+          ],
+          caption: l("What needs me today? The first screen held balances, faces and a lunch from 11 days ago. Now it lists what is waiting, and a leave request can be approved without opening another page.", "Hôm nay có gì cần mình? Màn đầu tiên chỉ có số dư, ảnh đồng nghiệp và một bữa trưa đã qua 11 ngày. Giờ là danh sách việc đang chờ, và có thể duyệt đơn nghỉ mà không cần mở trang khác."),
+        },
+        {
+          ratio: 1440 / 828,
+          pair: [
+            { label: l("Now: Manager", "Bây giờ: Manager"), image: `${pictures}/overview-manager.webp`, alt: l("Manager Overview: timesheets and leave requests waiting for approval, things to do, quick actions.", "Overview của Manager: bảng giờ và đơn nghỉ chờ duyệt, việc cần làm, thao tác nhanh.") },
+            { label: l("Now: Employee", "Bây giờ: Employee"), image: `${pictures}/overview-employee.webp`, alt: l("Employee Overview: 7 of 8 hours logged today, hours this week, things to do, 10 of 12 leave days left.", "Overview của Employee: hôm nay đã ghi 7 trên 8 giờ, số giờ trong tuần, việc cần làm, phép năm còn 10 trên 12 ngày.") },
+          ],
+          caption: l("Same layout, a different first answer. A manager sees what is waiting for approval. An employee sees today’s hours, then the leave they have left.", "Cùng bố cục, nhưng câu trả lời đầu tiên khác nhau. Quản lý thấy việc đang chờ duyệt. Nhân viên thấy số giờ hôm nay, rồi đến số ngày phép còn lại."),
+        },
+      ],
+      source: l("User journey map v2 and audit issues UX-33 and UX-123. A company name was removed from the original screen. New screens use sample data.", "User journey map v2, lỗi UX-33 và UX-123 trong audit. Đã bỏ tên một công ty khỏi màn bản đầu. Màn mới dùng dữ liệu mẫu."),
+      child: true,
+    },
+    {
+      id: "access-before-after",
+      label: l("Permissions, before and after", "Phân quyền, trước và sau"),
+      title: l("A switch that changes what people can do, without saying what.", "Một công tắc đổi quyền của người khác mà không nói đổi điều gì."),
+      body: [
+        l("Which pages a person can open, and whether they may approve leave, is decided here. In the original, a role was edited through a list of switches. Some of its text was still placeholder, so I judged the structure instead: no way to say whose data a role may see, and no step showing who a change would affect.", "Ai mở được trang nào và có được duyệt nghỉ hay không đều quyết định ở đây. Ở bản đầu, một vai trò được sửa qua danh sách công tắc. Một phần chữ vẫn là nội dung mẫu, nên mình xét cấu trúc: không có chỗ chọn vai trò đó xem được dữ liệu của ai, và không có bước cho biết thay đổi ảnh hưởng tới ai."),
+        l("Now permissions are named after what people do in the app. Before anything is saved, one summary lists what is taken away, what is added and how many people have the role. Reading it is an extra step, and here I kept it on purpose: a wrong switch changes the app for everyone in that role at once.", "Giờ quyền được gọi tên theo việc người dùng làm trong app. Trước khi lưu, một bản tóm tắt liệt kê điều gì bị bỏ, điều gì được thêm và vai trò đó có bao nhiêu người. Đọc nó là thêm một bước, và ở đây mình cố ý giữ: bật nhầm một ô là app thay đổi ngay với mọi người trong vai trò đó."),
+      ],
+      compare: {
+        before: l("Original version", "Bản đầu"),
+        after: l("Now", "Bây giờ"),
+        rows: [
+          {
+            label: l("What is it?", "Quyền gì?"),
+            before: l("A switch and a line of description", "Một công tắc và một dòng mô tả"),
+            after: l("A function, then View, Create, Edit, Delete or Approve", "Một chức năng, rồi View, Create, Edit, Delete hoặc Approve"),
+          },
+          {
+            label: l("Whose data?", "Dữ liệu của ai?"),
+            before: l("Not stated", "Không nói"),
+            after: l("Own, team or company", "Của mình, của team hoặc cả công ty"),
+          },
+          {
+            label: l("Who is affected?", "Ảnh hưởng tới ai?"),
+            before: l("17 managers in one list, 4 in another", "Nơi ghi 17 quản lý, nơi ghi 4"),
+            after: l("The number of people, beside the role and in the summary", "Số người, ghi cạnh vai trò và trong bản tóm tắt"),
+          },
+          {
+            label: l("Admin rights", "Quyền của Admin"),
+            before: l("Shown as switches that look editable", "Hiện như công tắc sửa được"),
+            after: l("Locked, so nobody can shut everyone out", "Khóa lại, để không ai lỡ tay chặn cả công ty"),
+          },
+        ],
+      },
+      figures: [
+        {
+          early: true,
+          video: `${pictures}/access.mp4`,
+          image: `${pictures}/access.webp`,
+          ratio: 4 / 3,
+          alt: l("An admin removes View Invoices from the Manager role, widens leave data from team to company, then opens Review and save. The summary names two people, the page removed, what they can no longer do and the wider data. The admin saves.", "Admin bỏ quyền View Invoices của vai trò Manager, mở dữ liệu nghỉ phép từ team ra cả công ty, rồi bấm Review and save. Bản tóm tắt ghi hai người bị ảnh hưởng, trang bị bỏ, việc không còn làm được và phần dữ liệu được mở rộng. Admin bấm lưu."),
+          caption: l("Two small ticks, then what they mean for two managers, before it is saved. Sample data.", "Hai lần bấm nhỏ, rồi đến ý nghĩa của chúng với hai quản lý, trước khi lưu. Dữ liệu mẫu."),
+        },
+        {
+          ratio: 1440 / 828,
+          pair: [
+            { label: before, image: `${pictures}/access-before.webp`, alt: l("Original Edit admin role screen: two columns of switches, each titled Permission name with placeholder text.", "Màn Edit admin role ở bản đầu: hai cột công tắc, ô nào cũng có tiêu đề Permission name và chữ mẫu.") },
+            { label: after, image: `${pictures}/access-after.webp`, alt: l("New Permissions screen for the Manager role with 2 people: a table of functions by View, Create, Edit, Delete and Approve.", "Màn Permissions mới của vai trò Manager, 2 người: bảng chức năng theo View, Create, Edit, Delete và Approve.") },
+          ],
+          caption: l("What does this switch do? The original did not say, even for Admin. Now each row is a page of the app, and a dash means that action does not exist there.", "Công tắc này làm gì? Bản đầu không nói, kể cả với vai trò Admin. Giờ mỗi dòng là một trang trong app, và dấu gạch nghĩa là trang đó không có thao tác này."),
+        },
+      ],
+      source: l("Audit issues UX-88, UX-89 and UX-90. In the prototype, the data setting takes effect for leave and hiring only.", "Lỗi UX-88, UX-89 và UX-90 trong audit. Trong bản chạy thử, phần chọn dữ liệu mới có tác dụng với nghỉ phép và tuyển dụng."),
       child: true,
     },
     {
@@ -543,13 +648,13 @@ export const peopledesk: Project = {
             l("Audit of 91 screens, 18 pain points", "Audit 91 màn, 18 nhóm vấn đề"),
             l("Sitemap, competitor review, user flows", "Sitemap, xem đối thủ, user flow"),
             l("Adapted design system", "Design system đã tùy biến"),
-            l("Working prototype of both flows", "Bản chạy thử của cả hai luồng"),
+            l("Working prototype: both flows, dashboard, permissions", "Bản chạy thử: hai luồng, dashboard, phân quyền"),
           ],
         },
         {
           title: l("What went well", "Điều làm tốt"),
           items: [
-            l("The six screens above each trace back to an audit issue", "Sáu màn ở trên đều truy về được lỗi trong audit"),
+            l("The eight before and after screens each trace back to an audit issue", "Tám màn so sánh trước và sau đều truy về được lỗi trong audit"),
             l("Gaps in my draft were caught before anyone used it", "Chỗ thiếu của bản nháp được phát hiện trước khi có người dùng"),
           ],
         },
