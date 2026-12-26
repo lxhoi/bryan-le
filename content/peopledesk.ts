@@ -464,7 +464,7 @@ export const peopledesk: Project = {
             { label: l("Enough days: information", "Đủ ngày: chỉ là thông tin"), image: `${pictures}/ds-ok.webp`, ratio: 2040 / 150, alt: l("Neutral line: uses 3 days, 10 of 12 left in 2026.", "Dòng trung tính: dùng 3 ngày, còn 10 trên 12 của năm 2026.") },
             { label: l("More than is left: a warning", "Quá số ngày còn lại: cảnh báo"), image: `${pictures}/ds-over.webp`, ratio: 2040 / 222, alt: l("Line with a warning icon: uses 13 days, 10 of 12 left. This is more than you have left.", "Dòng có icon cảnh báo: dùng 13 ngày, còn 10 trên 12. Đơn vượt quá số ngày còn lại.") },
           ],
-          caption: l("Same component, same place. Only the icon and the wording change. Sample data.", "Cùng component, cùng vị trí. Chỉ đổi icon và câu chữ. Dữ liệu mẫu."),
+          caption: l("Same component, same place. Only the colour and the wording change. Sample data.", "Cùng component, cùng vị trí. Chỉ đổi màu và câu chữ. Dữ liệu mẫu."),
         },
       ],
       compare: {
