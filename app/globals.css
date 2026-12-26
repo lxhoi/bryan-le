@@ -83,27 +83,6 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 }
 .side a[aria-current] { padding-left: 14px; color: var(--primary-text); }
 .side a[aria-current]::before { transform: none; }
-/* Contents of a case study: Roman numerals for main parts, plain numbers for the parts inside them.
-   The same numbers sit on the section labels in the page. */
-.side-contents, .study { counter-reset: part; }
-.side-contents a:not([data-child]), .study section:not([data-child]) { counter-increment: part; counter-set: sub; }
-.side-contents a[data-child], .study section[data-child] { counter-increment: sub; }
-/* Moves up in a short window so every row stays in view, and scrolls if there is still no room. */
-.side-contents { top: clamp(72px, 100vh - 540px, var(--start)); max-height: calc(100vh - 80px); overflow-y: auto; scrollbar-width: none; max-width: calc(var(--side) - var(--gutter) - 8px); }
-/* The room on the right is what the dot takes on the left, so the current row moves over without wrapping differently. */
-.side-contents a { padding-right: 14px; }
-.side-contents a:focus-visible { outline-offset: -2px; }
-.side-contents a[aria-current] { padding-right: 0; }
-.side-contents a > span { display: grid; grid-template-columns: 24px 1fr; gap: 6px; }
-.side-contents a > span::before { content: counter(part, upper-roman); font-variant-numeric: tabular-nums; }
-.side-contents a:not([data-child]) { font-weight: 560; }
-.side-contents a:not([data-child], [aria-current]) { color: var(--ink); }
-.side-contents a:not([data-child]):not(:first-child) { margin-top: 8px; }
-.side-contents a[data-child] { margin-left: 30px; }
-.side-contents a[data-child] > span { grid-template-columns: 10px 1fr; }
-.side-contents a[data-child] > span::before { content: counter(sub); }
-.study section:not([data-child]) > .study-label::before { content: counter(part, upper-roman) ". "; }
-.study section[data-child] > .study-label::before { content: counter(part, upper-roman) "." counter(sub) ". "; }
 .ask-open {
   position: fixed; z-index: 6; top: 14px; right: calc(var(--gutter) - 12px + var(--ask)); width: 44px; height: 44px;
   display: grid; place-items: center; color: var(--ink-3); transition: right 0.45s var(--ease), color 0.2s;
@@ -232,7 +211,6 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 @media (hover: hover) {
   .top-name:hover .logo { background-color: var(--primary); }
   /* Any words you can press turn gold. Skipped: buttons that are already gold, and cards, where only the title line changes. */
-  .side-contents a:not([data-child], [aria-current]):hover,
   :is(a, button):not(.primary, .skip, .card):hover, :is(a, button):not(.primary, .skip, .card):hover *,
   .card-line:hover, .card-line:hover * { color: var(--primary); }
   .note-new:hover { border-color: var(--primary-text); }
@@ -246,8 +224,6 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 
 @media (max-width: 1100px) {
   :root { --side: 180px; }
-  .side-contents { font-size: 14.3px; }
-  .side-contents a[data-child] { margin-left: 14px; }
   main:has(.study) { padding-right: calc(var(--gutter) + var(--ask)); }
   .shell[data-asking] { --ask: 0px; }
 }

@@ -27,7 +27,7 @@ export function Contents({ sections }: { sections: Pick<Section, "id" | "label" 
     <nav className="side side-contents" aria-label={t(l("On this page", "Trong trang này"))}>
       {sections.map((s) => (
         <a key={s.id} href={`#${s.id}`} data-child={s.child || undefined} aria-current={s.id === active ? "location" : undefined}>
-          <span>{t(s.label)}</span>
+          {t(s.label)}
         </a>
       ))}
     </nav>

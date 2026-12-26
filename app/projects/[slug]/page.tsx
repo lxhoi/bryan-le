@@ -63,7 +63,7 @@ export default async function CaseStudy({ params }: Props) {
           ))}
         </dl>
         {p.sections.map((s) => (
-          <section key={s.id} id={s.id} data-child={s.child || undefined}>
+          <section key={s.id} id={s.id}>
             <p className="study-label"><T text={s.label} /></p>
             <h2 className="title"><T text={s.title} /></h2>
             {s.body.map((b) => <p key={en(b)}><T text={b} /></p>)}
