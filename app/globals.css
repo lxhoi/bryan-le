@@ -83,6 +83,19 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 }
 .side a[aria-current] { padding-left: 14px; color: var(--primary-text); }
 .side a[aria-current]::before { transform: none; }
+/* Contents of a case study: Roman numerals for main parts, plain numbers for the parts inside them.
+   The same numbers sit on the section labels in the page. */
+.side-contents, .study { counter-reset: part; }
+.side-contents a:not([data-child]), .study section:not([data-child]) { counter-increment: part; counter-set: sub; }
+.side-contents a[data-child], .study section[data-child] { counter-increment: sub; }
+.side-contents { max-width: calc(var(--side) - var(--gutter) - 12px); }
+.side-contents a, .side-contents a[aria-current] { display: grid; grid-template-columns: 24px 1fr; gap: 6px; padding-left: 0; }
+.side-contents a[data-child] { margin-left: 30px; grid-template-columns: 12px 1fr; }
+.side-contents a[aria-current] { font-weight: 560; }
+.side-contents a::before { content: counter(part, upper-roman); position: static; width: auto; height: auto; background: none; transform: none; font-variant-numeric: tabular-nums; }
+.side-contents a[data-child]::before { content: counter(sub); }
+.study section:not([data-child]) > .study-label::before { content: counter(part, upper-roman) ". "; }
+.study section[data-child] > .study-label::before { content: counter(part, upper-roman) "." counter(sub) ". "; }
 .ask-open {
   position: fixed; z-index: 6; top: 14px; right: calc(var(--gutter) - 12px + var(--ask)); width: 44px; height: 44px;
   display: grid; place-items: center; color: var(--ink-3); transition: right 0.45s var(--ease), color 0.2s;
