@@ -6,8 +6,7 @@ import { Clip } from "@/components/Clip";
 import { Contents } from "@/components/Contents";
 import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
-import { Rich, T } from "@/components/Lang";
-import { Pair } from "@/components/Pair";
+import { T } from "@/components/Lang";
 import { Shot } from "@/components/Shot";
 import { projects, type Figure } from "@/content/site";
 import { en, l } from "@/content/text";
@@ -28,9 +27,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const Figures = ({ list }: { list?: Figure[] }) =>
   list?.map((f) => (
-    <figure key={en(f.title ?? f.caption ?? "")}>
-      {f.pair ? <Pair {...f} /> : f.video ? <Clip {...f} /> : f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
-      {f.caption && <figcaption><T text={f.caption} /></figcaption>}
+    <figure key={en(f.caption)}>
+      {f.pair ? (
+        <div className="pair">
+          {f.pair.map((x) => (
+            <div key={x.image}><p className="pair-label"><T text={x.label} /></p><Shot image={x.image} alt={x.alt} ratio={x.ratio ?? f.ratio} /></div>
+          ))}
+        </div>
+      ) : f.video ? <Clip {...f} /> : f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
+      <figcaption><T text={f.caption} /></figcaption>
     </figure>
   ));
 
@@ -66,31 +71,15 @@ export default async function CaseStudy({ params }: Props) {
           ))}
         </dl>
         {p.sections.map((s) => (
-          <section key={s.id} id={s.id} data-child={s.child || undefined}>
-            <p className="study-label">{s.badge && <b><T text={s.badge} /></b>}<T text={s.label} /></p>
+          <section key={s.id} id={s.id}>
+            <p className="study-label"><T text={s.label} /></p>
             <h2 className="title"><T text={s.title} /></h2>
-            {s.body.map((b) => <p key={en(b)}><Rich text={b} /></p>)}
-            {s.pull && <p className="pull"><T text={s.pull} /></p>}
-            {s.bars && (
-              <figure className="bars">
-                <dl>
-                  {s.bars.rows.map((x) => (
-                    <div key={en(x.label)} data-accent={x.accent || undefined}><dt><T text={x.label} /></dt><dd>{<T text={x.value} />}<i style={{ width: `${x.share * 100}%` }} /></dd></div>
-                  ))}
-                </dl>
-                <figcaption><T text={s.bars.note} /></figcaption>
-              </figure>
-            )}
-            {s.stats && (
-              <dl className="stats">
-                {s.stats.map((x) => <div key={en(x.text)} data-accent={x.accent || undefined}><dt><T text={x.text} /></dt><dd>{x.value}</dd></div>)}
-              </dl>
-            )}
+            {s.body.map((b) => <p key={en(b)}><T text={b} /></p>)}
             <Figures list={s.figures?.filter((f) => f.early)} />
             {s.compare && (
-              <table className="compare" data-kind={s.compare.kind}>
+              <table className="compare">
                 <thead>
-                  <tr><td /><th scope="col"><span>{s.compare.kind === "change" && <Icon name="cross" />}<T text={s.compare.before} /></span></th><th scope="col"><span>{s.compare.kind === "change" && <Icon name="check" />}<T text={s.compare.after} /></span></th></tr>
+                  <tr><td /><th scope="col"><T text={s.compare.before} /></th><th scope="col"><T text={s.compare.after} /></th></tr>
                 </thead>
                 <tbody>
                   {s.compare.rows.map((row) => (
@@ -99,22 +88,11 @@ export default async function CaseStudy({ params }: Props) {
                 </tbody>
               </table>
             )}
-            {s.cost && <p className="cost"><Icon name="scale" /><span><b><T text={l("The cost", "Cái giá")} /></b> <T text={s.cost} /></span></p>}
-            {s.cards && (
-              <div className="cards">
-                {s.cards.map((c) => (
-                  <div key={en(c.title)}>
-                    <h3><Icon name={c.icon} /><T text={c.title} /></h3>
-                    <dl>{c.rows.map((x) => <div key={en(x.text)}>{x.label && <dt><T text={x.label} /></dt>}<dd><T text={x.text} /></dd></div>)}</dl>
-                  </div>
-                ))}
-              </div>
-            )}
             {s.groups && (
               <div className="groups">
                 {s.groups.map((g) => (
                   <div key={en(g.title)} data-moved={g.moved || undefined}>
-                    <h3>{g.icon && <Icon name={g.icon} />}<T text={g.title} /></h3>
+                    <h3><T text={g.title} /></h3>
                     <ul>{g.items.map((x) => <li key={en(x)}><T text={x} /></li>)}</ul>
                   </div>
                 ))}
