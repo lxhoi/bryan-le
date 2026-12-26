@@ -706,13 +706,63 @@ export const peopledesk: Project = {
       ],
     },
     {
-      id: "unproven",
-      label: l("Still to prove", "Cần kiểm chứng"),
-      title: l("Here is what could still prove me wrong.", "Đây là những điều có thể cho thấy mình sai."),
+      id: "walkthrough",
+      label: l("Self walkthrough", "Tự đi qua"),
+      title: l("I ran five tasks myself and got stuck in four places.", "Mình tự đi qua năm nhiệm vụ và thấy bốn chỗ dễ vướng."),
       body: [
         l(
-          "The next step is a test with about five people: fix a forgotten timer, ask for leave around a holiday, then approve it as a manager. Five people can show me problems, not percentages. Each decision has a way to fail that I will be watching for.",
-          "Bước tiếp theo là cho khoảng năm người thử: sửa một timer quên tắt, xin nghỉ quanh một ngày lễ, rồi duyệt đơn đó trong vai quản lý. Năm người đủ để thấy lỗi, chưa đủ để nói về tỷ lệ. Mỗi quyết định có một kiểu thất bại mà mình sẽ để ý.",
+          "Before inviting anyone, I went through each test task in the running app, one role at a time: fix a forgotten timer, ask for leave, pick the first job of the day, approve a request, change a permission. This is a self-check, not user testing. I know the app, so finishing a task proves little. What counts is where a first-time user could stop.",
+          "Trước khi mời ai, mình đi qua từng nhiệm vụ trên app đang chạy, theo từng vai trò: sửa timer quên tắt, xin nghỉ, chọn việc đầu ngày, duyệt đơn, đổi quyền. Đây là tự đánh giá, chưa phải test với người dùng. Mình biết sẵn app nên làm xong cũng không chứng minh được gì. Điều đáng ghi lại là chỗ người mới có thể dừng lại.",
+        ),
+      ],
+      figures: [
+        {
+          early: true,
+          ratio: 1440 / 828,
+          pair: [
+            { label: "Overview", image: `${pictures}/walk-overview.webp`, alt: l("Overview on Tuesday morning: the weekly chart shows 2d 1h 50m logged on Monday, with no warning about the running timer.", "Overview sáng thứ Ba: biểu đồ tuần ghi 2d 1h 50m vào thứ Hai, không có cảnh báo về timer đang chạy.") },
+            { label: "Time tracking", image: `${pictures}/walk-time.webp`, alt: l("Time tracking at the same moment: Monday shows 0m, and a bar asks to check the times of the timer.", "Màn Time tracking cùng lúc đó: thứ Hai ghi 0m, và một thanh nhắc xem lại giờ của timer.") },
+          ],
+          caption: l("One forgotten timer, two numbers for Monday. Overview already counts 17h 50m as logged and does not ask you to check. Time tracking shows 0m until you check the times and save.", "Cùng một timer quên tắt, hai con số khác nhau cho thứ Hai. Overview đã tính 17 giờ 50 phút là giờ đã ghi và không nhắc xem lại. Time tracking ghi 0m cho đến khi bạn xem lại giờ và lưu."),
+        },
+      ],
+      compare: {
+        before: l("What I saw", "Mình thấy gì"),
+        after: l("What to change next", "Sẽ sửa thế nào"),
+        rows: [
+          {
+            label: l("Forgotten timer", "Timer quên tắt"),
+            before: l("Overview counts unsaved hours as logged and gives no warning", "Overview tính cả giờ chưa lưu và không cảnh báo"),
+            after: l("Show the same warning on both screens, and keep unsaved hours out of the total", "Hai màn dùng chung một cảnh báo, giờ chưa lưu không cộng vào tổng"),
+          },
+          {
+            label: l("Leave around Tet", "Nghỉ quanh Tết"),
+            before: l("4 to 12 February uses 2 days, but the form does not say why", "Từ 4 đến 12/2 chỉ tốn 2 ngày, nhưng biểu mẫu không nói vì sao"),
+            after: l("Name the holidays and weekends that were not counted", "Ghi rõ ngày lễ và cuối tuần nào không tính"),
+          },
+          {
+            label: l("Approving", "Duyệt đơn"),
+            before: l("Once the Undo message is gone, the decision cannot be changed", "Thông báo Undo biến mất là không đổi quyết định được nữa"),
+            after: l("Allow a change from the request details until the leave starts", "Cho đổi trong chi tiết đơn, đến trước ngày nghỉ"),
+          },
+          {
+            label: l("Permissions", "Phân quyền"),
+            before: l("After saving, “Check a person” opens on yourself, not on someone affected", "Lưu xong, “Check a person” mở ra chính bạn, không phải người vừa bị đổi quyền"),
+            after: l("Open it on a person in the role that changed", "Mở sẵn một người trong vai trò vừa đổi"),
+          },
+        ],
+      },
+      source: l("Self walkthrough of the working prototype, with help from AI and sample data. These four are not fixed yet.", "Tự đi qua bản chạy thử, có AI hỗ trợ, với dữ liệu mẫu. Bốn chỗ này chưa sửa."),
+      child: true,
+    },
+    {
+      id: "unproven",
+      label: l("User test plan", "Kế hoạch test"),
+      title: l("The next step: five people, and three ways to prove me wrong.", "Bước tiếp theo: năm người, và ba điều có thể cho thấy mình sai."),
+      body: [
+        l(
+          "The script, five tasks across three roles and the note sheet are ready, about 20 minutes a person. No session has taken place yet. Five people can show me problems, not percentages. Each decision has a way to fail that I will be watching for.",
+          "Lời dẫn, năm nhiệm vụ cho ba vai trò và phiếu ghi đã sẵn sàng, mỗi người khoảng 20 phút. Chưa có buổi nào diễn ra. Năm người đủ để thấy lỗi, chưa đủ để nói về tỷ lệ. Mỗi quyết định có một kiểu thất bại mà mình sẽ để ý.",
         ),
       ],
       compare: {
