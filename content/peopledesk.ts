@@ -30,12 +30,23 @@ export const peopledesk: Project = {
   gif: `${pictures}/cover.gif`,
   ratio: 4 / 3,
   meta: [
-    { label: l("Role", "Vai trò"), value: l("Sole UX designer: audit, card sorting, competitor review, flows, screens", "UX designer, tự làm: audit, card sorting, xem đối thủ, user flow, thiết kế màn") },
-    { label: l("Duration", "Thời gian"), value: l("3 months", "3 tháng") },
-    { label: l("Tools", "Công cụ"), value: l("Figma, a design system based on Ant Design v6, AI for wireframe drafts", "Figma, design system dựa trên Ant Design v6, AI để phác wireframe") },
-    { label: l("Guidance", "Hướng dẫn"), value: l("A mentor supplied the base design system and reviewed the work", "Một mentor đưa bộ design system gốc và review") },
-    { label: l("Scope", "Phạm vi"), value: l("Redesign of Time tracking and Leave, with the dashboard and permissions around them, web app for desktop", "Thiết kế lại ghi giờ và nghỉ phép, cùng dashboard và phân quyền đi kèm, web app cho desktop") },
-    { label: l("Status", "Tình trạng"), value: l("Working prototype with sample data, not tested with users yet", "Bản chạy thử với dữ liệu mẫu, chưa thử với người dùng") },
+    { icon: "person", label: l("Role", "Vai trò"), value: l("UX designer, solo", "UX designer, tự làm"), note: l("Audit, card sorting, competitor review, flows, screens", "Audit, card sorting, xem đối thủ, user flow, thiết kế màn") },
+    { icon: "hourglass", label: l("Duration", "Thời gian"), value: l("3 months", "3 tháng") },
+    { icon: "figma", label: l("Tools", "Công cụ"), value: "Figma" },
+    { icon: "talk", label: l("Guidance", "Hướng dẫn"), value: l("One mentor", "Một mentor"), note: l("Supplied the base design system and reviewed the work", "Đưa bộ design system gốc và review") },
+    { icon: "screen", label: l("Platform", "Nền tảng"), value: "Web app", note: l("Designed for desktop", "Thiết kế cho desktop") },
+    { icon: "flask", label: l("Status", "Tình trạng"), value: l("Working prototype", "Bản chạy thử"), note: l("Sample data, not tested with users yet", "Dữ liệu mẫu, chưa thử với người dùng") },
+    {
+      icon: "layers",
+      label: l("Scope", "Phạm vi"),
+      value: l("Redesign of two flows and the parts around them", "Thiết kế lại hai luồng và những phần đi kèm"),
+      items: [
+        { icon: "clock", text: l("Time tracking", "Ghi giờ") },
+        { icon: "calendar", text: l("Leave", "Nghỉ phép") },
+        { icon: "grid", text: "Dashboard" },
+        { icon: "lock", text: l("Permissions", "Phân quyền") },
+      ],
+    },
   ],
   sections: [
     {
