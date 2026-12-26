@@ -7,8 +7,8 @@ import type { Project } from "./site";
 import { l } from "./text";
 
 const pictures = "/work/peopledesk";
-const before = l("Before: the original version", "Trước: bản đầu");
-const after = l("After: the current app", "Sau: app hiện tại");
+const before = l("Original version", "Bản đầu");
+const after = l("Current app", "App hiện tại");
 
 export const peopledesk: Project = {
   slug: "peopledesk",
@@ -61,12 +61,23 @@ export const peopledesk: Project = {
     },
     {
       id: "before-after",
-      label: l("Time tracking, before and after", "Ghi giờ, trước và sau"),
+      label: l("Before and after", "Trước và sau"),
+      title: l("Four areas, one question for each screen: what is this based on?", "Bốn phần, mỗi màn một câu hỏi: cái này dựa vào đâu?"),
+      body: [
+        l(
+          "Each pair starts with what the audit found, then what changed. The app name and logo in the original screens have been replaced with peopleDesk.",
+          "Mỗi cặp ảnh bắt đầu từ lỗi trong audit, rồi đến chỗ đã đổi. Tên và logo trong ảnh bản đầu được thay bằng peopleDesk.",
+        ),
+      ],
+    },
+    {
+      id: "time-before-after",
+      label: l("Time tracking", "Ghi giờ"),
       title: l("Three time screens, three questions they could not answer.", "Ba màn ghi giờ, ba câu hỏi chưa trả lời được."),
       body: [
         l(
-          "Each pair starts with what the audit found, then what changed. The app name and logo in the original screens have been replaced with peopleDesk; the rest is as it was.",
-          "Mỗi cặp bắt đầu từ lỗi trong audit, rồi đến chỗ đã đổi. Tên và logo trong ảnh bản đầu được thay bằng peopleDesk, phần còn lại giữ nguyên.",
+          "Hours pass through three screens: the day they are logged, the week, then the report. A number that is unclear on the first stays unclear in the last.",
+          "Giờ làm đi qua ba màn: ngày ghi giờ, tuần, rồi báo cáo. Con số không rõ ở màn đầu thì đến báo cáo vẫn không rõ.",
         ),
       ],
       figures: [
@@ -109,7 +120,7 @@ export const peopledesk: Project = {
     },
     {
       id: "leave-before-after",
-      label: l("Leave, before and after", "Nghỉ phép, trước và sau"),
+      label: l("Leave", "Nghỉ phép"),
       title: l("Three leave screens, and nothing to decide with.", "Ba màn nghỉ phép, và không có gì để dựa vào khi quyết định."),
       body: [
         l("The leave screens had most of the parts: balances, a form, a calendar, statuses. They were missing the links between them.", "Màn nghỉ phép có gần đủ các phần: số dư, biểu mẫu, lịch, trạng thái. Thứ còn thiếu là mối liên hệ giữa chúng."),
@@ -145,7 +156,7 @@ export const peopledesk: Project = {
     },
     {
       id: "overview-before-after",
-      label: l("Dashboard, before and after", "Dashboard, trước và sau"),
+      label: l("Dashboard", "Dashboard"),
       title: l("Nine cards, and none says what to do first.", "Chín thẻ, và không thẻ nào nói việc cần làm trước."),
       body: [
         l("Both flows start on the dashboard, so I redesigned it with them. The original had one page for everyone. An employee’s own days off sat on the same page as the number of people without a pay rise, and a leave request waiting for approval was nowhere on it.", "Cả hai luồng đều bắt đầu từ dashboard, nên mình thiết kế lại nó cùng lúc. Bản đầu có một trang chung cho mọi người. Số ngày nghỉ của một nhân viên nằm cùng trang với số người chưa được tăng lương, còn đơn nghỉ đang chờ duyệt thì không có ở đâu cả."),
@@ -195,7 +206,7 @@ export const peopledesk: Project = {
     },
     {
       id: "access-before-after",
-      label: l("Permissions, before and after", "Phân quyền, trước và sau"),
+      label: l("Permissions", "Phân quyền"),
       title: l("A switch that changes what people can do, without saying what.", "Một công tắc đổi quyền của người khác mà không nói đổi điều gì."),
       body: [
         l("Which pages a person can open, and whether they may approve leave, is decided here. In the original, a role was edited through a list of switches. Some of its text was still placeholder, so I judged the structure instead: no way to say whose data a role may see, and no step showing who a change would affect.", "Ai mở được trang nào và có được duyệt nghỉ hay không đều quyết định ở đây. Ở bản đầu, một vai trò được sửa qua danh sách công tắc. Một phần chữ vẫn là nội dung mẫu, nên mình xét cấu trúc: không có chỗ chọn vai trò đó xem được dữ liệu của ai, và không có bước cho biết thay đổi ảnh hưởng tới ai."),
@@ -654,7 +665,7 @@ export const peopledesk: Project = {
         {
           title: l("What went well", "Điều làm tốt"),
           items: [
-            l("The eight before and after screens each trace back to an audit issue", "Tám màn so sánh trước và sau đều truy về được lỗi trong audit"),
+            l("The eight redesigned screens above each trace back to an audit issue", "Tám màn so sánh ở trên đều truy về được lỗi trong audit"),
             l("Gaps in my draft were caught before anyone used it", "Chỗ thiếu của bản nháp được phát hiện trước khi có người dùng"),
           ],
         },
