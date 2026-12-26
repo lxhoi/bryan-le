@@ -83,7 +83,6 @@ body::after {
 .side { position: fixed; z-index: 6; top: var(--start); left: var(--gutter); display: flex; flex-direction: column; align-items: flex-start; color: var(--ink-3); }
 /* Every row starts at the logo's left edge; the current one moves over to make room for its dot. */
 .side a { position: relative; padding: 2px 0; transition: color 0.3s ease, padding 0.3s var(--ease); }
-.side a[data-child] { margin-left: 12px; }
 .side a::before {
   content: ""; position: absolute; left: 0; top: calc(50% - 3px); width: 6px; height: 6px;
   border-radius: 50%; background: var(--primary); transform: scale(0); transition: transform 0.3s var(--ease);

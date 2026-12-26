@@ -46,6 +46,7 @@ export type Section = {
   flows?: { title: Text; steps: { text: Text; ask?: boolean }[] }[];
   /** Where the claims in this section come from. */
   source?: Text;
+  /** Belongs to the section above it, so the contents list leaves it out. */
   child?: boolean;
 };
 

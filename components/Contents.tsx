@@ -5,7 +5,7 @@ import type { Section } from "@/content/site";
 import { l } from "@/content/text";
 import { useText } from "./Lang";
 
-export function Contents({ sections }: { sections: Pick<Section, "id" | "label" | "child">[] }) {
+export function Contents({ sections }: { sections: Pick<Section, "id" | "label">[] }) {
   const t = useText();
   const [active, setActive] = useState<string | undefined>(sections[0]?.id);
 
@@ -26,7 +26,7 @@ export function Contents({ sections }: { sections: Pick<Section, "id" | "label" 
   return (
     <nav className="side side-contents" aria-label={t(l("On this page", "Trong trang này"))}>
       {sections.map((s) => (
-        <a key={s.id} href={`#${s.id}`} data-child={s.child || undefined} aria-current={s.id === active ? "location" : undefined}>
+        <a key={s.id} href={`#${s.id}`} aria-current={s.id === active ? "location" : undefined}>
           {t(s.label)}
         </a>
       ))}
