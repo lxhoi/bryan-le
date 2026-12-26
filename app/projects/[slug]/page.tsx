@@ -90,6 +90,12 @@ export default async function CaseStudy({ params }: Props) {
                 ))}
               </div>
             )}
+            {s.palettes?.map((g) => (
+              <div className="palette" key={en(g.title)}>
+                <h3><T text={g.title} /></h3>
+                <ul>{g.colors.map((c) => <li key={c.hex}><i style={{ background: c.hex }} /><span>{c.hex}</span><T text={c.use} /></li>)}</ul>
+              </div>
+            ))}
             {s.flows?.map((f) => (
               <div className="flow" key={en(f.title)}>
                 <h3><T text={f.title} /></h3>

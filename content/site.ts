@@ -39,6 +39,8 @@ export type Section = {
   compare?: { before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
   /** Short lists side by side, such as the areas of a menu. `moved` gives one the accent colour. */
   groups?: { title: Text; items: Text[]; moved?: boolean }[];
+  /** Colour chips with what each colour is for. */
+  palettes?: { title: Text; colors: { hex: string; use: Text }[] }[];
   /** Steps of a user flow. `ask` marks a step where the app stops to ask. */
   flows?: { title: Text; steps: { text: Text; ask?: boolean }[] }[];
   /** Where the claims in this section come from. */

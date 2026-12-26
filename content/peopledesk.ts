@@ -526,6 +526,43 @@ export const peopledesk: Project = {
       },
     },
     {
+      id: "brand",
+      label: l("Brand colour", "Màu thương hiệu"),
+      title: l("From teal to violet, and from four accents to one.", "Từ xanh ngọc sang tím, và từ bốn màu nhấn còn một."),
+      body: [
+        l(
+          "The original screens were teal. The brief asked the new version to follow the brand guideline, where the main colour is violet. Swapping one hue for another would have met that. The original screens had a second problem: teal, dark blue, red and gold were all used as accents, so colour could not say what to press or what was wrong. Red marked the open tab, and also a total that was not an error.",
+          "Bản đầu dùng xanh ngọc. Brief yêu cầu bản mới theo brand guideline, trong đó màu chính là tím. Chỉ thay màu này bằng màu kia là đủ yêu cầu. Nhưng màn ở bản đầu còn một vấn đề khác: xanh ngọc, xanh đậm, đỏ và vàng đều dùng làm màu nhấn, nên nhìn màu không biết nên bấm gì hay chỗ nào có lỗi. Màu đỏ vừa đánh dấu tab đang mở, vừa dùng cho một con số tổng không hề sai.",
+        ),
+        l(
+          "So violet became the only accent: for the main button, links, where you are and progress. Yellow, red and green are left for status, always next to words.",
+          "Vì vậy mình chỉ giữ tím làm màu nhấn: cho nút chính, link, chỗ đang đứng và thanh tiến độ. Vàng, đỏ và xanh lá để dành cho trạng thái, luôn đi kèm chữ.",
+        ),
+      ],
+      palettes: [
+        {
+          title: l("Original version", "Bản đầu"),
+          colors: [
+            { hex: "#56BAB4", use: l("Brand, headers, some numbers", "Thương hiệu, mảng đầu menu, một số con số") },
+            { hex: "#457889", use: l("Buttons, icons, open menu item", "Nút, icon, mục menu đang mở") },
+            { hex: "#A64342", use: l("Open tab, a total", "Tab đang mở, một con số tổng") },
+            { hex: "#BDA946", use: l("Pause button, overtime", "Nút tạm dừng, giờ làm thêm") },
+          ],
+        },
+        {
+          title: l("Current app", "App hiện tại"),
+          colors: [
+            { hex: "#6D4AFF", use: l("Main button, links. White text on it reaches 5.15:1 (AA)", "Nút chính, link. Chữ trắng trên nền này đạt 5,15:1 (AA)") },
+            { hex: "#EAE8FF", use: l("Where you are: open menu item, chosen day", "Chỗ đang đứng: mục menu đang mở, ngày đang chọn") },
+            { hex: "#FAAD14", use: l("Status: needs attention", "Trạng thái: cần chú ý") },
+            { hex: "#52C41A", use: l("Status: done", "Trạng thái: đã xong") },
+          ],
+        },
+      ],
+      source: l("The brief, the brand guideline and the design system tokens. Original colours were sampled from its screens.", "Brief, brand guideline và token của design system. Màu bản đầu lấy mẫu từ chính các màn đó."),
+      child: true,
+    },
+    {
       id: "result",
       label: l("Result and lessons", "Kết quả và bài học"),
       title: l("It runs from start to finish, with sample data and no users yet.", "App chạy được từ đầu đến cuối, với dữ liệu mẫu và chưa có người dùng."),

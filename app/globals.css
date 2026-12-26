@@ -89,7 +89,7 @@ h1, h2, h3 { font: inherit; text-wrap: balance; }
 .side-contents a:not([data-child]), .study section:not([data-child]) { counter-increment: part; counter-set: sub; }
 .side-contents a[data-child], .study section[data-child] { counter-increment: sub; }
 /* Moves up in a short window so every row stays in view, and scrolls if there is still no room. */
-.side-contents { top: clamp(72px, 100vh - 510px, var(--start)); max-height: calc(100vh - 80px); overflow-y: auto; scrollbar-width: none; max-width: calc(var(--side) - var(--gutter) - 8px); }
+.side-contents { top: clamp(72px, 100vh - 540px, var(--start)); max-height: calc(100vh - 80px); overflow-y: auto; scrollbar-width: none; max-width: calc(var(--side) - var(--gutter) - 8px); }
 /* The room on the right is what the dot takes on the left, so the current row moves over without wrapping differently. */
 .side-contents a { padding-right: 14px; }
 .side-contents a:focus-visible { outline-offset: -2px; }
@@ -199,6 +199,11 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .groups > div { padding-top: 12px; border-top: 2px solid var(--line); }
 .groups > [data-moved] { border-color: var(--primary); }
 .groups li { margin-top: 6px; line-height: 1.45; color: var(--ink-2); }
+.palette { margin-top: 28px; }
+.palette ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 16px; margin-top: 10px; }
+.palette li { line-height: 1.45; color: var(--ink-2); }
+.palette i { display: block; height: 72px; margin-bottom: 8px; border: 1px solid var(--line); }
+.palette span { display: block; color: var(--ink); }
 .flow { margin-top: 28px; }
 .flow ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin-top: 10px; }
 .flow li { position: relative; padding: 12px; line-height: 1.4; border: 1px solid var(--line); color: var(--ink-2); }
@@ -264,6 +269,7 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
   .study h1 { font-size: 37.4px; }
   .study h2 { font-size: 27.5px; }
   .study section { padding-top: 64px; }
+  .palette ul { grid-template-columns: 1fr 1fr; }
   .flow ol { grid-template-columns: 1fr; }
   .flow li + li::before { content: "↓"; right: auto; left: 50%; top: -22px; transform: translateX(-50%); }
   .note textarea, .note input { font-size: 17.6px; }
