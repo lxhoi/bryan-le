@@ -45,6 +45,11 @@ export function T({ text }: { text: Text }) {
   return <>{useText()(text)}</>;
 }
 
+/** Text where **double stars** mark the words to read first. */
+export function Rich({ text }: { text: Text }) {
+  return <>{useText()(text).split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
+}
+
 export function LangSwitch() {
   const lang = useLang();
   const other = lang === "en" ? "vi" : "en";

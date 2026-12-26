@@ -13,8 +13,16 @@ import { l, type Text } from "./text";
 export type Art =
   | "sun" | "orbit" | "bars" | "dots" | "tiles" | "waves" | "curve" | "steps";
 
+/** A place on a screen in the pixels of a 1440 by 828 window: left, top, width, height. */
+export type Area = [number, number, number, number];
+
+/** One side of a pair. `focus` cuts the picture to a part that stays readable: left, top, width. `marks` outline what `say` is about. */
+export type Side = { label: Text; image: string; alt: Text; ratio?: number; say?: Text; focus?: [number, number, number]; marks?: Area[] };
+
 export type Figure = {
-  caption: Text;
+  caption?: Text;
+  /** A heading above a pair, usually the question both screens should answer. */
+  title?: Text;
   /** A drawn placeholder, used until there is an `image`. */
   art?: Art;
   image?: string;
@@ -24,8 +32,12 @@ export type Figure = {
   early?: boolean;
   /** Shape of `image` as width / height. */
   ratio?: number;
-  /** Two pictures one above the other, such as before and after. Each has its own label. */
-  pair?: { label: Text; image: string; alt: Text; ratio?: number }[];
+  /** Two pictures to compare: first the old, then the new. */
+  pair?: Side[];
+  /** Puts the pair one above the other, for wide cuts. */
+  stack?: boolean;
+  /** The pair shows two versions of equal standing, so neither is marked as the better one. */
+  same?: boolean;
   /** What `image` shows, for people who can't see it. */
   alt?: Text;
 };
@@ -33,13 +45,26 @@ export type Figure = {
 export type Section = {
   id: string;
   label: Text;
+  /** A small tag beside the label, such as "Decision 1". */
+  badge?: Text;
   title: Text;
+  /** **Double stars** mark the words to read first. */
   body: Text[];
+  /** The one sentence to remember, set large. */
+  pull?: Text;
+  /** Key numbers in a row. `accent` marks the one that matters most. */
+  stats?: { value: string; text: Text; accent?: boolean }[];
+  /** Amounts drawn to scale. `share` is the length, from 0 to 1. */
+  bars?: { rows: { label: Text; value: Text; share: number; accent?: boolean }[]; note: Text };
+  /** Cards side by side, such as one for each kind of user. */
+  cards?: { icon: IconName; title: Text; rows: { label?: Text; text: Text }[] }[];
   figures?: Figure[];
-  /** A before and after table. */
-  compare?: { before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
+  /** A table of two columns. `change` goes from worse to better, `lead` from a cause to what follows. */
+  compare?: { kind: "change" | "lead"; before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
   /** Short lists side by side, such as the areas of a menu. `moved` gives one the accent colour. */
-  groups?: { title: Text; items: Text[]; moved?: boolean }[];
+  groups?: { title: Text; items: Text[]; moved?: boolean; icon?: IconName }[];
+  /** What the choice in this section costs. */
+  cost?: Text;
   /** Colour chips with what each colour is for. */
   palettes?: { title: Text; colors: { hex: string; use: Text }[] }[];
   /** Steps of a user flow. `ask` marks a step where the app stops to ask. */

@@ -55,26 +55,29 @@ export const peopledesk: Project = {
       title: l("The timer says 19 hours. You worked for less than two.", "Đồng hồ báo 19 giờ. Bạn làm chưa đến hai giờ."),
       body: [
         l("You forgot to stop the timer yesterday afternoon. Saving 19 hours is wrong. Deleting it loses the work you did do.", "Chiều hôm qua bạn quên tắt timer. Lưu 19 giờ thì sai, mà xóa đi thì mất luôn phần đã làm."),
-        l("Leave has the same trap. A form offers to add 2 days before you have chosen a date. A manager opens a request and cannot see who else will be away. In both flows the button is ready before the facts are. This case study is about finding that pattern, first in the original version, then in my own draft of the new one, and designing around it.", "Nghỉ phép cũng có cái bẫy đó. Biểu mẫu mời thêm 2 ngày khi bạn còn chưa chọn ngày nào. Quản lý mở một đơn mà không biết hôm đó còn ai nghỉ. Ở cả hai luồng, nút bấm có sẵn trước khi có đủ thông tin. Bài này kể cách mình nhận ra điều đó, trước ở bản đầu, rồi ở chính bản nháp của app mới, và thiết kế lại quanh nó."),
+        l("Leave has the same trap: a form offers to add 2 days before you choose a date, and a manager opens a request without knowing who else is away. **In both flows the button is ready before the facts are.** This case study is about finding that pattern, first in the original version, then in my own draft, and designing around it.", "Nghỉ phép cũng có cái bẫy đó: biểu mẫu mời thêm 2 ngày khi bạn chưa chọn ngày nào, còn quản lý mở một đơn mà không biết hôm đó ai cũng nghỉ. **Ở cả hai luồng, nút bấm có sẵn trước khi có đủ thông tin.** Bài này kể cách mình nhận ra điều đó, trước ở bản đầu, rồi ở chính bản nháp của mình, và thiết kế lại quanh nó."),
       ],
+      bars: {
+        rows: [
+          { label: l("The timer says", "Timer báo"), value: l("19h", "19 giờ"), share: 1 },
+          { label: l("You worked", "Bạn đã làm"), value: l("1h 50m", "1 giờ 50 phút"), share: 0.0965, accent: true },
+        ],
+        note: l("Example from the app: a timer started at 15:40, work ended at 17:30, and the timer was found at 10:40 the next day.", "Ví dụ trong app: bấm giờ lúc 15:40, nghỉ tay lúc 17:30, đến 10:40 hôm sau mới thấy timer còn chạy."),
+      },
     },
     {
       id: "problem",
       label: l("Context and problem", "Bối cảnh và vấn đề"),
       title: l("The original screens asked for an answer without giving the facts.", "Màn hình ở bản đầu đòi câu trả lời mà không đưa đủ thông tin."),
       body: [
-        l(
-          "The brief had a business goal: bring daily HR work into one place, with less manual effort in logging hours, approving leave and hiring. For the people using it, the goal is simpler: finish the task and be sure it was recorded.",
-          "Brief đặt ra mục tiêu kinh doanh: gom việc nhân sự hằng ngày về một nơi, và giảm thao tác thủ công khi ghi giờ, duyệt nghỉ và tuyển dụng. Với người dùng, mục tiêu đơn giản hơn: làm xong việc và chắc rằng việc đó đã được ghi nhận.",
-        ),
-        l(
-          "I audited 91 screens of the original version and logged 144 product issues. 119 of them were rated major, so severity alone could not tell me where to start. I grouped them into 18 pain points and looked for causes instead.",
-          "Mình audit 91 màn của bản đầu và ghi lại 144 lỗi sản phẩm. Có tới 119 lỗi ở mức lớn, nên chỉ nhìn mức độ thì không biết bắt đầu từ đâu. Vì vậy mình gom lại thành 18 nhóm vấn đề và tìm nguyên nhân.",
-        ),
-        l(
-          "I picked two flows that had complete screens in the original version: time tracking and leave. Their issues looked unrelated: a pause button, a date filter, a balance, a form. Side by side they share one cause: a number or a button appears without what it is based on. The dashboard and permissions had the same problem, so they are here too. Parts of the app that had no original screens are left out.",
-          "Mình chọn hai luồng có đủ màn ở bản đầu: ghi giờ và nghỉ phép. Các lỗi trông không liên quan: một nút tạm dừng, một bộ lọc ngày, một số dư, một biểu mẫu. Đặt cạnh nhau thì chúng chung một gốc: con số hoặc nút bấm hiện ra mà thiếu căn cứ đi kèm. Dashboard và phân quyền cũng mắc lỗi đó nên có trong bài. Những phần bản đầu chưa có màn nào thì không.",
-        ),
+        l("The brief had a business goal: bring daily HR work into one place, with less manual effort in logging hours, approving leave and hiring. For the people using it, the goal is simpler: finish the task and be sure it was recorded.", "Brief đặt ra mục tiêu kinh doanh: gom việc nhân sự hằng ngày về một nơi, và giảm thao tác thủ công khi ghi giờ, duyệt nghỉ và tuyển dụng. Với người dùng, mục tiêu đơn giản hơn: làm xong việc và chắc rằng việc đó đã được ghi nhận."),
+        l("The audit rated 119 of 144 issues as major, so severity could not tell me where to start. I looked for causes instead. In the two flows with complete original screens, time tracking and leave, a pause button, a date filter, a balance and a form shared one: **a number or a button appears without what it is based on.** The dashboard and permissions had it too, so they are here as well.", "Audit xếp 119 trên 144 lỗi ở mức lớn, nên chỉ nhìn mức độ thì không biết bắt đầu từ đâu. Mình chuyển sang tìm nguyên nhân. Ở hai luồng có đủ màn trong bản đầu là ghi giờ và nghỉ phép, một nút tạm dừng, một bộ lọc ngày, một số dư và một biểu mẫu chung một gốc: **con số hoặc nút bấm hiện ra mà thiếu căn cứ đi kèm.** Dashboard và phân quyền cũng mắc lỗi đó nên có trong bài."),
+      ],
+      stats: [
+        { value: "91", text: l("screens audited", "màn được audit") },
+        { value: "144", text: l("product issues logged", "lỗi sản phẩm") },
+        { value: "119", text: l("of them rated major", "lỗi trong số đó ở mức lớn") },
+        { value: "18", text: l("groups of problems", "nhóm vấn đề"), accent: true },
       ],
       source: l("UX/UI audit of the original version, 91 screens. Effects on users are hypotheses, not observed.", "Audit UX/UI bản đầu, 91 màn. Tác động tới người dùng là giả thuyết, chưa quan sát thực tế."),
     },
@@ -101,37 +104,28 @@ export const peopledesk: Project = {
       ],
       figures: [
         {
-          ratio: 1440 / 828,
+          title: l("Is the timer running?", "Timer có đang chạy?"),
+          ratio: 4 / 3,
           pair: [
-            { label: before, image: `${pictures}/day-before.webp`, alt: l("Original daily report: eight tasks, each with a pause or play button and a tick, some without a start time.", "Báo cáo ngày ở bản đầu: tám task, dòng nào cũng có nút dừng hoặc chạy và dấu tick, có dòng chưa có giờ bắt đầu.") },
-            { label: after, image: `${pictures}/day-after.webp`, alt: l("New Time tracking day: one bar for the running timer, the week on top, today’s total and two saved entries.", "Màn Time tracking mới: một thanh cho timer đang chạy, tuần ở trên, tổng giờ hôm nay và hai dòng đã lưu.") },
+            { label: before, image: `${pictures}/day-before.webp`, say: l("Tasks that never started still have a pause button and a tick.", "Task chưa bắt đầu vẫn có nút tạm dừng và dấu tick."), focus: [846, 408, 560], marks: [[1290, 590, 104, 226]], alt: l("Original daily report: eight tasks, each with a pause or play button and a tick, some without a start time.", "Báo cáo ngày ở bản đầu: tám task, dòng nào cũng có nút dừng hoặc chạy và dấu tick, có dòng chưa có giờ bắt đầu.") },
+            { label: after, image: `${pictures}/day-after.webp`, say: l("One bar names the one running timer. The table holds only saved hours.", "Một thanh ghi rõ timer đang chạy. Bảng chỉ chứa giờ đã lưu."), focus: [490, 0, 640], marks: [[552, 16, 540, 76]], alt: l("New Time tracking day: one bar for the running timer, the week on top, today’s total and two saved entries.", "Màn Time tracking mới: một thanh cho timer đang chạy, tuần ở trên, tổng giờ hôm nay và hai dòng đã lưu.") },
           ],
-          caption: l(
-            "Is the timer running? Tasks that never started had a pause button and every row had a tick. Now one bar names the one running timer, and the table holds only what is saved.",
-            "Timer có đang chạy? Task chưa bắt đầu vẫn có nút tạm dừng và dòng nào cũng có dấu tick. Giờ một thanh ghi rõ timer đang chạy, còn bảng chỉ chứa giờ đã lưu.",
-          ),
         },
         {
-          ratio: 1440 / 828,
+          title: l("Which period is this?", "Đang xem kỳ nào?"),
+          ratio: 1,
           pair: [
-            { label: before, image: `${pictures}/week-before.webp`, alt: l("Original weekly view: the date range covers January 2023 while every row is dated 03/09/2023.", "Màn weekly ở bản đầu: khoảng ngày chọn cả tháng 1/2023 nhưng mọi dòng ghi 03/09/2023.") },
-            { label: after, image: `${pictures}/week-after.webp`, alt: l("New week view: seven days from 14 to 20 December, one column a day, with daily and weekly totals.", "Màn tuần mới: bảy ngày từ 14 đến 20/12, mỗi ngày một cột, có tổng ngày và tổng tuần.") },
+            { label: before, image: `${pictures}/week-before.webp`, say: l("The filter says January, the rows say September.", "Bộ lọc chọn tháng 1, các dòng lại ghi tháng 9."), focus: [270, 290, 540], marks: [[282, 314, 250, 50], [288, 424, 96, 392]], alt: l("Original weekly view: the date range covers January 2023 while every row is dated 03/09/2023.", "Màn weekly ở bản đầu: khoảng ngày chọn cả tháng 1/2023 nhưng mọi dòng ghi 03/09/2023.") },
+            { label: after, image: `${pictures}/week-after.webp`, say: l("Seven days, seven columns, and totals on the same screen.", "Bảy ngày là bảy cột, tổng cộng ngay trên màn đó."), focus: [876, 215, 540], marks: [[860, 692, 554, 46]], alt: l("New week view: seven days from 14 to 20 December, one column a day, with daily and weekly totals.", "Màn tuần mới: bảy ngày từ 14 đến 20/12, mỗi ngày một cột, có tổng ngày và tổng tuần.") },
           ],
-          caption: l(
-            "Which period is this? “Weekly” covered a whole month and the rows showed another one. Now a week is seven columns, and the totals add up on the same screen.",
-            "Đang xem kỳ nào? “Weekly” chọn cả một tháng, còn các dòng lại ghi tháng khác. Giờ một tuần là bảy cột, và các số tổng cộng ngay trên màn đó.",
-          ),
         },
         {
-          ratio: 1440 / 828,
+          title: l("How was it counted?", "Số giờ tính thế nào?"),
+          ratio: 4 / 3,
           pair: [
-            { label: before, image: `${pictures}/report-before.webp`, alt: l("Original time report: the table of hours is titled Time off history, and 08:30 to 13:00 counts as 4 hours.", "Báo cáo giờ ở bản đầu: bảng giờ làm có tiêu đề Time off history, và 08:30 đến 13:00 ghi là 4 giờ.") },
-            { label: after, image: `${pictures}/report-after.webp`, alt: l("New personal report: the period, total time, billable share and hours for each project.", "Báo cáo cá nhân mới: kỳ báo cáo, tổng giờ, phần tính phí và số giờ của từng dự án.") },
+            { label: before, image: `${pictures}/report-before.webp`, say: l("08:30 to 13:00 counts as 4 hours, with no reason given.", "08:30 đến 13:00 ghi là 4 giờ mà không giải thích."), focus: [846, 408, 560], marks: [[866, 762, 380, 42]], alt: l("Original time report: the table of hours is titled Time off history, and 08:30 to 13:00 counts as 4 hours.", "Báo cáo giờ ở bản đầu: bảng giờ làm có tiêu đề Time off history, và 08:30 đến 13:00 ghi là 4 giờ.") },
+            { label: after, image: `${pictures}/report-after.webp`, say: l("The report states its period and its units: 1d is 8 hours.", "Báo cáo ghi rõ kỳ và đơn vị: 1d là 8 giờ."), focus: [270, 60, 560], marks: [[278, 116, 542, 28], [374, 222, 322, 48]], alt: l("New personal report: the period, total time, billable share and hours for each project.", "Báo cáo cá nhân mới: kỳ báo cáo, tổng giờ, phần tính phí và số giờ của từng dự án.") },
           ],
-          caption: l(
-            "How was it counted? Hours sat under the title “Time off history”, and 08:30 to 13:00 became 4 hours with no reason. Now the report states its period and its units: 1d is 8 hours, 1w is 5 days.",
-            "Số giờ tính thế nào? Bảng giờ mang tiêu đề “Time off history”, và 08:30 đến 13:00 thành 4 giờ mà không giải thích. Giờ báo cáo ghi rõ kỳ và đơn vị: 1d là 8 giờ, 1w là 5 ngày.",
-          ),
         },
       ],
       source: l("Audit issues UX-67, UX-68 and UX-106, all rated major. New screens use sample data.", "Lỗi UX-67, UX-68 và UX-106 trong audit, đều ở mức lớn. Màn mới dùng dữ liệu mẫu."),
@@ -146,28 +140,28 @@ export const peopledesk: Project = {
       ],
       figures: [
         {
-          ratio: 1440 / 828,
+          title: l("How many days do I have?", "Mình còn mấy ngày?"),
+          ratio: 4 / 3,
           pair: [
-            { label: before, image: `${pictures}/leave-before.webp`, alt: l("Original Time off page: vacation, bereavement, public holidays, sickness and Covid-19 absence each show 10 days, next to a calendar without a legend.", "Màn Time off ở bản đầu: nghỉ phép, nghỉ tang, ngày lễ, nghỉ ốm và nghỉ Covid-19 đều ghi 10 days, cạnh một lịch không có chú thích màu.") },
-            { label: after, image: `${pictures}/leave-after.webp`, alt: l("New My calendar: 7 of 12 annual leave days left in 2026, 2 used and 3 pending, with each request on the calendar.", "Màn My calendar mới: phép năm còn 7 trên 12 ngày của 2026, đã dùng 2, đang chờ 3, kèm từng đơn trên lịch.") },
+            { label: before, image: `${pictures}/leave-before.webp`, say: l("Every type says 10 days. Granted, used or left?", "Loại nào cũng ghi 10 days. Được cấp, đã dùng hay còn lại?"), focus: [270, 176, 560], marks: [[344, 346, 408, 62], [418, 452, 334, 62]], alt: l("Original Time off page: vacation, bereavement, public holidays, sickness and Covid-19 absence each show 10 days, next to a calendar without a legend.", "Màn Time off ở bản đầu: nghỉ phép, nghỉ tang, ngày lễ, nghỉ ốm và nghỉ Covid-19 đều ghi 10 days, cạnh một lịch không có chú thích màu.") },
+            { label: after, image: `${pictures}/leave-after.webp`, say: l("The year, what is left, what is used and what is pending.", "Ghi rõ năm nào, còn bao nhiêu, đã dùng và đang chờ bao nhiêu."), focus: [976, 166, 440], marks: [[1044, 220, 350, 164]], alt: l("New My calendar: 7 of 12 annual leave days left in 2026, 2 used and 3 pending, with each request on the calendar.", "Màn My calendar mới: phép năm còn 7 trên 12 ngày của 2026, đã dùng 2, đang chờ 3, kèm từng đơn trên lịch.") },
           ],
-          caption: l("How many days do I have? Every type said “10 days”: granted, used or left? Now the balance states the year, what is left, used and pending, and the calendar has a legend.", "Mình còn mấy ngày? Loại nào cũng ghi “10 days”, không rõ là được cấp, đã dùng hay còn lại. Giờ số dư ghi rõ năm nào, còn bao nhiêu, đã dùng và đang chờ bao nhiêu, và lịch có chú thích."),
         },
         {
-          ratio: 1440 / 828,
+          title: l("What will this request cost?", "Đơn này tốn mấy ngày?"),
+          ratio: 4 / 3,
           pair: [
-            { label: before, image: `${pictures}/request-before.webp`, alt: l("Original request form: both dates are empty, yet the button says Add 2 days.", "Biểu mẫu xin nghỉ ở bản đầu: hai ô ngày còn trống nhưng nút ghi Add 2 days.") },
-            { label: after, image: `${pictures}/request-after.webp`, alt: l("New request form: 22 to 24 December uses 3 days, 10 of 12 left, and two colleagues are away then.", "Biểu mẫu mới: từ 22 đến 24/12 dùng 3 ngày, còn 10 trên 12, và có hai đồng nghiệp cũng nghỉ.") },
+            { label: before, image: `${pictures}/request-before.webp`, say: l("The button adds 2 days while both dates are empty.", "Nút mời thêm 2 ngày khi hai ô ngày còn trống."), focus: [340, 340, 640], marks: [[368, 748, 130, 54]], alt: l("Original request form: both dates are empty, yet the button says Add 2 days.", "Biểu mẫu xin nghỉ ở bản đầu: hai ô ngày còn trống nhưng nút ghi Add 2 days.") },
+            { label: after, image: `${pictures}/request-after.webp`, say: l("The form counts working days and shows who else is away.", "Biểu mẫu đếm ngày làm việc và cho biết ai cũng nghỉ."), focus: [360, 90, 640], marks: [[372, 330, 344, 100]], alt: l("New request form: 22 to 24 December uses 3 days, 10 of 12 left, and two colleagues are away then.", "Biểu mẫu mới: từ 22 đến 24/12 dùng 3 ngày, còn 10 trên 12, và có hai đồng nghiệp cũng nghỉ.") },
           ],
-          caption: l("What will this cost me? The button said “Add 2 days” while both dates were empty. Now the form counts the working days you chose and shows them next to what you have.", "Đơn này tốn mấy ngày? Nút ghi “Add 2 days” khi cả hai ô ngày còn trống. Giờ biểu mẫu đếm số ngày làm việc bạn chọn và đặt cạnh số ngày bạn có."),
         },
         {
-          ratio: 1440 / 828,
+          title: l("Who decides, and where?", "Ai duyệt, và duyệt ở đâu?"),
+          ratio: 4 / 3,
           pair: [
-            { label: before, image: `${pictures}/approve-before.webp`, alt: l("Original time off report: requests marked Pending, Approved or Rejected, and every row offers only edit and delete.", "Báo cáo nghỉ phép ở bản đầu: đơn có trạng thái Pending, Approved, Rejected, còn dòng nào cũng chỉ có sửa và xóa.") },
-            { label: after, image: `${pictures}/approve-after.webp`, alt: l("New Leave requests: each row shows the balance after, who else is away, and Reject and Approve.", "Màn Leave requests mới: mỗi dòng có số dư sau khi nghỉ, ai cũng nghỉ, và nút Reject, Approve.") },
+            { label: before, image: `${pictures}/approve-before.webp`, say: l("A request can be Pending, but a row only offers edit and delete.", "Có trạng thái Pending, nhưng dòng nào cũng chỉ có sửa và xóa."), focus: [846, 400, 560], marks: [[1306, 420, 86, 322]], alt: l("Original time off report: requests marked Pending, Approved or Rejected, and every row offers only edit and delete.", "Báo cáo nghỉ phép ở bản đầu: đơn có trạng thái Pending, Approved, Rejected, còn dòng nào cũng chỉ có sửa và xóa.") },
+            { label: after, image: `${pictures}/approve-after.webp`, say: l("The decision sits beside the balance and who else is away.", "Nút duyệt nằm cạnh số dư và người cùng nghỉ."), focus: [840, 270, 570], marks: [[928, 452, 466, 62]], alt: l("New Leave requests: each row shows the balance after, who else is away, and Reject and Approve.", "Màn Leave requests mới: mỗi dòng có số dư sau khi nghỉ, ai cũng nghỉ, và nút Reject, Approve.") },
           ],
-          caption: l("Who decides, and where? A request could be Pending, but no button approved or rejected it; each row only had edit and delete. Now the decision sits in the row, beside the balance and who else is away.", "Ai duyệt, và duyệt ở đâu? Đơn có trạng thái Pending nhưng không có nút duyệt hay từ chối, dòng nào cũng chỉ có sửa và xóa. Giờ nút quyết định nằm ngay trong dòng, cạnh số dư và người cùng nghỉ."),
         },
       ],
       source: l("Audit issues UX-59, UX-62, UX-63 and UX-107. The third original screen starts further down the page. New screens use sample data.", "Lỗi UX-59, UX-62, UX-63 và UX-107 trong audit. Ảnh thứ ba của bản đầu lấy từ giữa trang. Màn mới dùng dữ liệu mẫu."),
@@ -178,10 +172,11 @@ export const peopledesk: Project = {
       label: l("Dashboard", "Dashboard"),
       title: l("Nine cards, and none says what to do first.", "Chín thẻ, và không thẻ nào nói việc cần làm trước."),
       body: [
-        l("Both flows start on the dashboard, so I redesigned it with them. The original had one page for everyone. An employee’s own days off sat on the same page as the number of people without a pay rise, and a leave request waiting for approval was nowhere on it.", "Cả hai luồng đều bắt đầu từ dashboard, nên mình thiết kế lại nó cùng lúc. Bản đầu có một trang chung cho mọi người. Số ngày nghỉ của một nhân viên nằm cùng trang với số người chưa được tăng lương, còn đơn nghỉ đang chờ duyệt thì không có ở đâu cả."),
-        l("I started from the job rather than the cards. Each role now opens its own Overview, and near the top is work that can be finished right there. News did not disappear, it moved: birthdays, holidays and people off share one day schedule.", "Mình bắt đầu từ công việc chứ không từ các thẻ. Giờ mỗi vai trò mở ra một Overview riêng, và gần đầu trang là việc có thể xử lý ngay tại đó. Tin tức không mất đi mà chuyển chỗ: sinh nhật, ngày lễ và người đang nghỉ nằm chung trong một lịch theo ngày."),
+        l("Both flows start here, so I redesigned the dashboard with them. The original had one page for everyone: an employee’s days off sat beside the number of people without a pay rise, and a leave request waiting for approval was nowhere on it.", "Cả hai luồng đều bắt đầu từ đây, nên mình thiết kế lại dashboard cùng lúc. Bản đầu có một trang chung cho mọi người: số ngày nghỉ của một nhân viên nằm cạnh số người chưa được tăng lương, còn đơn nghỉ đang chờ duyệt thì không có ở đâu cả."),
+        l("I started from the job rather than the cards. **Each role now opens its own Overview, with work that can be finished right there near the top.** Birthdays, holidays and people off moved into one day schedule.", "Mình bắt đầu từ công việc chứ không từ các thẻ. **Giờ mỗi vai trò mở ra một Overview riêng, và gần đầu trang là việc xử lý được ngay tại đó.** Sinh nhật, ngày lễ và người đang nghỉ chuyển vào chung một lịch theo ngày."),
       ],
       compare: {
+        kind: "change",
         before: l("Original version", "Bản đầu"),
         after: l("Now", "Bây giờ"),
         rows: [
@@ -195,29 +190,27 @@ export const peopledesk: Project = {
             before: l("Not on the dashboard", "Không có trên dashboard"),
             after: l("In the first list, with Reject and Approve", "Nằm trong danh sách đầu, có Reject và Approve"),
           },
-          {
-            label: l("The cost", "Cái giá"),
-            before: l("One page to maintain", "Chỉ phải giữ một trang"),
-            after: l("Three pages that must stay consistent", "Ba trang phải luôn khớp nhau"),
-          },
         ],
       },
+      cost: l("Three pages to keep consistent instead of one.", "Phải giữ ba trang luôn khớp nhau thay vì một."),
       figures: [
         {
-          ratio: 1440 / 828,
+          title: l("What needs me today?", "Hôm nay có gì cần mình?"),
+          ratio: 740 / 330,
+          stack: true,
           pair: [
-            { label: before, image: `${pictures}/overview-before.webp`, alt: l("Original Overview: four balances of 10 days, two team members, a lunch due 11 days ago, then more cards below.", "Overview ở bản đầu: bốn số dư 10 days, hai người trong team, một bữa trưa đã qua 11 ngày, rồi thêm các thẻ bên dưới.") },
-            { label: after, image: `${pictures}/overview-after.webp`, alt: l("New Overview for Admin: company figures, eight items that need action with Approve, Open or Review, and a day schedule.", "Overview mới của Admin: số liệu công ty, tám việc cần xử lý với nút Approve, Open hoặc Review, và lịch trong ngày.") },
+            { label: before, image: `${pictures}/overview-before.webp`, say: l("Below the balances comes a lunch from 11 days ago.", "Dưới các số dư là một bữa trưa đã qua 11 ngày."), focus: [130, 474, 740], marks: [[232, 588, 164, 28], [232, 694, 164, 28]], alt: l("Original Overview: four balances of 10 days, two team members, a lunch due 11 days ago, then more cards below.", "Overview ở bản đầu: bốn số dư 10 days, hai người trong team, một bữa trưa đã qua 11 ngày, rồi thêm các thẻ bên dưới.") },
+            { label: after, image: `${pictures}/overview-after.webp`, say: l("A list of what is waiting. Leave can be approved right here.", "Danh sách việc đang chờ, duyệt đơn nghỉ được ngay tại đây."), focus: [268, 350, 740], marks: [[826, 400, 170, 52]], alt: l("New Overview for Admin: company figures, eight items that need action with Approve, Open or Review, and a day schedule.", "Overview mới của Admin: số liệu công ty, tám việc cần xử lý với nút Approve, Open hoặc Review, và lịch trong ngày.") },
           ],
-          caption: l("What needs me today? The first screen held balances, faces and a lunch from 11 days ago. Now it lists what is waiting, and a leave request can be approved without opening another page.", "Hôm nay có gì cần mình? Màn đầu tiên chỉ có số dư, ảnh đồng nghiệp và một bữa trưa đã qua 11 ngày. Giờ là danh sách việc đang chờ, và có thể duyệt đơn nghỉ mà không cần mở trang khác."),
         },
         {
-          ratio: 1440 / 828,
+          title: l("Same layout, a different first answer for each role", "Cùng bố cục, mỗi vai trò có câu trả lời đầu tiên riêng"),
+          ratio: 4 / 3,
+          same: true,
           pair: [
-            { label: l("Now: Manager", "Bây giờ: Manager"), image: `${pictures}/overview-manager.webp`, alt: l("Manager Overview: timesheets and leave requests waiting for approval, things to do, quick actions.", "Overview của Manager: bảng giờ và đơn nghỉ chờ duyệt, việc cần làm, thao tác nhanh.") },
-            { label: l("Now: Employee", "Bây giờ: Employee"), image: `${pictures}/overview-employee.webp`, alt: l("Employee Overview: 7 of 8 hours logged today, hours this week, things to do, 10 of 12 leave days left.", "Overview của Employee: hôm nay đã ghi 7 trên 8 giờ, số giờ trong tuần, việc cần làm, phép năm còn 10 trên 12 ngày.") },
+            { label: "Manager", image: `${pictures}/overview-manager.webp`, say: l("What is waiting for approval.", "Việc đang chờ duyệt."), focus: [272, 222, 560], alt: l("Manager Overview: timesheets and leave requests waiting for approval, things to do, quick actions.", "Overview của Manager: bảng giờ và đơn nghỉ chờ duyệt, việc cần làm, thao tác nhanh.") },
+            { label: "Employee", image: `${pictures}/overview-employee.webp`, say: l("Hours logged today, then days off left.", "Giờ đã ghi hôm nay, rồi đến ngày phép còn lại."), focus: [272, 222, 560], alt: l("Employee Overview: 7 of 8 hours logged today, hours this week, things to do, 10 of 12 leave days left.", "Overview của Employee: hôm nay đã ghi 7 trên 8 giờ, số giờ trong tuần, việc cần làm, phép năm còn 10 trên 12 ngày.") },
           ],
-          caption: l("Same layout, a different first answer. A manager sees what is waiting for approval. An employee sees today’s hours, then the leave they have left.", "Cùng bố cục, nhưng câu trả lời đầu tiên khác nhau. Quản lý thấy việc đang chờ duyệt. Nhân viên thấy số giờ hôm nay, rồi đến số ngày phép còn lại."),
         },
       ],
       source: l("User journey map v2 and audit issues UX-33 and UX-123. A company name was removed from the original screen. New screens use sample data.", "User journey map v2, lỗi UX-33 và UX-123 trong audit. Đã bỏ tên một công ty khỏi màn bản đầu. Màn mới dùng dữ liệu mẫu."),
@@ -228,10 +221,11 @@ export const peopledesk: Project = {
       label: l("Permissions", "Phân quyền"),
       title: l("A switch that changes what people can do, without saying what.", "Một công tắc đổi quyền của người khác mà không nói đổi điều gì."),
       body: [
-        l("Which pages a person can open, and whether they may approve leave, is decided here. In the original, a role was edited through a list of switches. Some of its text was still placeholder, so I judged the structure instead: no way to say whose data a role may see, and no step showing who a change would affect.", "Ai mở được trang nào và có được duyệt nghỉ hay không đều quyết định ở đây. Ở bản đầu, một vai trò được sửa qua danh sách công tắc. Một phần chữ vẫn là nội dung mẫu, nên mình xét cấu trúc: không có chỗ chọn vai trò đó xem được dữ liệu của ai, và không có bước cho biết thay đổi ảnh hưởng tới ai."),
-        l("Now permissions are named after what people do in the app. Before anything is saved, one summary lists what is taken away, what is added and how many people have the role. Reading it is an extra step, and here I kept it on purpose: a wrong switch changes the app for everyone in that role at once.", "Giờ quyền được gọi tên theo việc người dùng làm trong app. Trước khi lưu, một bản tóm tắt liệt kê điều gì bị bỏ, điều gì được thêm và vai trò đó có bao nhiêu người. Đọc nó là thêm một bước, và ở đây mình cố ý giữ: bật nhầm một ô là app thay đổi ngay với mọi người trong vai trò đó."),
+        l("Which pages a person can open, and whether they may approve leave, is decided here. The original edited a role through a list of switches, some still with placeholder text, so I judged the structure: it had no way to say whose data a role may see, and no step showing who a change would affect.", "Ai mở được trang nào và có được duyệt nghỉ hay không đều quyết định ở đây. Bản đầu sửa vai trò qua một danh sách công tắc, vài chỗ còn là chữ mẫu, nên mình xét cấu trúc: không có chỗ chọn vai trò đó xem được dữ liệu của ai, và không có bước cho biết thay đổi ảnh hưởng tới ai."),
+        l("**Now a summary comes before saving: what is taken away, what is added and how many people have the role.**", "**Giờ trước khi lưu có một bản tóm tắt: bỏ điều gì, thêm điều gì và vai trò đó có bao nhiêu người.**"),
       ],
       compare: {
+        kind: "change",
         before: l("Original version", "Bản đầu"),
         after: l("Now", "Bây giờ"),
         rows: [
@@ -257,6 +251,7 @@ export const peopledesk: Project = {
           },
         ],
       },
+      cost: l("One more step to read. I kept it on purpose: a wrong switch changes the app at once for everyone in that role.", "Thêm một bước phải đọc. Mình cố ý giữ, vì bật nhầm một ô là app thay đổi ngay với mọi người trong vai trò đó."),
       figures: [
         {
           early: true,
@@ -267,12 +262,12 @@ export const peopledesk: Project = {
           caption: l("Two small ticks, then what they mean for two managers, before it is saved. Sample data.", "Hai lần bấm nhỏ, rồi đến ý nghĩa của chúng với hai quản lý, trước khi lưu. Dữ liệu mẫu."),
         },
         {
-          ratio: 1440 / 828,
+          title: l("What does this switch do?", "Công tắc này làm gì?"),
+          ratio: 4 / 3,
           pair: [
-            { label: before, image: `${pictures}/access-before.webp`, alt: l("Original Edit admin role screen: two columns of switches, each titled Permission name with placeholder text.", "Màn Edit admin role ở bản đầu: hai cột công tắc, ô nào cũng có tiêu đề Permission name và chữ mẫu.") },
-            { label: after, image: `${pictures}/access-after.webp`, alt: l("New Permissions screen for the Manager role with 2 people: a table of functions by View, Create, Edit, Delete and Approve.", "Màn Permissions mới của vai trò Manager, 2 người: bảng chức năng theo View, Create, Edit, Delete và Approve.") },
+            { label: before, image: `${pictures}/access-before.webp`, say: l("The original does not say, not even for Admin.", "Bản đầu không nói, kể cả với vai trò Admin."), focus: [404, 330, 560], marks: [[416, 384, 462, 74]], alt: l("Original Edit admin role screen: two columns of switches, each titled Permission name with placeholder text.", "Màn Edit admin role ở bản đầu: hai cột công tắc, ô nào cũng có tiêu đề Permission name và chữ mẫu.") },
+            { label: after, image: `${pictures}/access-after.webp`, say: l("Each row is a page of the app, and the role shows its headcount.", "Mỗi dòng là một trang trong app, vai trò có ghi số người."), focus: [270, 222, 680], marks: [[278, 232, 180, 32]], alt: l("New Permissions screen for the Manager role with 2 people: a table of functions by View, Create, Edit, Delete and Approve.", "Màn Permissions mới của vai trò Manager, 2 người: bảng chức năng theo View, Create, Edit, Delete và Approve.") },
           ],
-          caption: l("What does this switch do? The original did not say, even for Admin. Now each row is a page of the app, and a dash means that action does not exist there.", "Công tắc này làm gì? Bản đầu không nói, kể cả với vai trò Admin. Giờ mỗi dòng là một trang trong app, và dấu gạch nghĩa là trang đó không có thao tác này."),
         },
       ],
       source: l("Audit issues UX-88, UX-89 and UX-90. In the prototype, the data setting takes effect for leave and hiring only.", "Lỗi UX-88, UX-89 và UX-90 trong audit. Trong bản chạy thử, phần chọn dữ liệu mới có tác dụng với nghỉ phép và tuyển dụng."),
@@ -283,29 +278,34 @@ export const peopledesk: Project = {
       label: l("Users", "Người dùng"),
       title: l("One person creates the record, another has to trust it.", "Người này tạo bản ghi, người khác phải tin vào nó."),
       body: [
-        l("I chose Admin / HR as the main persona and Employee as the second. Both come from the brief and the audit, not from interviews. In these two flows they depend on each other: an employee logs hours or asks for leave, and a manager or HR decides from what the screen shows. A gap on one side becomes a wrong decision on the other.", "Mình chọn Admin / HR làm persona chính và Employee làm persona phụ. Cả hai dựng từ brief và audit, chưa qua phỏng vấn. Trong hai luồng này, họ phụ thuộc vào nhau: nhân viên ghi giờ hoặc xin nghỉ, còn quản lý hoặc HR quyết định dựa trên những gì màn hình cho thấy. Thiếu thông tin ở đầu này sẽ thành quyết định sai ở đầu kia."),
+        l("I chose Admin / HR as the main persona and Employee as the second, from the brief and the audit, not from interviews. **They depend on each other:** an employee logs hours or asks for leave, and a manager or HR decides from what the screen shows. A gap on one side becomes a wrong decision on the other.", "Mình chọn Admin / HR làm persona chính và Employee làm persona phụ, dựng từ brief và audit, chưa qua phỏng vấn. **Họ phụ thuộc vào nhau:** nhân viên ghi giờ hoặc xin nghỉ, còn quản lý hoặc HR quyết định dựa trên những gì màn hình cho thấy. Thiếu thông tin ở đầu này sẽ thành quyết định sai ở đầu kia."),
       ],
-      compare: {
-        before: l("Needs to", "Cần làm"),
-        after: l("What gets in the way", "Điều cản trở"),
-        rows: [
-          {
-            label: "Employee",
-            before: l("Log hours every day, ask for leave", "Ghi giờ mỗi ngày, xin nghỉ"),
-            after: l("Both sit deep inside My Info; unsure what was recorded or how many days are left", "Cả hai nằm sâu trong My Info; không rõ đã ghi nhận chưa, còn mấy ngày"),
-          },
-          {
-            label: "Manager",
-            before: l("Approve leave, review the team’s time", "Duyệt nghỉ, xem giờ của team"),
-            after: l("No place to approve; hard to open the right report for the right person", "Không có chỗ để duyệt; khó mở báo cáo đúng người"),
-          },
-          {
-            label: "Admin / HR",
-            before: l("Follow leave and hours across the company", "Theo dõi ngày nghỉ và giờ làm của cả công ty"),
-            after: l("Balances and totals without a period or a source", "Số dư và tổng giờ không ghi kỳ, không rõ từ đâu ra"),
-          },
-        ],
-      },
+      cards: [
+        {
+          icon: "person",
+          title: "Employee",
+          rows: [
+            { label: l("Needs to", "Cần làm"), text: l("Log hours every day, ask for leave", "Ghi giờ mỗi ngày, xin nghỉ") },
+            { label: l("What gets in the way", "Điều cản trở"), text: l("Both sit deep inside My Info; unsure what was recorded or how many days are left", "Cả hai nằm sâu trong My Info; không rõ đã ghi nhận chưa, còn mấy ngày") },
+          ],
+        },
+        {
+          icon: "people",
+          title: "Manager",
+          rows: [
+            { label: l("Needs to", "Cần làm"), text: l("Approve leave, review the team’s time", "Duyệt nghỉ, xem giờ của team") },
+            { label: l("What gets in the way", "Điều cản trở"), text: l("No place to approve; hard to open the right report for the right person", "Không có chỗ để duyệt; khó mở báo cáo đúng người") },
+          ],
+        },
+        {
+          icon: "layers",
+          title: "Admin / HR",
+          rows: [
+            { label: l("Needs to", "Cần làm"), text: l("Follow leave and hours across the company", "Theo dõi ngày nghỉ và giờ làm của cả công ty") },
+            { label: l("What gets in the way", "Điều cản trở"), text: l("Balances and totals without a period or a source", "Số dư và tổng giờ không ghi kỳ, không rõ từ đâu ra") },
+          ],
+        },
+      ],
       source: l("Brief, audit and user journey map v2. Personas are assumptions.", "Brief, audit và user journey map v2. Persona là giả định."),
     },
     {
@@ -316,6 +316,7 @@ export const peopledesk: Project = {
         l("I followed four flows across BambooHR, Factorial, Clockify and Workable, using public screenshots and help pages rather than live accounts. Three of the seven insights went straight into these two flows.", "Mình xem bốn luồng trên BambooHR, Factorial, Clockify và Workable, qua ảnh và tài liệu công khai chứ không dùng thử tài khoản. Trong bảy insight rút ra, ba điều đi thẳng vào hai luồng này."),
       ],
       compare: {
+        kind: "lead",
         before: l("What I learned", "Học được gì"),
         after: l("What it changed", "Đã đổi gì"),
         rows: [
@@ -341,12 +342,14 @@ export const peopledesk: Project = {
     {
       id: "structure",
       label: l("Structure", "Cấu trúc"),
-      title: l("82 cards, seven areas, and two flows that left My Info.", "82 thẻ, bảy phần, và hai luồng rời khỏi My Info."),
+      title: l("Two flows left My Info for the place where people decide.", "Hai luồng rời My Info, về đúng chỗ người dùng cần quyết định."),
       body: [
-        l(
-          "I sorted 82 feature cards into 12 groups, then merged them into seven areas. Both flows in this case study used to sit inside My Info, beside personal details people rarely change. Time tracking moved next to projects, because hours are logged against a project. Leave got its own area with the calendars, because the question behind a request is who else is away.",
-          "Mình xếp 82 thẻ chức năng thành 12 nhóm, rồi gộp lại còn bảy phần. Cả hai luồng trong bài từng nằm trong My Info, cạnh những thông tin cá nhân ít khi sửa. Ghi giờ chuyển sang cạnh dự án, vì giờ luôn được ghi cho một dự án. Nghỉ phép có khu riêng cùng với lịch, vì câu hỏi phía sau mỗi đơn là hôm đó còn ai nghỉ.",
-        ),
+        l("Both flows used to sit inside My Info, beside personal details people rarely change. Time tracking moved next to projects, because hours are logged against a project. Leave got its own area with the calendars, because **the question behind a request is who else is away.**", "Cả hai luồng từng nằm trong My Info, cạnh những thông tin cá nhân ít khi sửa. Ghi giờ chuyển sang cạnh dự án, vì giờ luôn được ghi cho một dự án. Nghỉ phép có khu riêng cùng với lịch, vì **câu hỏi phía sau mỗi đơn là hôm đó còn ai nghỉ.**"),
+      ],
+      stats: [
+        { value: "82", text: l("feature cards sorted", "thẻ chức năng đem xếp") },
+        { value: "12", text: l("groups after sorting", "nhóm sau khi xếp") },
+        { value: "7", text: l("areas in the menu", "phần trong menu"), accent: true },
       ],
       groups: [
         { title: "Overview", items: [l("What needs attention today", "Việc cần xử lý hôm nay")] },
@@ -365,15 +368,10 @@ export const peopledesk: Project = {
       label: l("Direction", "Định hướng"),
       title: l("Work that needs attention comes first.", "Việc cần xử lý đứng trước."),
       body: [
-        l(
-          "I drew the same Overview in two directions and chose the one built like a workspace: a fixed menu, white cards, colour kept for status. An admin starts the day by checking deadlines and moves between areas all day. The price is width, since the menu takes room from long task names, so it can be collapsed.",
-          "Mình vẽ cùng một màn Overview theo hai hướng và chọn hướng giống một bàn làm việc: menu cố định, thẻ trắng, màu dành cho trạng thái. Admin bắt đầu ngày bằng việc rà hạn chót và chuyển qua lại giữa các phần suốt ngày. Cái giá là bề ngang: menu lấy bớt chỗ của tên công việc dài, nên mình cho thu gọn được.",
-        ),
-        l(
-          "AI helped me draft wireframes for the complex flows. I gave it the role, the flow, the limits and the states it had to cover, then judged each draft against six criteria before reworking it.",
-          "AI giúp mình phác wireframe cho các luồng phức tạp. Mình đưa vào vai trò, luồng, ràng buộc và các trạng thái phải có, rồi chấm từng bản phác theo sáu tiêu chí trước khi chỉnh lại.",
-        ),
+        l("I drew the same Overview in two directions and chose the one built like a workspace: a fixed menu, white cards, colour kept for status. An admin starts the day by checking deadlines and moves between areas all day.", "Mình vẽ cùng một màn Overview theo hai hướng và chọn hướng giống một bàn làm việc: menu cố định, thẻ trắng, màu dành cho trạng thái. Admin bắt đầu ngày bằng việc rà hạn chót và chuyển qua lại giữa các phần suốt ngày."),
+        l("AI helped me draft wireframes for the complex flows. I gave it the role, the flow, the limits and the states it had to cover, then judged each draft against six criteria before reworking it.", "AI giúp mình phác wireframe cho các luồng phức tạp. Mình đưa vào vai trò, luồng, ràng buộc và các trạng thái phải có, rồi chấm từng bản phác theo sáu tiêu chí trước khi chỉnh lại."),
       ],
+      cost: l("The menu takes room from long task names, so it can be collapsed.", "Menu lấy bớt chỗ của tên công việc dài, nên mình cho thu gọn được."),
       flows: [
         {
           title: l("Time tracking", "Ghi giờ"),
@@ -401,18 +399,14 @@ export const peopledesk: Project = {
     {
       id: "stop",
       label: l("Stopping a timer", "Dừng timer"),
-      title: l("Decision 1: stopped does not mean correct.", "Quyết định 1: đã dừng chưa chắc đã đúng."),
+      badge: l("Decision 1", "Quyết định 1"),
+      title: l("Stopped does not mean correct.", "Đã dừng chưa chắc đã đúng."),
       body: [
-        l(
-          "My draft of the new app looked tidy: start another task and the old timer stops and saves itself. It was also how a wrong number got in without anyone seeing it.",
-          "Bản nháp của app mới trông rất gọn: bấm sang task khác thì timer cũ tự dừng và lưu. Đó cũng là cách một con số sai lọt vào mà không ai thấy.",
-        ),
-        l(
-          "The app knows when you pressed the button. It does not know when you stopped working. Usually the two are close enough, so a normal Stop still saves at once, with Undo. When they are likely to differ, because the timer started on an earlier day or pushes the day past its eight hours, the app asks for the real times and keeps the timer running until you save.",
-          "App biết lúc bạn bấm nút. Nó không biết lúc bạn thật sự nghỉ tay. Ngày bình thường, hai lúc đó đủ gần nhau, nên bấm Stop vẫn lưu ngay và có Undo. Khi chúng dễ lệch nhau, vì timer chạy từ hôm trước hoặc làm ngày vượt quá tám giờ, app hỏi lại giờ thật và giữ timer chạy cho đến khi bạn lưu.",
-        ),
+        l("My draft of the new app looked tidy: start another task and the old timer stops and saves itself. It was also how a wrong number got in without anyone seeing it.", "Bản nháp của app mới trông rất gọn: bấm sang task khác thì timer cũ tự dừng và lưu. Đó cũng là cách một con số sai lọt vào mà không ai thấy."),
+        l("**The app knows when you pressed the button. It does not know when you stopped working.** Usually the two are close, so Stop still saves at once, with Undo. When the timer started on an earlier day, or pushes the day past eight hours, the app asks for the real times first and keeps the timer running until you save.", "**App biết lúc bạn bấm nút. Nó không biết lúc bạn thật sự nghỉ tay.** Ngày bình thường hai lúc đó gần nhau, nên bấm Stop vẫn lưu ngay và có Undo. Khi timer chạy từ hôm trước, hoặc làm ngày vượt quá tám giờ, app hỏi lại giờ thật trước và giữ timer chạy cho đến khi bạn lưu."),
       ],
       compare: {
+        kind: "change",
         before: l("My draft", "Bản nháp"),
         after: l("Now", "Bây giờ"),
         rows: [
@@ -426,13 +420,9 @@ export const peopledesk: Project = {
             before: l("Saved to today", "Lưu vào hôm nay"),
             after: l("Saved to the right day, after a check", "Lưu đúng ngày, sau khi xem lại giờ"),
           },
-          {
-            label: l("The cost", "Cái giá"),
-            before: l("A wrong entry travels on into reports and invoices", "Giờ sai đi tiếp vào báo cáo và hóa đơn"),
-            after: l("One more question when you switch", "Thêm một câu hỏi khi đổi task"),
-          },
         ],
       },
+      cost: l("One more question when you switch tasks. Without it, a wrong entry travels on into reports and invoices.", "Thêm một câu hỏi khi đổi task. Nếu không hỏi, giờ sai sẽ đi tiếp vào báo cáo và hóa đơn."),
       figures: [
         {
           early: true,
@@ -451,12 +441,14 @@ export const peopledesk: Project = {
     {
       id: "request",
       label: l("Asking for leave", "Xin nghỉ"),
-      title: l("Decision 2: show the cost of a request before it is sent.", "Quyết định 2: cho thấy đơn tốn gì trước khi gửi."),
+      badge: l("Decision 2", "Quyết định 2"),
+      title: l("Show the cost of a request before it is sent.", "Cho thấy đơn tốn gì trước khi gửi."),
       body: [
-        l("My draft had a clean form: dates, type, reason, send. It was cleaner than the original because it had dropped things. The half-day option was gone, and nothing said how many days the request would use.", "Biểu mẫu trong bản nháp rất gọn: ngày, loại nghỉ, lý do, gửi. Nó gọn hơn bản đầu vì đã bỏ bớt: mất luôn lựa chọn nửa ngày, và không chỗ nào nói đơn này tốn mấy ngày."),
-        l("Three dates on a calendar are not always three days of leave. Weekends and public holidays do not count, half a day does. The app has the rules, so it does the counting and puts the result right under the dates: days used, days left, who else is away. If the request asks for more than is left, the line turns into a warning but the button still works. Declining is the approver’s call, not the form’s.", "Ba ô trên lịch chưa chắc là ba ngày phép. Cuối tuần và ngày lễ không tính, còn nửa ngày thì có. App biết quy tắc nên app tự đếm và đặt kết quả ngay dưới ô ngày: dùng mấy ngày, còn mấy ngày, ai cũng nghỉ. Nếu xin nhiều hơn số còn lại, dòng này đổi thành cảnh báo nhưng vẫn gửi được. Từ chối là việc của người duyệt, không phải của biểu mẫu."),
+        l("My draft had a cleaner form than the original because it had dropped things. The half-day option was gone, and nothing said how many days the request would use.", "Biểu mẫu trong bản nháp gọn hơn bản đầu vì đã bỏ bớt: mất luôn lựa chọn nửa ngày, và không chỗ nào nói đơn này tốn mấy ngày."),
+        l("**Three dates on a calendar are not always three days of leave.** Weekends and holidays do not count, half a day does. The app has the rules, so it counts and puts the result right under the dates. If the request asks for more than is left, the line turns into a warning but the button still works. Declining is the approver’s call, not the form’s.", "**Ba ô trên lịch chưa chắc là ba ngày phép.** Cuối tuần và ngày lễ không tính, còn nửa ngày thì có. App biết quy tắc nên tự đếm và đặt kết quả ngay dưới ô ngày. Nếu xin nhiều hơn số còn lại, dòng này đổi thành cảnh báo nhưng vẫn gửi được. Từ chối là việc của người duyệt, không phải của biểu mẫu."),
       ],
       compare: {
+        kind: "change",
         before: l("My draft", "Bản nháp"),
         after: l("Now", "Bây giờ"),
         rows: [
@@ -475,13 +467,9 @@ export const peopledesk: Project = {
             before: l("No way to edit or cancel", "Không sửa, không hủy được"),
             after: l("Edit or cancel while it is pending", "Sửa hoặc hủy khi đơn còn chờ"),
           },
-          {
-            label: l("The cost", "Cái giá"),
-            before: l("Questions go back and forth later", "Phải hỏi qua hỏi lại về sau"),
-            after: l("The count is only right if HR keeps the holiday settings right", "Số đếm chỉ đúng khi HR cài đúng ngày lễ và chính sách"),
-          },
         ],
       },
+      cost: l("The count is only right if HR keeps the holiday and leave settings right.", "Số đếm chỉ đúng khi HR cài đúng ngày lễ và chính sách."),
       figures: [
         {
           early: true,
@@ -497,12 +485,14 @@ export const peopledesk: Project = {
     {
       id: "approve",
       label: l("Approving leave", "Duyệt nghỉ"),
-      title: l("Decision 3: approve where the facts are, and allow a way back.", "Quyết định 3: duyệt ngay chỗ có thông tin, và rút lại được."),
+      badge: l("Decision 3", "Quyết định 3"),
+      title: l("Approve where the facts are, and allow a way back.", "Duyệt ngay chỗ có thông tin, và rút lại được."),
       body: [
-        l("In my draft, Approve was in a menu at the end of the row. One click, no Undo. The row did not say what the balance would be or who else was away, and a manager could approve their own request. It was quick, and it was a guess.", "Ở bản nháp, nút Approve nằm trong menu ở cuối dòng. Bấm một lần là xong, không hoàn tác. Dòng đó không nói số dư còn lại hay ai cũng nghỉ, và quản lý duyệt được cả đơn của chính mình. Nhanh thật, nhưng là đoán."),
-        l("A confirmation dialog would slow down every approval and still not answer the question. So the facts moved into the row instead: balance after, who else is away, the reason. Approve stays one click, with Undo. Reject takes one step more, because the employee will read why.", "Thêm hộp thoại xác nhận thì đơn nào cũng chậm lại mà vẫn chưa trả lời được câu hỏi. Vì vậy mình đưa thông tin vào ngay trong dòng: số dư sau khi nghỉ, ai cũng nghỉ, lý do. Approve vẫn là một lần bấm, có Undo. Reject thêm một bước ghi lý do, vì nhân viên sẽ đọc nó."),
+        l("In my draft, Approve was in a menu at the end of the row, with no Undo. The row did not say what the balance would be or who else was away. It was quick, and it was a guess.", "Ở bản nháp, nút Approve nằm trong menu ở cuối dòng, bấm xong không hoàn tác được. Dòng đó không nói số dư còn lại hay ai cũng nghỉ. Nhanh thật, nhưng là đoán."),
+        l("A confirmation dialog would slow down every approval and still not answer the question. **So the facts moved into the row.** Approve stays one click, with Undo. Reject takes one step more, because the employee will read why.", "Thêm hộp thoại xác nhận thì đơn nào cũng chậm lại mà vẫn chưa trả lời được câu hỏi. **Vì vậy mình đưa thông tin vào ngay trong dòng.** Approve vẫn là một lần bấm, có Undo. Reject thêm một bước ghi lý do, vì nhân viên sẽ đọc nó."),
       ],
       compare: {
+        kind: "change",
         before: l("My draft", "Bản nháp"),
         after: l("Now", "Bây giờ"),
         rows: [
@@ -521,13 +511,9 @@ export const peopledesk: Project = {
             before: l("A manager could approve it", "Quản lý tự duyệt được"),
             after: l("Goes to someone else", "Chuyển cho người khác duyệt"),
           },
-          {
-            label: l("The cost", "Cái giá"),
-            before: l("A decision made on trust", "Quyết định dựa vào phỏng đoán"),
-            after: l("A wider table, so it holds less on a small screen", "Bảng rộng hơn, màn nhỏ sẽ chật hơn"),
-          },
         ],
       },
+      cost: l("A wider table, so it holds less on a small screen.", "Bảng rộng hơn, màn nhỏ sẽ chật hơn."),
       figures: [
         {
           early: true,
@@ -545,11 +531,13 @@ export const peopledesk: Project = {
       label: l("What they share", "Điểm chung"),
       title: l("Three buttons, one cause: each was ready before the facts were.", "Ba cái nút, một nguyên nhân: nút có sẵn trước khi có đủ thông tin."),
       body: [
-        l("Stop did not ask when you really finished. Send did not say how many days it would use. Approve did not say who else was away. The original version had these gaps in other forms. My draft looked cleaner and had the same ones.", "Stop không hỏi bạn thật sự nghỉ tay lúc nào. Send không nói đơn tốn mấy ngày. Approve không nói ai cũng nghỉ. Bản đầu có những chỗ thiếu này ở dạng khác. Bản nháp của mình trông gọn hơn, nhưng vẫn thiếu đúng những thứ đó."),
+        l("Stop did not ask when you really finished. Send did not say how many days it would use. Approve did not say who else was away. My draft looked cleaner than the original and had the same gaps.", "Stop không hỏi bạn thật sự nghỉ tay lúc nào. Send không nói đơn tốn mấy ngày. Approve không nói ai cũng nghỉ. Bản nháp của mình trông gọn hơn bản đầu, nhưng vẫn thiếu đúng những thứ đó."),
         l("None of this showed on a single screen. It appeared when the draft was checked against the feature list and each flow was run from start to finish in each role, with help from AI. That is a self-check, not a test with users.", "Nhìn từng màn thì không thấy lỗi nào. Chúng chỉ lộ ra khi đối chiếu bản nháp với danh sách chức năng và chạy trọn từng luồng theo từng vai trò, có AI hỗ trợ. Đây là tự kiểm tra, không phải kiểm thử với người dùng."),
-        l("Asking for confirmation everywhere would be the easy fix, but the brief asked for less manual work, not more. Looking across the final flows, the app shows what it knows, and stops to ask only for what it cannot know.", "Cách sửa dễ nhất là chỗ nào cũng hỏi lại, nhưng brief muốn bớt thao tác chứ không phải thêm. Nhìn lại các luồng cuối cùng: điều gì app biết thì app cho thấy, và app chỉ dừng lại hỏi điều nó không thể biết."),
+        l("Asking for confirmation everywhere would be the easy fix, but the brief asked for less manual work, not more. So one rule runs through the final flows:", "Cách sửa dễ nhất là chỗ nào cũng hỏi lại, nhưng brief muốn bớt thao tác chứ không phải thêm. Vì vậy các luồng cuối cùng theo chung một quy tắc:"),
       ],
+      pull: l("The app shows what it knows, and stops to ask only for what it cannot know.", "Điều gì app biết thì app cho thấy. App chỉ dừng lại hỏi điều nó không thể biết."),
       compare: {
+        kind: "lead",
         before: l("What the app knows", "App biết gì"),
         after: l("What it does", "App làm gì"),
         rows: [
@@ -586,11 +574,8 @@ export const peopledesk: Project = {
       label: "Design system",
       title: l("One component, two tones, so a warning still means something.", "Một component, hai mức nhấn, để cảnh báo vẫn còn ý nghĩa."),
       body: [
-        l(
-          "I adapted a design system based on Ant Design v6 to peopleDesk’s colours and type. When a piece was missing, I changed the design instead of drawing a one-off. Out of the whole set, one choice carries this project’s idea.",
-          "Mình tùy biến bộ design system dựa trên Ant Design v6 theo màu và chữ của peopleDesk. Khi thiếu một phần, mình đổi thiết kế thay vì vẽ thêm một kiểu riêng. Trong cả bộ, có một lựa chọn thể hiện rõ nhất ý của dự án.",
-        ),
-        l("The line under the leave dates and the bar for a running timer are the same component, Alert. When everything adds up it is quiet and only informs. It takes a warning colour in two cases: the request asks for more days than are left, or the timer has run since an earlier day. If every message were yellow, those two would be the ones people skip.", "Dòng dưới ô ngày xin nghỉ và thanh timer đang chạy dùng chung một component là Alert. Khi mọi thứ khớp, nó im lặng và chỉ báo thông tin. Nó chỉ mang màu cảnh báo trong hai trường hợp: đơn xin nhiều hơn số ngày còn lại, hoặc timer chạy từ hôm trước. Nếu thông báo nào cũng màu vàng, hai trường hợp này sẽ là thứ người dùng lướt qua."),
+        l("I adapted a design system based on Ant Design v6 to peopleDesk’s colours and type. When a piece was missing, I changed the design instead of drawing a one-off.", "Mình tùy biến bộ design system dựa trên Ant Design v6 theo màu và chữ của peopleDesk. Khi thiếu một phần, mình đổi thiết kế thay vì vẽ thêm một kiểu riêng."),
+        l("The line under the leave dates and the bar for a running timer are the same component, Alert. It stays quiet when everything adds up, and takes a warning colour in two cases: more days asked than are left, or a timer running since an earlier day. **If every message were yellow, those two would be the ones people skip.**", "Dòng dưới ô ngày xin nghỉ và thanh timer đang chạy dùng chung một component là Alert. Khi mọi thứ khớp, nó chỉ báo thông tin. Nó mang màu cảnh báo trong hai trường hợp: xin nhiều hơn số ngày còn lại, hoặc timer chạy từ hôm trước. **Nếu thông báo nào cũng màu vàng, hai trường hợp này sẽ là thứ người dùng lướt qua.**"),
       ],
       figures: [
         {
@@ -602,41 +587,19 @@ export const peopledesk: Project = {
           caption: l("Same component, same place. Only the colour and the wording change. Sample data.", "Cùng component, cùng vị trí. Chỉ đổi màu và câu chữ. Dữ liệu mẫu."),
         },
       ],
-      compare: {
-        before: l("Rule", "Quy tắc"),
-        after: l("What it protects", "Để làm gì"),
-        rows: [
-          {
-            label: l("Colour", "Màu"),
-            before: l("Warning colour only for problems, always with words", "Màu cảnh báo chỉ dành cho vấn đề, luôn đi kèm chữ"),
-            after: l("People who cannot tell colours apart lose nothing", "Người khó phân biệt màu vẫn hiểu đủ"),
-          },
-          {
-            label: l("Buttons", "Nút"),
-            before: l("One solid purple button per screen", "Mỗi màn một nút tím đặc"),
-            after: l("The next action is visible first", "Nhìn vào là thấy việc cần làm tiếp"),
-          },
-          {
-            label: l("Values", "Giá trị"),
-            before: l("Colours, spacing and type only from tokens", "Màu, khoảng cách và chữ chỉ lấy từ token"),
-            after: l("Two flows look like one product", "Hai luồng trông như cùng một sản phẩm"),
-          },
-        ],
-      },
+      cards: [
+        { icon: "drop", title: l("Colour", "Màu"), rows: [{ text: l("Warning colour only for problems, always with words.", "Màu cảnh báo chỉ dành cho vấn đề, luôn đi kèm chữ.") }, { text: l("People who cannot tell colours apart lose nothing.", "Người khó phân biệt màu vẫn hiểu đủ.") }] },
+        { icon: "cursor", title: l("Buttons", "Nút"), rows: [{ text: l("One solid purple button per screen.", "Mỗi màn một nút tím đặc.") }, { text: l("The next action is visible first.", "Nhìn vào là thấy việc cần làm tiếp.") }] },
+        { icon: "layers", title: l("Values", "Giá trị"), rows: [{ text: l("Colours, spacing and type only from tokens.", "Màu, khoảng cách và chữ chỉ lấy từ token.") }, { text: l("Two flows look like one product.", "Hai luồng trông như cùng một sản phẩm.") }] },
+      ],
     },
     {
       id: "brand",
       label: l("Brand colour", "Màu thương hiệu"),
       title: l("From teal to violet, and from four accents to one.", "Từ xanh ngọc sang tím, và từ bốn màu nhấn còn một."),
       body: [
-        l(
-          "The original screens were teal. The brief asked the new version to follow the brand guideline, where the main colour is violet. Swapping one hue for another would have met that. The original screens had a second problem: teal, dark blue, red and gold were all used as accents, so colour could not say what to press or what was wrong. Red marked the open tab, and also a total that was not an error.",
-          "Bản đầu dùng xanh ngọc. Brief yêu cầu bản mới theo brand guideline, trong đó màu chính là tím. Chỉ thay màu này bằng màu kia là đủ yêu cầu. Nhưng màn ở bản đầu còn một vấn đề khác: xanh ngọc, xanh đậm, đỏ và vàng đều dùng làm màu nhấn, nên nhìn màu không biết nên bấm gì hay chỗ nào có lỗi. Màu đỏ vừa đánh dấu tab đang mở, vừa dùng cho một con số tổng không hề sai.",
-        ),
-        l(
-          "So violet became the only accent: for the main button, links, where you are and progress. Yellow, red and green are left for status, always next to words.",
-          "Vì vậy mình chỉ giữ tím làm màu nhấn: cho nút chính, link, chỗ đang đứng và thanh tiến độ. Vàng, đỏ và xanh lá để dành cho trạng thái, luôn đi kèm chữ.",
-        ),
+        l("The brief asked the new version to follow the brand guideline, where the main colour is violet. Swapping one hue for another would have met that. But the original had a second problem: **teal, dark blue, red and gold were all accents, so colour could not say what to press or what was wrong.** Red marked the open tab, and also a total that was not an error.", "Brief yêu cầu bản mới theo brand guideline, trong đó màu chính là tím. Chỉ thay màu này bằng màu kia là đủ yêu cầu. Nhưng bản đầu còn một vấn đề khác: **xanh ngọc, xanh đậm, đỏ và vàng đều là màu nhấn, nên nhìn màu không biết nên bấm gì hay chỗ nào có lỗi.** Màu đỏ vừa đánh dấu tab đang mở, vừa dùng cho một con số tổng không hề sai."),
+        l("So violet became the only accent: for the main button, links, where you are and progress. Yellow, red and green are left for status, always next to words.", "Vì vậy mình chỉ giữ tím làm màu nhấn: cho nút chính, link, chỗ đang đứng và thanh tiến độ. Vàng, đỏ và xanh lá để dành cho trạng thái, luôn đi kèm chữ."),
       ],
       palettes: [
         {
@@ -673,6 +636,7 @@ export const peopledesk: Project = {
       ],
       groups: [
         {
+          icon: "check",
           title: l("Delivered", "Đã bàn giao"),
           items: [
             l("Audit of 91 screens, 18 pain points", "Audit 91 màn, 18 nhóm vấn đề"),
@@ -682,6 +646,7 @@ export const peopledesk: Project = {
           ],
         },
         {
+          icon: "flag",
           title: l("What went well", "Điều làm tốt"),
           items: [
             l("The eight redesigned screens above each trace back to an audit issue", "Tám màn so sánh ở trên đều truy về được lỗi trong audit"),
@@ -689,6 +654,7 @@ export const peopledesk: Project = {
           ],
         },
         {
+          icon: "bulb",
           title: l("Lessons", "Bài học"),
           items: [
             l("Grouping issues by cause gave a starting point; severity did not", "Gom lỗi theo nguyên nhân mới biết bắt đầu từ đâu, xếp theo mức độ thì không"),
@@ -696,6 +662,7 @@ export const peopledesk: Project = {
           ],
         },
         {
+          icon: "limit",
           title: l("Limits", "Hạn chế"),
           items: [
             l("Personas come from the brief and audit, not interviews", "Persona lấy từ brief và audit, chưa phỏng vấn"),
@@ -716,6 +683,7 @@ export const peopledesk: Project = {
         ),
       ],
       compare: {
+        kind: "lead",
         before: l("It fails if", "Sẽ sai nếu"),
         after: l("I will look for", "Mình sẽ xem"),
         rows: [
