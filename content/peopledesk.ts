@@ -396,7 +396,6 @@ export const peopledesk: Project = {
       title: l("One rule for all four parts: information first, action second.", "Một nguyên tắc cho cả bốn phần: đủ thông tin trước, thao tác sau."),
       body: [
         l("Each part below compares the old and new screens. For time tracking and leave, I also explain the decisions behind the change: the problem, the option I dropped and what the new one costs.", "Mỗi phần dưới đây so sánh màn hình cũ và mới. Riêng ghi giờ và nghỉ phép, mình kể thêm các quyết định phía sau: vấn đề là gì, mình đã bỏ phương án nào và phải đánh đổi điều gì."),
-        l("For the complex flows, AI drafted the wireframes first. I gave it the role, the flow, the limits and the states to cover, then checked each draft against six criteria and reworked it.", "Với những luồng phức tạp, mình nhờ AI phác wireframe trước. Mình đưa vào vai trò, luồng, ràng buộc và các trạng thái cần có, rồi đánh giá từng bản theo sáu tiêu chí và chỉnh lại."),
       ],
     },
     {
