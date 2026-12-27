@@ -180,6 +180,12 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .pair .shot { border: 1px solid var(--line); }
 .pair-label { margin-bottom: 8px; color: var(--ink); }
 .study figure + figure { margin-top: 56px; }
+/* Phone screens keep their own shape, on a quiet ground so white screens have an edge. */
+[data-phones] > :is(.pair, .clip) { --phone: 300px; }
+[data-phones] .pair { grid-template-columns: repeat(2, minmax(0, var(--phone))); justify-content: center; align-items: start; gap: 20px clamp(12px, 5cqw, 56px); padding: clamp(16px, 5cqw, 40px); background: #f1f3f2; }
+[data-phones] :is(.shot, .clip) { border: 1px solid var(--line); border-radius: clamp(14px, 4cqw, 28px); }
+[data-phones] > .clip { width: min(100%, var(--phone)); margin-inline: auto; }
+[data-phones]:has(> .clip) figcaption { text-align: center; }
 .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 20px; margin-top: 24px; }
 .groups:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .groups > div { padding-top: 12px; border-top: 2px solid var(--line); }

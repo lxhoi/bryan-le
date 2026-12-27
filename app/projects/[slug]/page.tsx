@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const Figures = ({ list }: { list?: Figure[] }) =>
   list?.map((f) => (
-    <figure key={en(f.caption)}>
+    <figure key={en(f.caption)} data-phones={f.phones || undefined}>
       {f.pair ? (
         <div className="pair">
           {f.pair.map((x) => (

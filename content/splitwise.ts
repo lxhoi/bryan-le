@@ -1,0 +1,299 @@
+// Case study: Splitwise redesign. Facts come from docs/ in the lxhoi/splitwise repo.
+// It is an independent concept with sample data and no user testing, so nothing here may claim a measured result.
+// Screens of the current Splitwise come from Mobbin and belong to Splitwise, Inc. They are shown for commentary, unedited.
+
+import type { Project } from "./site";
+import { l } from "./text";
+
+const pictures = "/work/splitwise";
+const phone = 1206 / 2622;
+const old = 1179 / 2676;
+const before = l("Before: Splitwise 25.10.1", "Trước: Splitwise 25.10.1");
+const after = l("After: my prototype", "Sau: bản chạy thử của mình");
+
+export const splitwise: Project = {
+  slug: "splitwise",
+  title: "Splitwise",
+  status: l("Concept 2026", "Concept 2026"),
+  summary: l(
+    "A redesign concept for an app that splits costs with friends, so every balance can show how it was worked out.",
+    "Concept thiết kế lại app chia tiền với bạn bè, để số dư nào cũng cho thấy nó được tính ra sao.",
+  ),
+  art: "curve",
+  image: `${pictures}/cover.webp`,
+  ratio: 4 / 3,
+  meta: [
+    { label: l("Role", "Vai trò"), value: l("Sole designer: audit, competitor review, flows, screens, prototype direction", "Người thiết kế duy nhất: audit, xem đối thủ, user flow, thiết kế màn, định hướng bản chạy thử") },
+    { label: l("Year", "Năm"), value: "2026" },
+    { label: l("Tools", "Công cụ"), value: l("Figma, Mobbin, SwiftUI. Claude for drafts and prototype code", "Figma, Mobbin, SwiftUI. Claude để phác thảo và viết code bản chạy thử") },
+    { label: l("Guidance", "Hướng dẫn"), value: l("The brief of a four-week design course", "Theo đề bài của một khoá học thiết kế bốn tuần") },
+    { label: l("Scope", "Phạm vi"), value: l("iOS: reading a balance, adding an expense, settling up. Name, icon and colours stay Splitwise’s", "iOS: xem số dư, thêm khoản chi, thanh toán. Giữ tên, icon và màu của Splitwise") },
+    { label: l("Status", "Tình trạng"), value: l("Independent concept, not affiliated with Splitwise. Working prototype, not tested with users yet", "Concept tự làm, không liên kết với Splitwise. Đã có bản chạy thử, chưa thử với người dùng") },
+  ],
+  sections: [
+    {
+      id: "overview",
+      label: l("Overview", "Tổng quan"),
+      title: l("The app says $148. The screen adds up to $90.", "App nói $148. Cộng cả màn hình chỉ ra $90."),
+      body: [
+        l("A Splitwise group screen reads “Sam L. owes you $148.00”. Add up every line listed for November and you get $90.", "Một màn hình nhóm của Splitwise ghi “Sam L. owes you $148.00”. Cộng mọi dòng của tháng 11 bên dưới thì ra $90."),
+        l("The app is right. The other $58 comes from earlier months, further down. Nothing on the screen says so, and anyone who checks the sum will suspect a mistake. This concept follows one rule: any amount of money must open into the sum behind it, at the moment someone needs to trust it.", "App không sai. $58 còn lại đến từ những tháng trước, nằm phía dưới. Nhưng màn hình không nói điều đó, nên ai tự cộng sẽ nghĩ app tính nhầm. Bản thiết kế này theo một nguyên tắc: con số nào về tiền cũng phải mở ra được phép tính tạo nên nó, đúng lúc người dùng cần tin nó."),
+      ],
+    },
+    {
+      id: "problem",
+      label: l("Context and problem", "Bối cảnh và vấn đề"),
+      title: l("The number lives in one place, the reason in another.", "Con số nằm một nơi, lý do nằm nơi khác."),
+      body: [
+        l("Splitwise replaces the awkward talk about who owes what. That only works if both sides believe the number. One person covered the hotel and wants the money back; the other is asked to pay and wants to know why.", "Splitwise thay cho cuộc nói chuyện khó xử về việc ai nợ ai. Điều đó chỉ đúng khi cả hai bên cùng tin con số. Người này đã trả tiền khách sạn và muốn nhận lại; người kia được yêu cầu trả và muốn biết vì sao."),
+        l("I audited 65 flows of the iOS app from screenshots, 170 different screens, and logged 11 issues. Four of the major ones share a cause: the app calculates correctly but keeps the working somewhere else.", "Mình audit 65 flow của app iOS qua ảnh chụp, gồm 170 màn khác nhau, và ghi lại 11 vấn đề. Bốn vấn đề mức lớn có chung một gốc: app tính đúng, nhưng để phép tính ở nơi khác."),
+      ],
+      compare: {
+        before: l("Splitwise today", "Splitwise hiện tại"),
+        after: l("Where the answer is", "Câu trả lời nằm ở đâu"),
+        rows: [
+          { label: l("Why do I owe this?", "Vì sao mình nợ số này?"), before: l("A total, with no period or sum", "Một con số, không ghi khoảng thời gian hay cách tính"), after: l("Totals, partly in paid Pro statistics", "Màn Totals, một phần trong thống kê của gói Pro") },
+          { label: l("Why pay this person?", "Vì sao trả người này?"), before: l("“Simplify debts”: on or off", "“Simplify debts”: bật hoặc tắt"), after: l("A video", "Một video") },
+          { label: l("Is this split right?", "Chia thế này đúng chưa?"), before: l("“Paid by you and split equally”", "“Paid by you and split equally”"), after: l("Another screen, behind that button", "Màn hình khác, sau nút đó") },
+          { label: l("Has money moved?", "Tiền đã chuyển chưa?"), before: l("“You paid John D.”", "“You paid John D.”"), after: l("A line shown after saving", "Một dòng chữ, hiện sau khi đã lưu") },
+        ],
+      },
+      source: l("Heuristic audit of Splitwise iOS 25.10.1, 65 flows on Mobbin, issues UX-01 to UX-04. The effect on users is a hypothesis. The live app has been updated since.", "Audit theo heuristic trên Splitwise iOS 25.10.1, 65 flow trên Mobbin, vấn đề UX-01 đến UX-04. Tác động tới người dùng là giả thuyết. App thật đã có bản mới hơn."),
+    },
+    {
+      id: "research",
+      label: l("Research", "Khám phá"),
+      title: l("Seven apps, and no one shows your own sum down to the expense.", "Bảy app, chưa thấy app nào chỉ ra phép tính của bạn tới từng khoản chi."),
+      body: [
+        l("I compared seven apps that split costs, each rated above 4.7 on the App Store. Five explain at least part of a balance or a payment. I found none that uses the group’s real numbers and also names the expenses behind them.", "Mình so sánh bảy app có chia tiền, đều trên 4,7 sao trên App Store. Năm app có giải thích một phần số dư hoặc khoản phải trả. Mình chưa thấy app nào vừa dùng số thật của nhóm, vừa chỉ ra các khoản chi đứng sau."),
+      ],
+      compare: {
+        before: l("What I learned", "Học được gì"),
+        after: l("What it changed", "Đã đổi gì"),
+        rows: [
+          { label: l("Your numbers", "Số của chính bạn"), before: l("Buddy explains a debt with the real amounts. Venmo uses an example with invented people", "Buddy giải thích khoản nợ bằng số thật. Venmo dùng ví dụ với người không có thật"), after: l("The sum sits right under the balance", "Phép tính nằm ngay dưới số dư") },
+          { label: l("The right moment", "Đúng lúc"), before: l("Vipps answers “why don’t I pay everyone who paid for me?” below its Pay button", "Vipps trả lời câu “sao mình không trả từng người đã trả hộ?” ngay dưới nút Pay"), after: l("The explanation moved from settings into Settle up", "Lời giải thích chuyển từ cài đặt vào Settle up") },
+          { label: l("Shares in view", "Thấy phần từng người"), before: l("Venmo and Revolut show each person’s part on the form", "Venmo và Revolut hiện phần của từng người ngay trên form"), after: l("Shares and the new balance stay on the form", "Phần từng người và số dư mới nằm trên form") },
+          { label: l("Recorded or sent", "Ghi lại hay chuyển đi"), before: l("Revolut writes “Marked as paid”", "Revolut ghi “Marked as paid”"), after: l("The button says Record, never Pay now", "Nút ghi là Record, không phải Pay now") },
+        ],
+      },
+      source: l("Tricount, Settle Up, Venmo, Monzo, Vipps, Revolut and Buddy. Ratings checked on 25 December 2026. Reviewed from screenshots and help pages, not live accounts.", "Tricount, Settle Up, Venmo, Monzo, Vipps, Revolut và Buddy. Điểm tra ngày 25/12/2026. Xem qua ảnh chụp và trang trợ giúp, không dùng thử tài khoản."),
+    },
+    {
+      id: "direction",
+      label: l("Direction", "Định hướng"),
+      title: l("A statement is easier to check. I chose the picture.", "Sao kê dễ dò hơn. Mình vẫn chọn hình."),
+      body: [
+        l("I drew the same group in two ways. The first reads like a bank statement: two columns, one line per expense. It was the first recommendation, because columns are quick to check. The second turns the balance into a stepped line, one step per expense.", "Mình vẽ cùng một nhóm theo hai cách. Cách đầu đọc như sao kê ngân hàng: hai cột, mỗi khoản một dòng. Đây từng là đề xuất đầu tiên, vì dò theo cột rất nhanh. Cách thứ hai biến số dư thành một đường bậc thang, mỗi khoản chi một bậc."),
+        l("I went with the line. It shows which expense pushed the balance down before you read a single row, and the rows still carry the running balance for anyone who wants to check. Whether people read it that way needs a test.", "Mình chọn đường bậc thang. Nhìn vào là thấy khoản nào kéo số dư xuống, trước khi đọc dòng nào. Từng dòng vẫn ghi số dư sau khoản đó, cho ai muốn dò lại. Người dùng có đọc được như vậy không thì phải thử mới biết."),
+      ],
+      figures: [
+        {
+          phones: true,
+          pair: [
+            { label: l("Dropped: a statement", "Đã bỏ: dạng sao kê"), image: `${pictures}/look-a.webp`, ratio: 393 / 852, alt: l("Early direction A: You owe the group $95, then two columns, Change and Balance, for six expenses.", "Hướng A ban đầu: bạn nợ nhóm $95, rồi hai cột Change và Balance cho sáu khoản chi.") },
+            { label: l("Chosen: a line of steps", "Đã chọn: đường bậc thang"), image: `${pictures}/look-b.webp`, ratio: 393 / 852, alt: l("Early direction B: the same $95 on a dark block with a stepped line, then expenses grouped by day.", "Hướng B ban đầu: cùng số $95 trên khối đậm có đường bậc thang, rồi các khoản chi nhóm theo ngày.") },
+          ],
+          caption: l("Two early directions with the same data. Fonts and colours changed later to stay with Splitwise’s brand colours.", "Hai hướng ban đầu với cùng dữ liệu. Font và màu đổi về sau, để giữ đúng màu thương hiệu của Splitwise."),
+        },
+      ],
+    },
+    {
+      id: "balance",
+      label: l("Reading a balance", "Xem số dư"),
+      title: l("Decision 1: put the subtraction under the balance.", "Quyết định 1: đặt phép trừ ngay dưới số dư."),
+      body: [
+        l("The balance is why people open the app, and it was the hardest number to check. Now the group opens with the sum in one line: you paid $114, your share is $209, so you owe $95. The line below shows how each expense moved it, and every row states the balance after it. The top row always matches the header.", "Số dư là lý do người dùng mở app, và cũng là con số khó kiểm tra nhất. Giờ màn nhóm mở đầu bằng phép tính trên một dòng: bạn đã trả $114, phần của bạn là $209, nên bạn nợ $95. Đường bên dưới cho thấy từng khoản làm số dư thay đổi ra sao, và dòng nào cũng ghi số dư sau khoản đó. Dòng trên cùng luôn khớp với đầu trang."),
+      ],
+      figures: [
+        {
+          early: true, phones: true,
+          video: `${pictures}/group.mp4`, image: `${pictures}/group.webp`, ratio: phone,
+          alt: l("The Đà Lạt trip group shows a balance of minus $95 with its sum. Steps of the line are selected one by one and each names its expense, then the sum opens into a summary.", "Nhóm Đà Lạt trip hiện số dư âm $95 kèm phép tính. Từng bậc của đường được chọn và cho biết khoản chi của nó, rồi phép tính mở ra bản tổng kết."),
+          caption: l("Pick a step to see which expense it is. Tap the sum to see all its parts. Sample data.", "Chọn một bậc để biết đó là khoản nào. Bấm vào phép tính để xem đủ các phần. Dữ liệu mẫu."),
+        },
+        {
+          phones: true,
+          pair: [
+            { label: before, image: `${pictures}/group-before.webp`, ratio: old, alt: l("Splitwise group: Sam L. owes you $148.00, above a November list that adds up to $90. A floating button covers one amount.", "Màn nhóm của Splitwise: Sam L. owes you $148.00, bên trên danh sách tháng 11 cộng lại ra $90. Một nút nổi che mất một số tiền.") },
+            { label: after, image: `${pictures}/group-after.webp`, ratio: phone, alt: l("Prototype group: You owe $95, You paid $114 minus your share $209, a stepped line and rows with a running balance.", "Màn nhóm của bản chạy thử: bạn nợ $95, đã trả $114 trừ phần của mình $209, đường bậc thang và các dòng có số dư chạy.") },
+          ],
+          caption: l("Where does the number come from? Before, a total above a list that does not add up to it. After, the sum, the steps and the running balance.", "Con số này từ đâu ra? Trước: một tổng nằm trên danh sách cộng lại không khớp. Sau: có phép tính, các bậc và số dư sau từng khoản."),
+        },
+      ],
+      compare: {
+        before: l("Splitwise today", "Splitwise hiện tại"),
+        after: l("Concept", "Concept"),
+        rows: [
+          { label: l("Balance", "Số dư"), before: l("“Sam L. owes you $148.00”", "“Sam L. owes you $148.00”"), after: l("The amount and the sum behind it", "Con số và phép tính đứng sau nó") },
+          { label: l("Each row", "Từng dòng"), before: l("What you lent or borrowed", "Bạn cho vay hoặc đã vay bao nhiêu"), after: l("The same, plus the balance after it", "Như cũ, thêm số dư sau khoản đó") },
+          { label: l("The cost", "Cái giá"), before: l("You add it up yourself", "Bạn phải tự cộng"), after: l("The line shows only the latest 12 expenses; longer histories rely on the rows", "Đường chỉ hiện 12 khoản gần nhất; lịch sử dài hơn phải xem trong danh sách") },
+        ],
+      },
+      source: l("Audit issue UX-01. Splitwise screen from Mobbin.", "Vấn đề UX-01 trong audit. Màn Splitwise lấy từ Mobbin."),
+      child: true,
+    },
+    {
+      id: "settle",
+      label: l("Settling up", "Thanh toán"),
+      title: l("Decision 2: explain the payment with your own debts.", "Quyết định 2: giải thích khoản phải trả bằng chính nợ của bạn."),
+      body: [
+        l("You owe Khoa $106, yet the app tells you to pay $95. Splitwise combines debts so a group makes fewer payments, and explains it with a video. A video can teach the rule. It can’t tell you why your number is $95.", "Bạn nợ Khoa $106, nhưng app bảo trả $95. Splitwise gộp nợ để cả nhóm chuyển tiền ít lần hơn, và giải thích bằng một video. Video dạy được quy tắc, nhưng không nói được vì sao số của bạn là $95."),
+        l("So Settle up does the sum with real debts: you owe Khoa $106, Mai owes you $8, Linh owes you $3. Each line opens into the expenses behind it. Turning the feature off shows the other way at once: six payments instead of three, with everyone’s total unchanged.", "Vì vậy Settle up cộng bằng nợ thật: bạn nợ Khoa $106, Mai nợ bạn $8, Linh nợ bạn $3. Mỗi dòng mở ra được các khoản chi đứng sau. Tắt tính năng này là thấy ngay cách còn lại: sáu lần chuyển thay vì ba, tổng của mỗi người không đổi."),
+        l("Dropping the feature would need no explanation at all, but this group would make twice as many payments. The last step changed too: the app only keeps a record, so it says that above the button, before you press it.", "Bỏ hẳn tính năng này thì khỏi phải giải thích, nhưng nhóm mẫu sẽ phải chuyển tiền gấp đôi số lần. Bước cuối cũng đổi: app chỉ ghi lại, nên nó nói điều đó ngay trên nút, trước khi bạn bấm."),
+      ],
+      figures: [
+        {
+          early: true, phones: true,
+          video: `${pictures}/settle.mp4`, image: `${pictures}/settle.webp`, ratio: phone,
+          alt: l("Settle up shows You pay Khoa $95 and the three debts behind it. The Khoa line opens into its expenses, Fewest payments is switched off and on, then a payment of $95 is recorded.", "Settle up hiện You pay Khoa $95 và ba khoản nợ đứng sau. Dòng Khoa mở ra các khoản chi, Fewest payments được tắt rồi bật lại, sau đó một khoản trả $95 được ghi lại."),
+          caption: l("From $106 to $95, then recorded. No money moves through the app. Sample data.", "Từ $106 thành $95, rồi ghi lại. App không chuyển tiền. Dữ liệu mẫu."),
+        },
+        {
+          phones: true,
+          pair: [
+            { label: before, image: `${pictures}/settle-before.webp`, ratio: old, alt: l("Splitwise Group balances: who owes whom, and at the bottom a video thumbnail beside “Simplify debts is turned off in this group.”", "Màn Group balances của Splitwise: ai nợ ai, và ở dưới là ảnh thu nhỏ của video cạnh dòng “Simplify debts is turned off in this group.”") },
+            { label: after, image: `${pictures}/settle-after.webp`, ratio: phone, alt: l("Prototype Settle up: You pay Khoa $95, with the debts of $106, $8 and $3 that make it.", "Settle up của bản chạy thử: You pay Khoa $95, kèm các khoản nợ $106, $8 và $3 tạo nên nó.") },
+          ],
+          caption: l("Why this person, and why this much? Before, a switch and a video. After, three debts that add up to the payment.", "Vì sao trả người này, và vì sao là số này? Trước: một công tắc và một video. Sau: ba khoản nợ cộng lại đúng bằng số phải trả."),
+        },
+      ],
+      compare: {
+        before: l("Splitwise today", "Splitwise hiện tại"),
+        after: l("Concept", "Concept"),
+        rows: [
+          { label: l("Combined debts", "Gộp nợ"), before: l("On or off, with a video", "Bật hoặc tắt, kèm video"), after: l("Your debts, added up", "Các khoản nợ của bạn, cộng lại") },
+          { label: l("“No money has been moved”", "“No money has been moved”"), before: l("Shown after saving", "Hiện sau khi đã lưu"), after: l("Shown above the button", "Hiện ngay trên nút") },
+          { label: l("The cost", "Cái giá"), before: l("You trust the result or watch the video", "Tin kết quả, hoặc xem video"), after: l("More to read before paying, so the button stays fixed at the bottom", "Phải đọc nhiều hơn trước khi trả, nên nút luôn nằm cố định ở đáy") },
+        ],
+      },
+      source: l("Audit issues UX-02 and UX-04. Splitwise screen from Mobbin.", "Vấn đề UX-02 và UX-04 trong audit. Màn Splitwise lấy từ Mobbin."),
+      child: true,
+    },
+    {
+      id: "add",
+      label: l("Adding an expense", "Thêm khoản chi"),
+      title: l("Decision 3: show the new balance before it is saved.", "Quyết định 3: cho thấy số dư mới trước khi lưu."),
+      body: [
+        l("A wrong split is easiest to fix before anyone else sees it. Splitwise’s form says “Paid by you and split equally” and leaves the amounts to another screen. You find out what you saved after you saved it.", "Chia sai thì sửa dễ nhất là trước khi người khác nhìn thấy. Form của Splitwise ghi “Paid by you and split equally”, còn số tiền từng người nằm ở màn hình khác. Lưu xong mới biết mình vừa lưu gì."),
+        l("Now each person’s share sits under their photo and changes as you type. Below it is the consequence: your balance goes from −$95 to −$59. I left out the original’s row of split icons, because an unnamed icon has to be pressed to be understood. Split is one row that says how it is divided in words.", "Giờ phần của mỗi người nằm ngay dưới ảnh của họ và đổi theo số bạn gõ. Bên dưới là hệ quả: số dư của bạn từ −$95 thành −$59. Mình bỏ hàng icon chọn cách chia của bản cũ, vì icon không có tên thì phải bấm thử mới hiểu. Split giờ là một dòng, ghi cách chia bằng chữ."),
+      ],
+      figures: [
+        {
+          early: true, phones: true,
+          video: `${pictures}/add.mp4`, image: `${pictures}/add.webp`, ratio: phone,
+          alt: l("A $48 dinner is typed in. Each share becomes $12 and the balance preview changes from minus $95 to minus $59 before Save expense is pressed.", "Nhập một bữa tối $48. Phần mỗi người thành $12 và phần xem trước số dư đổi từ âm $95 thành âm $59, trước khi bấm Save expense."),
+          caption: l("Shares and the new balance follow the amount, before saving. Sample data.", "Phần từng người và số dư mới đổi theo số tiền, trước khi lưu. Dữ liệu mẫu."),
+        },
+        {
+          phones: true,
+          pair: [
+            { label: before, image: `${pictures}/add-before.webp`, ratio: old, alt: l("Splitwise Add an expense: Sunday Brunch, $20, and a button that says Paid by you and split equally.", "Màn Add an expense của Splitwise: Sunday Brunch, $20, và một nút ghi Paid by you and split equally.") },
+            { label: after, image: `${pictures}/add-after.webp`, ratio: phone, alt: l("Prototype Add expense: $48, four people at $12 each, and the balance going from minus $95 to minus $59.", "Add expense của bản chạy thử: $48, bốn người mỗi người $12, và số dư từ âm $95 thành âm $59.") },
+          ],
+          caption: l("Is this split right? Before, one sentence without amounts. After, a share for each person and what it does to your balance.", "Chia thế này đúng chưa? Trước: một câu không có số tiền. Sau: phần của từng người và số dư sẽ đổi thế nào."),
+        },
+      ],
+      compare: {
+        before: l("Splitwise today", "Splitwise hiện tại"),
+        after: l("Concept", "Concept"),
+        rows: [
+          { label: l("Each share", "Phần từng người"), before: l("On another screen", "Ở màn hình khác"), after: l("On the form, as you type", "Trên form, ngay khi gõ") },
+          { label: l("Your balance", "Số dư của bạn"), before: l("Seen after saving", "Lưu xong mới thấy"), after: l("Old and new, before saving", "Số cũ và số mới, trước khi lưu") },
+          { label: l("The cost", "Cái giá"), before: l("Quick to save, slow to correct", "Lưu nhanh, sửa thì lâu"), after: l("A longer form: date and notes start below the fold", "Form dài hơn: ngày và ghi chú phải cuộn mới thấy") },
+        ],
+      },
+      source: l("Audit issue UX-03. Splitwise screen from Mobbin.", "Vấn đề UX-03 trong audit. Màn Splitwise lấy từ Mobbin."),
+      child: true,
+    },
+    {
+      id: "system",
+      label: "Design system",
+      title: l("Three rules, because green already had a job.", "Ba quy tắc, vì màu xanh lá đã có việc của nó."),
+      body: [
+        l("I kept Splitwise’s name, icon and colours, so this is a change of interface and not of brand. That came with a problem: green is the brand, and in a money app green also means you get money back. Colour could not carry the meaning alone.", "Mình giữ tên, icon và màu của Splitwise, vì đây là đổi giao diện chứ không đổi thương hiệu. Việc đó kéo theo một vấn đề: xanh lá là màu thương hiệu, mà trong app về tiền, xanh lá còn có nghĩa là được nhận. Một mình màu không đủ để truyền đạt."),
+      ],
+      compare: {
+        before: l("Rule", "Quy tắc"),
+        after: l("What it protects", "Để làm gì"),
+        rows: [
+          { label: l("Amounts", "Số tiền"), before: l("Always a plus or minus sign, or the words “you owe”", "Luôn có dấu cộng, trừ hoặc chữ “you owe”"), after: l("The direction is clear without seeing colour", "Không nhìn được màu vẫn biết ai nợ ai") },
+          { label: l("Icons", "Icon"), before: l("One green on one pale tile", "Một màu xanh trên một ô nhạt"), after: l("My first version gave each category its own colour, and the list looked noisy", "Bản đầu cho mỗi danh mục một màu, và danh sách nhìn rối") },
+          { label: l("Orange", "Màu cam"), before: l("Kept for settling a debt", "Để dành cho việc trả nợ"), after: l("Its label is 19 pt Bold, so white text on Splitwise’s orange passes AA for large text", "Chữ trên nút là 19 pt Bold, để chữ trắng trên màu cam của Splitwise đạt AA cho chữ lớn") },
+        ],
+      },
+      palettes: [
+        {
+          title: l("Splitwise’s colours, with one job each", "Màu của Splitwise, mỗi màu một việc"),
+          colors: [
+            { hex: "#147965", use: l("Balance block, links, icons", "Khối số dư, link, icon") },
+            { hex: "#1D856B", use: l("Main button, selected item", "Nút chính, mục đang chọn") },
+            { hex: "#EC5600", use: l("Settle up", "Settle up") },
+            { hex: "#CCF0E8", use: l("Icon tile", "Ô nền của icon") },
+          ],
+        },
+      ],
+      source: l("Based on Ant Design v6. Colours were sampled from Splitwise’s screens. The typeface, Plus Jakarta Sans, is the concept’s own.", "Dựa trên Ant Design v6. Màu lấy mẫu từ màn hình của Splitwise. Font Plus Jakarta Sans là lựa chọn riêng của concept."),
+    },
+    {
+      id: "ai",
+      label: l("Working with AI", "Làm việc với AI"),
+      title: l("The AI got the sum wrong, in the screen about sums.", "AI cộng sai, ngay ở màn hình nói về phép cộng."),
+      body: [
+        l("Claude helped with the audit, drafted the wireframes, built the Figma file and wrote the prototype’s code. I set the brief and the rules, chose the direction and sent work back. The first wireframes had 13 mistakes when checked against the flows and the insights.", "Claude hỗ trợ audit, phác wireframe, dựng file Figma và viết code bản chạy thử. Mình đặt đề bài và quy định, chọn hướng, và trả lại phần chưa đạt. Bản wireframe đầu có 13 lỗi khi đối chiếu với user flow và insight."),
+        l("The most telling one: the screen that explains $95 listed debts that add up to $103. It looked perfectly reasonable until someone did the addition.", "Lỗi đáng nhớ nhất: màn hình giải thích số $95 lại liệt kê các khoản nợ cộng ra $103. Trông rất hợp lý, cho tới khi có người cộng lại."),
+      ],
+      figures: [
+        {
+          early: true, phones: true,
+          pair: [
+            { label: l("AI draft: adds up to $103", "Bản của AI: cộng ra $103"), image: `${pictures}/wire-v1.webp`, ratio: 900 / 1803, alt: l("Wireframe How we got $95: Khoa $106, Linh $5, Mai minus $8, total $95.", "Wireframe How we got $95: Khoa $106, Linh $5, Mai âm $8, tổng $95.") },
+            { label: l("Corrected: 106 − 8 − 3 = 95", "Đã sửa: 106 − 8 − 3 = 95"), image: `${pictures}/wire-v2.webp`, ratio: 900 / 1803, alt: l("Corrected wireframe: You owe Khoa $106, Mai owes you minus $8, Linh owes you minus $3, You pay Khoa $95. The button says I’ve paid Khoa $95.", "Wireframe đã sửa: nợ Khoa $106, Mai nợ bạn trừ $8, Linh nợ bạn trừ $3, trả Khoa $95. Nút ghi I’ve paid Khoa $95.") },
+          ],
+          caption: l("The same step before and after the check.", "Cùng một bước, trước và sau khi kiểm tra."),
+        },
+      ],
+      compare: {
+        before: l("AI draft", "Bản của AI"),
+        after: l("Changed to", "Đổi thành"),
+        rows: [
+          { label: l("The sum", "Phép tính"), before: l("Linh $5, the wrong amount and direction", "Linh $5, sai số tiền và sai chiều nợ"), after: l("Linh −$3, because Linh owes you", "Linh −$3, vì Linh nợ bạn") },
+          { label: l("The words", "Câu chữ"), before: l("“Pay $95.00”, then “Payment sent”", "“Pay $95.00”, rồi “Payment sent”"), after: l("“Record $95.00”, then “Payment recorded”", "“Record $95.00”, rồi “Payment recorded”") },
+          { label: l("Combined debts", "Gộp nợ"), before: l("A switch on its own screen, like the original", "Công tắc ở màn riêng, giống bản cũ"), after: l("Inside Settle up", "Nằm trong Settle up") },
+        ],
+      },
+    },
+    {
+      id: "result",
+      label: l("Result and lessons", "Kết quả và bài học"),
+      title: l("The sums add up. Whether people follow them is unknown.", "Phép tính đã đúng. Người dùng có hiểu không thì chưa biết."),
+      body: [
+        l("The prototype runs on the iPhone simulator with sample data. The money logic has automatic tests: in 300 random groups, settling either way brings everyone to zero. That proves the arithmetic, not the design. Nobody outside the project has used it.", "Bản chạy thử chạy trên iPhone giả lập với dữ liệu mẫu. Phần tính tiền có test tự động: với 300 nhóm ngẫu nhiên, trả theo cách nào thì mọi người cũng về 0. Điều đó chứng minh phép tính, không chứng minh thiết kế. Chưa có ai ngoài dự án dùng thử."),
+      ],
+      groups: [
+        { title: l("Delivered", "Đã làm"), items: [l("Audit of 65 flows, 11 issues", "Audit 65 flow, 11 vấn đề"), l("Review of seven apps", "So sánh bảy app"), l("45 Figma screens for three features, 28 of them states and edge cases", "45 màn Figma cho ba tính năng, trong đó 28 trạng thái và edge case"), l("SwiftUI prototype", "Bản chạy thử bằng SwiftUI")] },
+        { title: l("Limits", "Hạn chế"), items: [l("No interviews, so there are no personas", "Chưa phỏng vấn, nên không có persona"), l("Card sorting is prepared but not run, so the structure is a guess", "Card sorting mới chuẩn bị, chưa chạy, nên cấu trúc vẫn là giả thuyết"), l("The audit used screenshots of an older version", "Audit dựa trên ảnh của một bản cũ hơn")] },
+        { title: l("What I would do differently", "Điều mình sẽ làm khác"), items: [l("Test with people before polishing. The colours changed three times while the main question stayed open", "Thử với người dùng trước khi làm đẹp. Màu đổi ba lần, còn câu hỏi chính vẫn bỏ ngỏ"), l("Check the numbers in a wireframe before its layout", "Kiểm tra con số trong wireframe trước khi xem bố cục"), l("See every source before ranking. My first audit stopped at 53 flows; the last 12 added four issues", "Xem hết nguồn rồi mới xếp ưu tiên. Lần audit đầu dừng ở 53 flow; 12 flow còn lại thêm bốn vấn đề")] },
+      ],
+    },
+    {
+      id: "unproven",
+      label: l("Still to prove", "Cần kiểm chứng"),
+      title: l("One question decides it: “Why do you owe this?”", "Một câu hỏi quyết định: “Vì sao bạn nợ số này?”"),
+      body: [
+        l("Next I would give both versions to five people who already share costs and ask that question. My target is that at least four can explain the number from the new screen. If they can’t, the rule was right for me and wrong for them.", "Bước tiếp theo là đưa cả hai bản cho năm người đang chia tiền chung và hỏi đúng câu đó. Mục tiêu mình đặt ra: ít nhất bốn người giải thích đúng con số khi nhìn màn hình mới. Nếu không, nguyên tắc này chỉ đúng với mình chứ không đúng với họ."),
+      ],
+      compare: {
+        before: l("It fails if", "Sẽ sai nếu"),
+        after: l("I will look for", "Mình sẽ xem"),
+        rows: [
+          { label: l("The sum", "Phép tính"), before: l("People read the balance and skip the line below", "Người dùng đọc số dư rồi bỏ qua dòng bên dưới"), after: l("Whether they mention what they paid and their share", "Họ có nhắc tới số đã trả và phần của mình không") },
+          { label: l("The stepped line", "Đường bậc thang"), before: l("It looks like decoration", "Nó trông như hình trang trí"), after: l("Whether they find the expense that cost them most", "Họ có tìm ra khoản làm mình nợ nhiều nhất không") },
+          { label: l("The three debts", "Ba khoản nợ"), before: l("The list makes $95 more confusing, not less", "Danh sách làm số $95 khó hiểu hơn"), after: l("Whether they can say why Khoa gets $95 and not $106", "Họ có nói được vì sao trả Khoa $95 chứ không phải $106 không") },
+        ],
+      },
+      source: l("Splitwise and the other apps belong to their owners. The people, trips and amounts in the prototype are invented; portraits are from Unsplash.", "Splitwise và các app khác thuộc về chủ sở hữu của chúng. Người, chuyến đi và số tiền trong bản chạy thử là dữ liệu mẫu; ảnh chân dung từ Unsplash."),
+      child: true,
+    },
+  ],
+};

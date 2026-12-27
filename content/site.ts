@@ -1,5 +1,5 @@
 // All the words and pictures on the site live in this file.
-// Everything below is placeholder content, except peopleDesk (see peopledesk.ts): replace it with your own.
+// Everything below is placeholder content, except peopleDesk and Splitwise (see peopledesk.ts and splitwise.ts): replace it with your own.
 //
 // Words come in pairs: l("English", "Tiếng Việt"). A plain "string" shows in both languages.
 //
@@ -7,6 +7,7 @@
 // and set `image: "/work/one.jpg"`. Without `image`, the drawn `art` is shown.
 
 import { peopledesk } from "./peopledesk";
+import { splitwise } from "./splitwise";
 import { l, type Text } from "./text";
 
 export type Art =
@@ -25,6 +26,8 @@ export type Figure = {
   ratio?: number;
   /** Two pictures one above the other, such as before and after. Each has its own label. */
   pair?: { label: Text; image: string; alt: Text; ratio?: number }[];
+  /** Phone screens: a pair sits side by side, and a clip keeps the width of a phone. */
+  phones?: boolean;
   /** What `image` shows, for people who can't see it. */
   alt?: Text;
 };
@@ -164,7 +167,7 @@ const project = (
 // Cards fill the two columns in turn: left, right, left, right.
 export const projects: Project[] = [
   peopledesk,
-  project({ slug: "project-two", title: l("Project Two", "Dự án hai"), status: l("Shipped 2026", "Ra mắt 2026"), art: "orbit", ratio: 5 / 4 }),
+  splitwise,
   project({ slug: "project-three", title: l("Project Three", "Dự án ba"), status: l("Contract 2025", "Hợp đồng 2025"), art: "tiles", ratio: 13 / 9 }),
   project({ slug: "project-four", title: l("Project Four", "Dự án bốn"), status: l("Shipped 2025", "Ra mắt 2025"), art: "waves", ratio: 16 / 9 }),
   project({ slug: "project-five", title: l("Project Five", "Dự án năm"), status: l("Concept 2025", "Ý tưởng 2025"), art: "curve", ratio: 16 / 9 }),
