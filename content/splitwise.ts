@@ -23,12 +23,20 @@ export const splitwise: Project = {
   image: `${pictures}/cover.webp`,
   ratio: 4 / 3,
   meta: [
-    { label: l("Role", "Vai trò"), value: l("Sole designer: audit, competitor review, flows, screens, prototype direction", "Người thiết kế duy nhất: audit, xem đối thủ, user flow, thiết kế màn, định hướng bản chạy thử") },
-    { label: l("Year", "Năm"), value: "2026" },
-    { label: l("Tools", "Công cụ"), value: l("Figma, Mobbin, SwiftUI. Claude for drafts and prototype code", "Figma, Mobbin, SwiftUI. Claude để phác thảo và viết code bản chạy thử") },
-    { label: l("Guidance", "Hướng dẫn"), value: l("The brief of a four-week design course", "Theo đề bài của một khoá học thiết kế bốn tuần") },
-    { label: l("Scope", "Phạm vi"), value: l("iOS: reading a balance, adding an expense, settling up. Name, icon and colours stay Splitwise’s", "iOS: xem số dư, thêm khoản chi, thanh toán. Giữ tên, icon và màu của Splitwise") },
-    { label: l("Status", "Tình trạng"), value: l("Independent concept, not affiliated with Splitwise. Working prototype, not tested with users yet", "Concept tự làm, không liên kết với Splitwise. Đã có bản chạy thử, chưa thử với người dùng") },
+    { icon: "person", label: l("Role", "Vai trò"), value: l("Designer, solo", "Người thiết kế, tự làm"), note: l("Audit, competitor review, flows, screens, prototype direction", "Audit, xem đối thủ, user flow, thiết kế màn, định hướng bản chạy thử") },
+    { icon: "figma", label: l("Tools", "Công cụ"), value: "Figma, SwiftUI", note: l("Claude for drafts and the prototype’s code", "Claude để phác thảo và viết code bản chạy thử") },
+    { icon: "talk", label: l("Brief", "Đề bài"), value: l("A four-week design course", "Khoá học thiết kế bốn tuần"), note: l("The app and the problem are my choice", "App và vấn đề do mình chọn") },
+    { icon: "screen", label: l("Platform", "Nền tảng"), value: "iOS", note: l("Name, icon and colours stay Splitwise’s", "Giữ tên, icon và màu của Splitwise") },
+    { icon: "people", label: l("Relation to Splitwise", "Liên hệ với Splitwise"), value: l("Independent concept", "Concept tự làm"), note: l("Not made for, or connected to, Splitwise, Inc.", "Không làm cho Splitwise, Inc. và không liên kết") },
+    { icon: "flask", label: l("Status", "Tình trạng"), value: l("Working prototype", "Bản chạy thử"), note: l("Sample data, not tested with users yet", "Dữ liệu mẫu, chưa thử với người dùng") },
+    {
+      icon: "layers", label: l("Scope", "Phạm vi"), value: l("Three things people do with shared costs", "Ba việc người dùng làm với tiền chung"),
+      items: [
+        { icon: "layers", text: l("Reading a balance", "Xem số dư") },
+        { icon: "people", text: l("Settling up", "Thanh toán") },
+        { icon: "grid", text: l("Adding an expense", "Thêm khoản chi") },
+      ],
+    },
   ],
   sections: [
     {
@@ -131,7 +139,6 @@ export const splitwise: Project = {
         ],
       },
       source: l("Audit issue UX-01. Splitwise screen from Mobbin.", "Vấn đề UX-01 trong audit. Màn Splitwise lấy từ Mobbin."),
-      child: true,
     },
     {
       id: "settle",
@@ -168,7 +175,6 @@ export const splitwise: Project = {
         ],
       },
       source: l("Audit issues UX-02 and UX-04. Splitwise screen from Mobbin.", "Vấn đề UX-02 và UX-04 trong audit. Màn Splitwise lấy từ Mobbin."),
-      child: true,
     },
     {
       id: "add",
@@ -204,7 +210,6 @@ export const splitwise: Project = {
         ],
       },
       source: l("Audit issue UX-03. Splitwise screen from Mobbin.", "Vấn đề UX-03 trong audit. Màn Splitwise lấy từ Mobbin."),
-      child: true,
     },
     {
       id: "system",
