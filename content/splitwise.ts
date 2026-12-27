@@ -21,6 +21,14 @@ export const splitwise: Project = {
   ),
   art: "curve",
   image: `${pictures}/cover.webp`,
+  video: {
+    src: `${pictures}/cover.mp4`,
+    alt: l(
+      "Pieces of the prototype in turn: a balance of $95 with one block per expense, a $48 dinner whose shares change when Linh is left out, the same debts as three or six payments, and a suitcase in four pieces that closes once $95 is recorded.",
+      "Lần lượt từng phần của bản chạy thử: số dư $95 với mỗi khoản chi một khối, bữa tối $48 đổi phần từng người khi bỏ Linh ra, cùng các khoản nợ dưới dạng ba hoặc sáu lần trả, và chiếc vali bị cắt làm bốn khép lại khi ghi khoản trả $95.",
+    ),
+  },
+  gif: `${pictures}/cover.gif`,
   ratio: 4 / 3,
   meta: [
     { icon: "person", label: l("Role", "Vai trò"), value: l("Designer, solo", "Người thiết kế, tự làm"), note: l("Audit, competitor review, flows, screens, prototype direction", "Audit, xem đối thủ, user flow, thiết kế màn, định hướng bản chạy thử") },
@@ -115,8 +123,8 @@ export const splitwise: Project = {
       ],
       figures: [
         {
-          early: true, phones: true,
-          video: `${pictures}/group.mp4`, image: `${pictures}/group.webp`, ratio: phone,
+          early: true,
+          video: `${pictures}/group.mp4`, image: `${pictures}/group.webp`, ratio: 4 / 3,
           alt: l("The Đà Lạt trip group shows You owe $95 with its sum. Blocks are selected one by one and each names its expense, then the sum opens into a summary.", "Nhóm Đà Lạt trip hiện You owe $95 kèm phép tính. Từng khối được chọn và cho biết khoản chi của nó, rồi phép tính mở ra bản tổng kết."),
           caption: l("Pick a step to see which expense it is. Tap the sum to see all its parts. Sample data.", "Chọn một bậc để biết đó là khoản nào. Bấm vào phép tính để xem đủ các phần. Dữ liệu mẫu."),
         },
@@ -151,8 +159,8 @@ export const splitwise: Project = {
       ],
       figures: [
         {
-          early: true, phones: true,
-          video: `${pictures}/settle.mp4`, image: `${pictures}/settle.webp`, ratio: phone,
+          early: true,
+          video: `${pictures}/settle.mp4`, image: `${pictures}/settle.webp`, ratio: 4 / 3,
           alt: l("Settle up shows You pay Khoa $95 and the three debts behind it. The 6 payments tab shows every debt, then 3 payments is chosen again. The Khoa line opens into its expenses, and a payment of $95 is recorded.", "Settle up hiện You pay Khoa $95 và ba khoản nợ đứng sau. Tab 6 payments hiện từng khoản nợ, rồi chọn lại 3 payments. Dòng Khoa mở ra các khoản chi, sau đó một khoản trả $95 được ghi lại."),
           caption: l("From $106 to $95, then recorded. No money moves through the app. Sample data.", "Từ $106 thành $95, rồi ghi lại. App không chuyển tiền. Dữ liệu mẫu."),
         },
@@ -194,8 +202,8 @@ export const splitwise: Project = {
       ],
       figures: [
         {
-          early: true, phones: true,
-          video: `${pictures}/add.mp4`, image: `${pictures}/add.webp`, ratio: phone,
+          early: true,
+          video: `${pictures}/add.mp4`, image: `${pictures}/add.webp`, ratio: 4 / 3,
           alt: l("A $48 dinner is typed in and each share becomes $12. Taking Linh out makes the shares $16 and changes the new balance from minus $59 to minus $63. Linh is added back and the expense is saved.", "Nhập một bữa tối $48, phần mỗi người thành $12. Bỏ Linh ra thì mỗi phần thành $16 và số dư mới đổi từ âm $59 thành âm $63. Thêm Linh lại rồi lưu."),
           caption: l("Leave someone out and both the shares and the new balance change, before saving. Sample data.", "Bỏ một người ra là phần từng người và số dư mới đổi theo, trước khi lưu. Dữ liệu mẫu."),
         },
