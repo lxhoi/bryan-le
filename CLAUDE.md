@@ -16,4 +16,5 @@
 ## Nội dung và giao diện
 
 - Chữ, dự án và link liên hệ nằm trong `content/site.ts`. Viết chữ theo cặp `l("English", "Tiếng Việt")` để nút VI / EN hoạt động.
+- Bài peopleDesk: luôn nói rõ đây là bản redesign của một app nhân sự có thật, đang được dùng nội bộ. Vai trò chỉ ghi "UX designer". Không nêu tên app cũ hay tên công ty.
 - Màu và cỡ chữ nằm trong `app/globals.css`. Màu chính là `#D7B67D`, nền trang là trắng.
