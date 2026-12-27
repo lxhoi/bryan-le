@@ -146,14 +146,14 @@ export const splitwise: Project = {
       title: l("Decision 2: explain the payment with your own debts.", "Quyết định 2: giải thích khoản phải trả bằng chính nợ của bạn."),
       body: [
         l("You owe Khoa $106, yet the app tells you to pay $95. Splitwise combines debts so a group makes fewer payments, and explains it with a video. A video can teach the rule. It can’t tell you why your number is $95.", "Bạn nợ Khoa $106, nhưng app bảo trả $95. Splitwise gộp nợ để cả nhóm chuyển tiền ít lần hơn, và giải thích bằng một video. Video dạy được quy tắc, nhưng không nói được vì sao số của bạn là $95."),
-        l("So Settle up does the sum with real debts: you owe Khoa $106, Mai owes you $8, Linh owes you $3. Each line opens into the expenses behind it. Turning the feature off shows the other way at once: six payments instead of three, with everyone’s total unchanged.", "Vì vậy Settle up cộng bằng nợ thật: bạn nợ Khoa $106, Mai nợ bạn $8, Linh nợ bạn $3. Mỗi dòng mở ra được các khoản chi đứng sau. Tắt tính năng này là thấy ngay cách còn lại: sáu lần chuyển thay vì ba, tổng của mỗi người không đổi."),
+        l("So Settle up does the sum with real debts: you owe Khoa $106, Mai owes you $8, Linh owes you $3. Each line opens into the expenses behind it. Below, a picture shows the whole group: payers on the left, receivers on the right, one band per payment, as thick as its amount. Turn the feature off and three bands become six crossing ones, with everyone’s total unchanged.", "Vì vậy Settle up cộng bằng nợ thật: bạn nợ Khoa $106, Mai nợ bạn $8, Linh nợ bạn $3. Mỗi dòng mở ra được các khoản chi đứng sau. Bên dưới là hình của cả nhóm: người trả bên trái, người nhận bên phải, mỗi lần trả một dải, dày theo số tiền. Tắt tính năng này thì ba dải thành sáu dải đan nhau, còn tổng của mỗi người không đổi."),
         l("Dropping the feature would need no explanation at all, but this group would make twice as many payments. The last step changed too: the app only keeps a record, so it says that above the button, before you press it.", "Bỏ hẳn tính năng này thì khỏi phải giải thích, nhưng nhóm mẫu sẽ phải chuyển tiền gấp đôi số lần. Bước cuối cũng đổi: app chỉ ghi lại, nên nó nói điều đó ngay trên nút, trước khi bạn bấm."),
       ],
       figures: [
         {
           early: true, phones: true,
           video: `${pictures}/settle.mp4`, image: `${pictures}/settle.webp`, ratio: phone,
-          alt: l("Settle up shows You pay Khoa $95 and the three debts behind it. The Khoa line opens into its expenses, Fewest payments is switched off and on, then a payment of $95 is recorded.", "Settle up hiện You pay Khoa $95 và ba khoản nợ đứng sau. Dòng Khoa mở ra các khoản chi, Fewest payments được tắt rồi bật lại, sau đó một khoản trả $95 được ghi lại."),
+          alt: l("Settle up shows You pay Khoa $95 and the three debts behind it. The Khoa line opens into its expenses, Fewest payments is switched off and on so three bands become six and back, then a payment of $95 is recorded.", "Settle up hiện You pay Khoa $95 và ba khoản nợ đứng sau. Dòng Khoa mở ra các khoản chi, Fewest payments được tắt rồi bật lại nên ba dải thành sáu rồi về ba, sau đó một khoản trả $95 được ghi lại."),
           caption: l("From $106 to $95, then recorded. No money moves through the app. Sample data.", "Từ $106 thành $95, rồi ghi lại. App không chuyển tiền. Dữ liệu mẫu."),
         },
         {
@@ -163,6 +163,14 @@ export const splitwise: Project = {
             { label: after, image: `${pictures}/settle-after.webp`, ratio: phone, alt: l("Prototype Settle up: You pay Khoa $95, with the debts of $106, $8 and $3 that make it.", "Settle up của bản chạy thử: You pay Khoa $95, kèm các khoản nợ $106, $8 và $3 tạo nên nó.") },
           ],
           caption: l("Why this person, and why this much? Before, a switch and a video. After, three debts that add up to the payment.", "Vì sao trả người này, và vì sao là số này? Trước: một công tắc và một video. Sau: ba khoản nợ cộng lại đúng bằng số phải trả."),
+        },
+        {
+          phones: true,
+          pair: [
+            { label: l("Fewest payments: 3", "Gộp nợ: 3 lần trả"), image: `${pictures}/map-on.webp`, ratio: phone, alt: l("Settle up picture titled 3 payments, not 6: bands from You, Mai and Linh all run to Khoa.", "Hình trong Settle up ghi 3 payments, not 6: các dải từ You, Mai và Linh cùng chạy về Khoa.") },
+            { label: l("Every debt on its own: 6", "Từng khoản nợ riêng: 6 lần trả"), image: `${pictures}/map-off.webp`, ratio: phone, alt: l("The same picture titled 6 payments: six bands cross between payers and receivers.", "Cùng hình đó ghi 6 payments: sáu dải đan nhau giữa người trả và người nhận.") },
+          ],
+          caption: l("Orange is what you pay, white is what comes to you. An earlier version used solid and dashed arrows without amounts, and was hard to read.", "Cam là khoản bạn trả, trắng là khoản trả cho bạn. Bản trước dùng mũi tên liền và nét đứt, không có số tiền, rất khó đọc."),
         },
       ],
       compare: {
