@@ -6,6 +6,7 @@
 // To use a real picture, put it in /public (for example /public/work/one.jpg)
 // and set `image: "/work/one.jpg"`. Without `image`, the drawn `art` is shown.
 
+import type { IconName } from "@/components/Icon";
 import { peopledesk } from "./peopledesk";
 import { splitwise } from "./splitwise";
 import { l, type Text } from "./text";
@@ -48,8 +49,12 @@ export type Section = {
   flows?: { title: Text; steps: { text: Text; ask?: boolean }[] }[];
   /** Where the claims in this section come from. */
   source?: Text;
+  /** Belongs to the section above it, so the contents list leaves it out. */
   child?: boolean;
 };
+
+/** One fact at the top of a case study: a short answer, then a line of detail or a row of labelled icons. */
+export type Fact = { icon: IconName; label: Text; value: Text; note?: Text; items?: { icon: IconName; text: Text }[] };
 
 export type Project = {
   slug: string;
@@ -58,11 +63,15 @@ export type Project = {
   summary: Text;
   art: Art;
   image?: string;
+  /** A silent MP4 at the top of the case study. `image` is then the picture shown before it plays. */
+  video?: { src: string; alt: Text };
+  /** An animated GIF for the card on the Work page. Visitors who ask for less motion see `image`. */
+  gif?: string;
   /** Cover shape as width / height. */
   ratio: number;
   /** Set this to link the card to another site instead of a case study. */
   href?: string;
-  meta: { label: Text; value: Text }[];
+  meta: Fact[];
   sections: Section[];
 };
 
@@ -92,11 +101,11 @@ export const contacts: { label: Text; url: string }[] = [
   { label: "WhatsApp", url: `https://wa.me/${site.phone}` },
 ];
 
-const meta = [
-  { label: l("Role", "Vai trò"), value: l("Your role", "Vai trò của bạn") },
-  { label: l("Timeline", "Thời gian"), value: l("Month to month, year", "Từ tháng đến tháng, năm") },
-  { label: l("Team", "Đội ngũ"), value: l("Who you worked with", "Bạn làm cùng ai") },
-  { label: l("Scope", "Phạm vi"), value: l("What you owned", "Phần bạn phụ trách") },
+const meta: Fact[] = [
+  { icon: "person", label: l("Role", "Vai trò"), value: l("Your role", "Vai trò của bạn") },
+  { icon: "hourglass", label: l("Timeline", "Thời gian"), value: l("Month to month, year", "Từ tháng đến tháng, năm") },
+  { icon: "people", label: l("Team", "Đội ngũ"), value: l("Who you worked with", "Bạn làm cùng ai") },
+  { icon: "layers", label: l("Scope", "Phạm vi"), value: l("What you owned", "Phần bạn phụ trách") },
 ];
 
 // A case study outline shared by the placeholder projects.

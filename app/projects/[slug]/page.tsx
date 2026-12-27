@@ -5,6 +5,7 @@ import { Art } from "@/components/Art";
 import { Clip } from "@/components/Clip";
 import { Contents } from "@/components/Contents";
 import { Footer } from "@/components/Footer";
+import { Icon } from "@/components/Icon";
 import { T } from "@/components/Lang";
 import { Shot } from "@/components/Shot";
 import { projects, type Figure } from "@/content/site";
@@ -52,14 +53,21 @@ export default async function CaseStudy({ params }: Props) {
         <span aria-hidden="true">/</span>
         <span className="crumbs-here"><T text={p.title} /></span>
       </header>
-      <Contents sections={p.sections.map(({ id, label, child }) => ({ id, label, child }))} />
+      <Contents sections={p.sections.filter((s) => !s.child).map(({ id, label }) => ({ id, label }))} />
       <article className="page study">
-        <Art name={p.art} image={p.image} ratio={4 / 3} />
+        {p.video ? <Clip video={p.video.src} image={p.image} ratio={4 / 3} alt={p.video.alt} /> : <Art name={p.art} image={p.image} ratio={4 / 3} />}
         <h1 className="title"><T text={p.title} /></h1>
         <p className="study-summary"><T text={p.summary} /></p>
         <dl className="study-meta">
           {p.meta.map((m) => (
-            <div key={en(m.label)}><dt><T text={m.label} /></dt><dd><T text={m.value} /></dd></div>
+            <div key={en(m.label)} data-wide={m.items ? true : undefined}>
+              <dt><Icon name={m.icon} /><T text={m.label} /></dt>
+              <dd><T text={m.value} /></dd>
+              {m.note && <dd className="fact-note"><T text={m.note} /></dd>}
+              {m.items && (
+                <dd><ul>{m.items.map((x) => <li key={en(x.text)}><Icon name={x.icon} /><T text={x.text} /></li>)}</ul></dd>
+              )}
+            </div>
           ))}
         </dl>
         {p.sections.map((s) => (

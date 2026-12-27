@@ -7,8 +7,8 @@ import type { Project } from "./site";
 import { l } from "./text";
 
 const pictures = "/work/peopledesk";
-const before = l("Before: the original version", "Trước: bản đầu");
-const after = l("After: the current app", "Sau: app hiện tại");
+const before = l("Original version", "Bản đầu");
+const after = l("Current app", "App hiện tại");
 
 export const peopledesk: Project = {
   slug: "peopledesk",
@@ -20,14 +20,33 @@ export const peopledesk: Project = {
   ),
   art: "steps",
   image: `${pictures}/cover.webp`,
+  video: {
+    src: `${pictures}/cover.mp4`,
+    alt: l(
+      "Pieces of the app in turn: a leave request approved on the dashboard, a forgotten timer corrected from 23:59 to 17:30, a request that shows it uses 3 of 10 days left, and a permission change with a summary before saving.",
+      "Lần lượt từng phần của app: duyệt đơn nghỉ ngay trên dashboard, sửa timer quên tắt từ 23:59 thành 17:30, đơn xin nghỉ cho thấy dùng 3 trong 10 ngày còn lại, và đổi quyền có bản tóm tắt trước khi lưu.",
+    ),
+  },
+  gif: `${pictures}/cover.gif`,
   ratio: 4 / 3,
   meta: [
-    { label: l("Role", "Vai trò"), value: l("Sole UX designer: audit, card sorting, competitor review, flows, screens", "UX designer, tự làm: audit, card sorting, xem đối thủ, user flow, thiết kế màn") },
-    { label: l("Duration", "Thời gian"), value: l("3 months", "3 tháng") },
-    { label: l("Tools", "Công cụ"), value: l("Figma, a design system based on Ant Design v6, AI for wireframe drafts", "Figma, design system dựa trên Ant Design v6, AI để phác wireframe") },
-    { label: l("Guidance", "Hướng dẫn"), value: l("A mentor supplied the base design system and reviewed the work", "Một mentor đưa bộ design system gốc và review") },
-    { label: l("Scope", "Phạm vi"), value: l("Redesign of Time tracking and Leave, with the dashboard and permissions around them, web app for desktop", "Thiết kế lại ghi giờ và nghỉ phép, cùng dashboard và phân quyền đi kèm, web app cho desktop") },
-    { label: l("Status", "Tình trạng"), value: l("Working prototype with sample data, not tested with users yet", "Bản chạy thử với dữ liệu mẫu, chưa thử với người dùng") },
+    { icon: "person", label: l("Role", "Vai trò"), value: l("UX designer, solo", "UX designer, tự làm"), note: l("Audit, card sorting, competitor review, flows, screens", "Audit, card sorting, xem đối thủ, user flow, thiết kế màn") },
+    { icon: "hourglass", label: l("Duration", "Thời gian"), value: l("3 months", "3 tháng") },
+    { icon: "figma", label: l("Tools", "Công cụ"), value: "Figma" },
+    { icon: "talk", label: l("Guidance", "Hướng dẫn"), value: l("One mentor", "Một mentor"), note: l("Supplied the base design system and reviewed the work", "Đưa bộ design system gốc và review") },
+    { icon: "screen", label: l("Platform", "Nền tảng"), value: "Web app", note: l("Designed for desktop", "Thiết kế cho desktop") },
+    { icon: "flask", label: l("Status", "Tình trạng"), value: l("Working prototype", "Bản chạy thử"), note: l("Sample data, not tested with users yet", "Dữ liệu mẫu, chưa thử với người dùng") },
+    {
+      icon: "layers",
+      label: l("Scope", "Phạm vi"),
+      value: l("Redesign of two flows and the parts around them", "Thiết kế lại hai luồng và những phần đi kèm"),
+      items: [
+        { icon: "clock", text: l("Time tracking", "Ghi giờ") },
+        { icon: "calendar", text: l("Leave", "Nghỉ phép") },
+        { icon: "grid", text: "Dashboard" },
+        { icon: "lock", text: l("Permissions", "Phân quyền") },
+      ],
+    },
   ],
   sections: [
     {
@@ -61,12 +80,23 @@ export const peopledesk: Project = {
     },
     {
       id: "before-after",
-      label: l("Time tracking, before and after", "Ghi giờ, trước và sau"),
+      label: l("Before and after", "Trước và sau"),
+      title: l("Four areas, one question for each screen: what is this based on?", "Bốn phần, mỗi màn một câu hỏi: cái này dựa vào đâu?"),
+      body: [
+        l(
+          "Each pair starts with what the audit found, then what changed. The app name and logo in the original screens have been replaced with peopleDesk.",
+          "Mỗi cặp ảnh bắt đầu từ lỗi trong audit, rồi đến chỗ đã đổi. Tên và logo trong ảnh bản đầu được thay bằng peopleDesk.",
+        ),
+      ],
+    },
+    {
+      id: "time-before-after",
+      label: l("Time tracking", "Ghi giờ"),
       title: l("Three time screens, three questions they could not answer.", "Ba màn ghi giờ, ba câu hỏi chưa trả lời được."),
       body: [
         l(
-          "Each pair starts with what the audit found, then what changed. The app name and logo in the original screens have been replaced with peopleDesk; the rest is as it was.",
-          "Mỗi cặp bắt đầu từ lỗi trong audit, rồi đến chỗ đã đổi. Tên và logo trong ảnh bản đầu được thay bằng peopleDesk, phần còn lại giữ nguyên.",
+          "Hours pass through three screens: the day they are logged, the week, then the report. A number that is unclear on the first stays unclear in the last.",
+          "Giờ làm đi qua ba màn: ngày ghi giờ, tuần, rồi báo cáo. Con số không rõ ở màn đầu thì đến báo cáo vẫn không rõ.",
         ),
       ],
       figures: [
@@ -109,7 +139,7 @@ export const peopledesk: Project = {
     },
     {
       id: "leave-before-after",
-      label: l("Leave, before and after", "Nghỉ phép, trước và sau"),
+      label: l("Leave", "Nghỉ phép"),
       title: l("Three leave screens, and nothing to decide with.", "Ba màn nghỉ phép, và không có gì để dựa vào khi quyết định."),
       body: [
         l("The leave screens had most of the parts: balances, a form, a calendar, statuses. They were missing the links between them.", "Màn nghỉ phép có gần đủ các phần: số dư, biểu mẫu, lịch, trạng thái. Thứ còn thiếu là mối liên hệ giữa chúng."),
@@ -145,7 +175,7 @@ export const peopledesk: Project = {
     },
     {
       id: "overview-before-after",
-      label: l("Dashboard, before and after", "Dashboard, trước và sau"),
+      label: l("Dashboard", "Dashboard"),
       title: l("Nine cards, and none says what to do first.", "Chín thẻ, và không thẻ nào nói việc cần làm trước."),
       body: [
         l("Both flows start on the dashboard, so I redesigned it with them. The original had one page for everyone. An employee’s own days off sat on the same page as the number of people without a pay rise, and a leave request waiting for approval was nowhere on it.", "Cả hai luồng đều bắt đầu từ dashboard, nên mình thiết kế lại nó cùng lúc. Bản đầu có một trang chung cho mọi người. Số ngày nghỉ của một nhân viên nằm cùng trang với số người chưa được tăng lương, còn đơn nghỉ đang chờ duyệt thì không có ở đâu cả."),
@@ -195,7 +225,7 @@ export const peopledesk: Project = {
     },
     {
       id: "access-before-after",
-      label: l("Permissions, before and after", "Phân quyền, trước và sau"),
+      label: l("Permissions", "Phân quyền"),
       title: l("A switch that changes what people can do, without saying what.", "Một công tắc đổi quyền của người khác mà không nói đổi điều gì."),
       body: [
         l("Which pages a person can open, and whether they may approve leave, is decided here. In the original, a role was edited through a list of switches. Some of its text was still placeholder, so I judged the structure instead: no way to say whose data a role may see, and no step showing who a change would affect.", "Ai mở được trang nào và có được duyệt nghỉ hay không đều quyết định ở đây. Ở bản đầu, một vai trò được sửa qua danh sách công tắc. Một phần chữ vẫn là nội dung mẫu, nên mình xét cấu trúc: không có chỗ chọn vai trò đó xem được dữ liệu của ai, và không có bước cho biết thay đổi ảnh hưởng tới ai."),
@@ -654,7 +684,7 @@ export const peopledesk: Project = {
         {
           title: l("What went well", "Điều làm tốt"),
           items: [
-            l("The eight before and after screens each trace back to an audit issue", "Tám màn so sánh trước và sau đều truy về được lỗi trong audit"),
+            l("The eight redesigned screens above each trace back to an audit issue", "Tám màn so sánh ở trên đều truy về được lỗi trong audit"),
             l("Gaps in my draft were caught before anyone used it", "Chỗ thiếu của bản nháp được phát hiện trước khi có người dùng"),
           ],
         },
@@ -676,13 +706,63 @@ export const peopledesk: Project = {
       ],
     },
     {
-      id: "unproven",
-      label: l("Still to prove", "Cần kiểm chứng"),
-      title: l("Here is what could still prove me wrong.", "Đây là những điều có thể cho thấy mình sai."),
+      id: "walkthrough",
+      label: l("Self walkthrough", "Tự đi qua"),
+      title: l("I ran five tasks myself and got stuck in four places.", "Mình tự đi qua năm nhiệm vụ và thấy bốn chỗ dễ vướng."),
       body: [
         l(
-          "The next step is a test with about five people: fix a forgotten timer, ask for leave around a holiday, then approve it as a manager. Five people can show me problems, not percentages. Each decision has a way to fail that I will be watching for.",
-          "Bước tiếp theo là cho khoảng năm người thử: sửa một timer quên tắt, xin nghỉ quanh một ngày lễ, rồi duyệt đơn đó trong vai quản lý. Năm người đủ để thấy lỗi, chưa đủ để nói về tỷ lệ. Mỗi quyết định có một kiểu thất bại mà mình sẽ để ý.",
+          "Before inviting anyone, I went through each test task in the running app, one role at a time: fix a forgotten timer, ask for leave, pick the first job of the day, approve a request, change a permission. This is a self-check, not user testing. I know the app, so finishing a task proves little. What counts is where a first-time user could stop.",
+          "Trước khi mời ai, mình đi qua từng nhiệm vụ trên app đang chạy, theo từng vai trò: sửa timer quên tắt, xin nghỉ, chọn việc đầu ngày, duyệt đơn, đổi quyền. Đây là tự đánh giá, chưa phải test với người dùng. Mình biết sẵn app nên làm xong cũng không chứng minh được gì. Điều đáng ghi lại là chỗ người mới có thể dừng lại.",
+        ),
+      ],
+      figures: [
+        {
+          early: true,
+          ratio: 1440 / 828,
+          pair: [
+            { label: "Overview", image: `${pictures}/walk-overview.webp`, alt: l("Overview on Tuesday morning: the weekly chart shows 2d 1h 50m logged on Monday, with no warning about the running timer.", "Overview sáng thứ Ba: biểu đồ tuần ghi 2d 1h 50m vào thứ Hai, không có cảnh báo về timer đang chạy.") },
+            { label: "Time tracking", image: `${pictures}/walk-time.webp`, alt: l("Time tracking at the same moment: Monday shows 0m, and a bar asks to check the times of the timer.", "Màn Time tracking cùng lúc đó: thứ Hai ghi 0m, và một thanh nhắc xem lại giờ của timer.") },
+          ],
+          caption: l("One forgotten timer, two numbers for Monday. Overview already counts 17h 50m as logged and does not ask you to check. Time tracking shows 0m until you check the times and save.", "Cùng một timer quên tắt, hai con số khác nhau cho thứ Hai. Overview đã tính 17 giờ 50 phút là giờ đã ghi và không nhắc xem lại. Time tracking ghi 0m cho đến khi bạn xem lại giờ và lưu."),
+        },
+      ],
+      compare: {
+        before: l("What I saw", "Mình thấy gì"),
+        after: l("What to change next", "Sẽ sửa thế nào"),
+        rows: [
+          {
+            label: l("Forgotten timer", "Timer quên tắt"),
+            before: l("Overview counts unsaved hours as logged and gives no warning", "Overview tính cả giờ chưa lưu và không cảnh báo"),
+            after: l("Show the same warning on both screens, and keep unsaved hours out of the total", "Hai màn dùng chung một cảnh báo, giờ chưa lưu không cộng vào tổng"),
+          },
+          {
+            label: l("Leave around Tet", "Nghỉ quanh Tết"),
+            before: l("4 to 12 February uses 2 days, but the form does not say why", "Từ 4 đến 12/2 chỉ tốn 2 ngày, nhưng biểu mẫu không nói vì sao"),
+            after: l("Name the holidays and weekends that were not counted", "Ghi rõ ngày lễ và cuối tuần nào không tính"),
+          },
+          {
+            label: l("Approving", "Duyệt đơn"),
+            before: l("Once the Undo message is gone, the decision cannot be changed", "Thông báo Undo biến mất là không đổi quyết định được nữa"),
+            after: l("Allow a change from the request details until the leave starts", "Cho đổi trong chi tiết đơn, đến trước ngày nghỉ"),
+          },
+          {
+            label: l("Permissions", "Phân quyền"),
+            before: l("After saving, “Check a person” opens on yourself, not on someone affected", "Lưu xong, “Check a person” mở ra chính bạn, không phải người vừa bị đổi quyền"),
+            after: l("Open it on a person in the role that changed", "Mở sẵn một người trong vai trò vừa đổi"),
+          },
+        ],
+      },
+      source: l("Self walkthrough of the working prototype, with help from AI and sample data. These four are not fixed yet.", "Tự đi qua bản chạy thử, có AI hỗ trợ, với dữ liệu mẫu. Bốn chỗ này chưa sửa."),
+      child: true,
+    },
+    {
+      id: "unproven",
+      label: l("User test plan", "Kế hoạch test"),
+      title: l("The next step: five people, and three ways to prove me wrong.", "Bước tiếp theo: năm người, và ba điều có thể cho thấy mình sai."),
+      body: [
+        l(
+          "The script, five tasks across three roles and the note sheet are ready, about 20 minutes a person. No session has taken place yet. Five people can show me problems, not percentages. Each decision has a way to fail that I will be watching for.",
+          "Lời dẫn, năm nhiệm vụ cho ba vai trò và phiếu ghi đã sẵn sàng, mỗi người khoảng 20 phút. Chưa có buổi nào diễn ra. Năm người đủ để thấy lỗi, chưa đủ để nói về tỷ lệ. Mỗi quyết định có một kiểu thất bại mà mình sẽ để ý.",
         ),
       ],
       compare: {
