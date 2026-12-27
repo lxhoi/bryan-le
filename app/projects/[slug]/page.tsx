@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
 import { T } from "@/components/Lang";
 import { Shot } from "@/components/Shot";
-import { projects, type Figure } from "@/content/site";
+import { projects, type Figure, type Section } from "@/content/site";
 import { en, l } from "@/content/text";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,17 +27,45 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const Figures = ({ list }: { list?: Figure[] }) =>
   list?.map((f) => (
-    <figure key={en(f.caption)} data-phones={f.phones || undefined}>
+    <figure key={f.video ?? f.pair?.[0].image ?? f.image ?? en(f.caption ?? "")} id={f.id} data-phones={f.phones || undefined}>
+      {f.title && <h3><T text={f.title} /></h3>}
       {f.pair ? (
         <div className="pair">
           {f.pair.map((x) => (
-            <div key={x.image}><p className="pair-label"><T text={x.label} /></p><Shot image={x.image} alt={x.alt} ratio={x.ratio ?? f.ratio} /></div>
+            <div key={x.image} data-tone={x.tone}>
+              <div className={x.say ? "pair-say" : undefined}>
+                <p className="pair-label">{x.tone && <Icon name={x.tone === "old" ? "cross" : "check"} />}<T text={x.label} /></p>
+                {x.say && <p><T text={x.say} /></p>}
+              </div>
+              <Shot image={x.image} alt={x.alt} ratio={x.ratio ?? f.ratio} />
+            </div>
           ))}
         </div>
       ) : f.video ? <Clip {...f} /> : f.image ? <Shot {...f} /> : <Art name={f.art ?? "steps"} ratio={16 / 9} />}
-      <figcaption><T text={f.caption} /></figcaption>
+      {f.caption && <figcaption><T text={f.caption} /></figcaption>}
     </figure>
   ));
+
+const Upgrades = ({ before, after, areas }: NonNullable<Section["upgrades"]>) => (
+  <div className="upgrades">
+    <p className="upgrades-head" aria-hidden="true"><span><T text={before} /></span><span><T text={after} /></span></p>
+    {areas.map((a) => (
+      <div key={en(a.title)}>
+        <h3><Icon name={a.icon} /><T text={a.title} /></h3>
+        <ul>
+          {a.rows.map((r) => (
+            <li key={r.to}>
+              <a href={`#${r.to}`}>
+                <span data-tone="old"><Icon name="cross" /><span><span className="sr"><T text={before} />: </span><T text={r.before} /></span></span>
+                <span data-tone="new"><Icon name="check" /><span><span className="sr"><T text={after} />: </span><T text={r.after} /></span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+);
 
 export default async function CaseStudy({ params }: Props) {
   const { slug } = await params;
@@ -75,6 +103,7 @@ export default async function CaseStudy({ params }: Props) {
             <p className="study-label"><T text={s.label} /></p>
             <h2 className="title"><T text={s.title} /></h2>
             {s.body.map((b) => <p key={en(b)}><T text={b} /></p>)}
+            {s.upgrades && <Upgrades {...s.upgrades} />}
             <Figures list={s.figures?.filter((f) => f.early)} />
             {s.compare && (
               <table className="compare">

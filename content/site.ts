@@ -14,8 +14,15 @@ import { l, type Text } from "./text";
 export type Art =
   | "sun" | "orbit" | "bars" | "dots" | "tiles" | "waves" | "curve" | "steps";
 
+/** One screen of a pair. `say` is its point in a sentence; `tone` marks the version left behind and the one that replaced it. */
+export type Side = { label: Text; image: string; alt: Text; ratio?: number; say?: Text; tone?: "old" | "new" };
+
 export type Figure = {
-  caption: Text;
+  /** Lets a link jump to this picture. */
+  id?: string;
+  /** What the picture shows, as a small heading above it. */
+  title?: Text;
+  caption?: Text;
   /** A drawn placeholder, used until there is an `image`. */
   art?: Art;
   image?: string;
@@ -26,7 +33,7 @@ export type Figure = {
   /** Shape of `image` as width / height. */
   ratio?: number;
   /** Two pictures one above the other, such as before and after. Each has its own label. */
-  pair?: { label: Text; image: string; alt: Text; ratio?: number }[];
+  pair?: Side[];
   /** Phone screens: a pair sits side by side, and a clip keeps the width of a phone. */
   phones?: boolean;
   /** What `image` shows, for people who can't see it. */
@@ -41,6 +48,8 @@ export type Section = {
   figures?: Figure[];
   /** A before and after table. */
   compare?: { before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
+  /** The changes at a glance: one line each, grouped by part of the product. `to` is the `id` of the figure that shows it. */
+  upgrades?: { before: Text; after: Text; areas: { icon: IconName; title: Text; rows: { to: string; before: Text; after: Text }[] }[] };
   /** Short lists side by side, such as the areas of a menu. `moved` gives one the accent colour. */
   groups?: { title: Text; items: Text[]; moved?: boolean }[];
   /** Colour chips with what each colour is for. */
