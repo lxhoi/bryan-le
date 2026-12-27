@@ -1,5 +1,5 @@
 // All the words and pictures on the site live in this file.
-// Everything below is placeholder content, except peopleDesk and Splitwise (see peopledesk.ts and splitwise.ts): replace it with your own.
+// Everything below is placeholder content, except peopleDesk, Splitwise and MyFitnessPal (see peopledesk.ts, splitwise.ts and myfitnesspal.ts): replace it with your own.
 //
 // Words come in pairs: l("English", "Tiếng Việt"). A plain "string" shows in both languages.
 //
@@ -7,6 +7,7 @@
 // and set `image: "/work/one.jpg"`. Without `image`, the drawn `art` is shown.
 
 import type { IconName } from "@/components/Icon";
+import { myfitnesspal } from "./myfitnesspal";
 import { peopledesk } from "./peopledesk";
 import { splitwise } from "./splitwise";
 import { l, type Text } from "./text";
@@ -186,7 +187,7 @@ const project = (
 export const projects: Project[] = [
   peopledesk,
   splitwise,
-  project({ slug: "project-three", title: l("Project Three", "Dự án ba"), status: l("Contract 2025", "Hợp đồng 2025"), art: "tiles", ratio: 13 / 9 }),
+  myfitnesspal,
   project({ slug: "project-four", title: l("Project Four", "Dự án bốn"), status: l("Shipped 2025", "Ra mắt 2025"), art: "waves", ratio: 16 / 9 }),
   project({ slug: "project-five", title: l("Project Five", "Dự án năm"), status: l("Concept 2025", "Ý tưởng 2025"), art: "curve", ratio: 16 / 9 }),
   project({ slug: "project-six", title: l("Project Six", "Dự án sáu"), status: l("Shipped 2024", "Ra mắt 2024"), art: "bars", ratio: 13 / 9 }),
