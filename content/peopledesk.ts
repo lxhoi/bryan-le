@@ -40,7 +40,7 @@ export const peopledesk: Project = {
     {
       icon: "layers",
       label: l("Scope", "Phạm vi"),
-      value: l("Redesign of two flows and the parts around them", "Thiết kế lại hai luồng chính và các phần liên quan"),
+      value: l("Redesign of two flows and the parts around them", "Thiết kế lại hai user flow chính và các phần liên quan"),
       items: [
         { icon: "clock", text: l("Time tracking", "Ghi giờ") },
         { icon: "calendar", text: l("Leave", "Nghỉ phép") },
@@ -55,9 +55,9 @@ export const peopledesk: Project = {
       label: l("Overview", "Tổng quan"),
       title: l("Redesigning a real HR app, in use inside a company.", "Thiết kế lại một app nhân sự có thật, đang được dùng nội bộ."),
       body: [
-        l("peopleDesk is a web app used inside a company to manage its people. Employees log hours and request leave. Managers and HR follow that data, make decisions and set who can do what.", "peopleDesk là web app một công ty đang dùng nội bộ để quản lý nhân sự. Nhân viên dùng app để ghi giờ làm và xin nghỉ. Quản lý và HR dựa vào đó để theo dõi, ra quyết định và phân quyền."),
-        l("The brief was to take it beyond employee records, so daily HR work happens in one place. This case study covers the parts that already had screens in the old version: time tracking, leave, the dashboard and permissions.", "Đề bài là đưa app đi xa hơn chuyện lưu hồ sơ, để những việc nhân sự hằng ngày đều làm được ở một nơi. Bài này kể về những phần bản cũ đã có màn hình: ghi giờ, nghỉ phép, dashboard và phân quyền."),
-        l("Here are the eight upgrades. Press a line to see both versions.", "Dưới đây là tám điểm được nâng cấp. Bấm vào từng dòng để xem ảnh hai phiên bản."),
+        l("peopleDesk is a web app used inside a company to manage its people. Employees log hours and request leave. Managers and HR follow that data, make decisions and set who can do what.", "peopleDesk là web app quản lý nhân sự đang được một công ty dùng nội bộ. Nhân viên vào app để ghi giờ làm và xin nghỉ, còn quản lý và HR thì theo dõi, duyệt đơn và phân quyền cho mọi người."),
+        l("The brief was to take it beyond employee records, so daily HR work happens in one place. This case study covers the parts that already had screens in the old version: time tracking, leave, the dashboard and permissions.", "Đề bài đặt ra là app không chỉ để lưu hồ sơ, mà phải là nơi mọi người xử lý việc nhân sự hằng ngày. Trong bài này, mình chỉ kể về những phần đã có sẵn ở bản cũ và được thiết kế lại: ghi giờ, nghỉ phép, dashboard và phân quyền."),
+        l("Here are the eight upgrades. Press a line to see both versions.", "Nếu bạn chỉ có một phút, hãy xem tám điểm nâng cấp dưới đây. Bấm vào từng dòng để xem ảnh của cả hai bản nhé."),
       ],
       upgrades: {
         before,
@@ -104,8 +104,8 @@ export const peopledesk: Project = {
       label: l("Context and problem", "Bối cảnh và vấn đề"),
       title: l("The old version had buttons to press, but not the information to decide.", "Bản cũ có nút để bấm, nhưng thiếu thông tin để quyết định."),
       body: [
-        l("Imagine this: yesterday you left without stopping the timer, and today it says 19 hours. If you save, the hours are wrong. If you delete it, the work you did is gone. The old version had many moments like this.", "Thử hình dung: hôm qua bạn về mà quên tắt timer, hôm nay đồng hồ báo 19 giờ. Bấm lưu thì sai giờ, còn xóa đi thì mất luôn phần việc đã làm. Bản cũ có khá nhiều tình huống khó xử như vậy."),
-        l("The redesign had to serve two goals at once.", "Bản redesign phải đáp ứng cùng lúc hai phía."),
+        l("Imagine this: yesterday you left without stopping the timer, and today it says 19 hours. If you save, the hours are wrong. If you delete it, the work you did is gone. The old version had many moments like this.", "Thử tưởng tượng hôm qua bạn về mà quên tắt timer. Sáng nay mở app lên, đồng hồ đã chạy 19 giờ. Lưu thì sai giờ, mà xóa thì mất luôn phần việc đã làm. Vậy giờ bấm nút nào? Bản cũ có khá nhiều lúc khiến người dùng phải tự hỏi như thế."),
+        l("The redesign had to serve two goals at once.", "Vì vậy, bản redesign cần giải quyết được vấn đề của cả doanh nghiệp lẫn người dùng."),
       ],
       groups: [
         {
@@ -129,11 +129,11 @@ export const peopledesk: Project = {
     },
     {
       id: "pains",
-      label: l("Pain points from the audit", "Vấn đề từ audit"),
-      title: l("144 issues, and one cause that kept coming back: missing information.", "144 lỗi, và một nguyên nhân lặp lại: thiếu thông tin."),
+      label: l("Pain points from the audit", "Pain point từ audit"),
+      title: l("144 issues, and one cause that kept coming back: missing information.", "Có 144 lỗi, nhưng nhiều lỗi có chung một nguyên nhân."),
       body: [
-        l("I audited 91 screens of the old version and logged 144 issues. 119 of them were rated major, so severity alone could not tell me what to do first. I grouped them into 18 pain points and looked for the cause.", "Mình rà soát 91 màn hình của bản cũ và ghi lại được 144 lỗi. Có tới 119 lỗi được xếp vào mức nghiêm trọng, nên nếu chỉ dựa vào mức độ thì không biết phải làm gì trước. Mình gom chúng thành 18 nhóm rồi đi tìm nguyên nhân."),
-        l("The four pain points in this case study share one cause: the app shows a number or a button without the information behind it.", "Bốn vấn đề mình chọn cho bài này đều vướng cùng một chuyện: app đưa ra con số hoặc nút bấm mà không cho biết thông tin phía sau."),
+        l("I audited 91 screens of the old version and logged 144 issues. 119 of them were rated major, so severity alone could not tell me what to do first. I grouped them into 18 pain points and looked for the cause.", "Mình bắt đầu bằng việc audit 91 màn hình của bản cũ và ghi lại được 144 lỗi. Vấn đề là có tới 119 lỗi ở mức nghiêm trọng, nên nhìn vào mức độ thì lỗi nào cũng cần sửa trước. Vì vậy mình gom chúng thành 18 pain point rồi đi tìm nguyên nhân phía sau."),
+        l("The four pain points in this case study share one cause: the app shows a number or a button without the information behind it.", "Bốn pain point trong bài này đều có chung một nguyên nhân: app đưa ra một con số hoặc một nút bấm, nhưng không cho người dùng đủ thông tin để hiểu con số đó hay yên tâm bấm nút đó."),
       ],
       compare: {
         before: l("In the old version", "Ở bản cũ"),
@@ -167,9 +167,9 @@ export const peopledesk: Project = {
     {
       id: "users",
       label: l("Users", "Người dùng"),
-      title: l("One person enters the data, another decides with it.", "Người này nhập, người kia dựa vào đó để quyết định."),
+      title: l("One person enters the data, another decides with it.", "Người này nhập dữ liệu, người kia dựa vào đó để quyết định."),
       body: [
-        l("An employee logs hours or asks for leave. A manager or HR decides from what the screen shows. If something is missing on one side, the other side decides wrong.", "Nhân viên ghi giờ làm hoặc xin nghỉ, còn quản lý và HR nhìn vào đó để quyết định. Một bên thiếu thông tin thì bên kia rất dễ quyết định sai."),
+        l("An employee logs hours or asks for leave. A manager or HR decides from what the screen shows. If something is missing on one side, the other side decides wrong.", "App có ba nhóm người dùng chính, và công việc của họ nối tiếp nhau. Nhân viên ghi giờ hoặc xin nghỉ, sau đó quản lý và HR dựa vào những gì hiện trên màn hình để quyết định. Vì vậy, chỉ cần thiếu thông tin ở một bên là bên còn lại rất dễ quyết định sai."),
       ],
       compare: {
         before: l("Needs to", "Cần làm gì"),
@@ -197,9 +197,9 @@ export const peopledesk: Project = {
     {
       id: "journey",
       label: l("User journey", "Hành trình người dùng"),
-      title: l("Two everyday tasks, and where people could get stuck.", "Hai việc quen thuộc, và những chỗ dễ vướng."),
+      title: l("Two everyday tasks, and where people could get stuck.", "Người dùng có thể bị vướng ở đâu?"),
       body: [
-        l("I followed both tasks through the old version. The steps in gold are where the screen does not give enough information to go on.", "Mình lần theo hai việc này trên bản cũ. Những bước tô vàng là chỗ màn hình không đủ thông tin để đi tiếp."),
+        l("I followed both tasks through the old version. The steps in gold are where the screen does not give enough information to go on.", "Để trả lời câu hỏi này, mình đi lại từng bước của hai việc quen thuộc nhất trên bản cũ: xin nghỉ và ghi giờ. Những bước tô vàng là chỗ mà màn hình không cho đủ thông tin để đi tiếp."),
       ],
       flows: [
         {
@@ -229,11 +229,11 @@ export const peopledesk: Project = {
     {
       id: "structure",
       label: l("Discovery", "Quá trình khám phá"),
-      title: l("Time tracking and leave moved out of My Info.", "Đưa ghi giờ và nghỉ phép ra khỏi My Info."),
+      title: l("Time tracking and leave moved out of My Info.", "Việc dùng thường xuyên thì không nên nằm sâu trong My Info."),
       body: [
         l(
           "I sorted 82 features into seven areas. Time tracking now sits next to projects, because hours are logged for a project. Leave sits with the calendars, because you want to see who else is away.",
-          "Mình sắp xếp 82 chức năng vào bảy nhóm. Ghi giờ nằm cạnh dự án, vì lúc nào bạn cũng ghi giờ cho một dự án cụ thể. Nghỉ phép nằm cùng với lịch, vì trước khi xin nghỉ ai cũng muốn biết hôm đó còn ai vắng.",
+          "Ở bản cũ, cả ghi giờ và nghỉ phép đều nằm sâu trong My Info. Mình làm card sorting với 82 chức năng và chia lại thành bảy nhóm. Ghi giờ được đưa về cạnh dự án, vì giờ làm luôn gắn với một dự án cụ thể. Còn nghỉ phép nằm chung với lịch, vì theo mình, trước khi xin nghỉ ai cũng muốn biết hôm đó còn ai vắng.",
         ),
       ],
       groups: [
@@ -250,9 +250,9 @@ export const peopledesk: Project = {
     {
       id: "research",
       label: l("Competitors", "Nghiên cứu đối thủ"),
-      title: l("Three lessons from four other products.", "Ba điều mình học được từ bốn sản phẩm khác."),
+      title: l("Three lessons from four other products.", "Các sản phẩm khác giải quyết chuyện này như thế nào?"),
       body: [
-        l("I looked at how BambooHR, Factorial, Clockify and Workable handle the same tasks, using public screenshots and help pages.", "Mình xem cách BambooHR, Factorial, Clockify và Workable giải quyết những việc tương tự, qua hình ảnh và tài liệu công khai của họ."),
+        l("I looked at how BambooHR, Factorial, Clockify and Workable handle the same tasks, using public screenshots and help pages.", "Mình xem BambooHR, Factorial, Clockify và Workable xử lý những việc tương tự ra sao. Mình chỉ dựa vào hình ảnh và tài liệu công khai của họ, nhưng vẫn rút ra được ba điều để áp dụng."),
       ],
       compare: {
         before: l("What I learned", "Mình học được"),
@@ -275,16 +275,16 @@ export const peopledesk: Project = {
           },
         ],
       },
-      source: l("Competitor review: four flows, four products, public material.", "Nghiên cứu bốn luồng của bốn đối thủ, qua tài liệu công khai."),
+      source: l("Competitor review: four flows, four products, public material.", "So sánh bốn flow trên bốn sản phẩm, qua tài liệu công khai."),
       child: true,
     },
     {
       id: "direction",
       label: l("Direction", "Định hướng giải pháp"),
-      title: l("Three steps where the app now helps you decide.", "Ba thời điểm người dùng cần được hỗ trợ."),
+      title: l("Three steps where the app now helps you decide.", "Có ba thời điểm app cần giúp người dùng quyết định."),
       body: [
-        l("I tried two visual directions for the same Overview screen and chose the one that feels like a workspace: a fixed menu, white cards, and colour kept for status. I assumed HR starts the day by checking what is due, so that work has to be easy to spot. The trade-off is that the menu takes up width, so it can be collapsed.", "Mình thử hai hướng giao diện cho cùng một màn hình Overview, rồi chọn hướng gọn gàng như một bàn làm việc: menu cố định, thẻ trắng, màu sắc chỉ dùng để báo trạng thái. Mình giả định HR bắt đầu ngày bằng việc xem có gì sắp đến hạn, nên những việc đó phải dễ thấy. Đổi lại, menu chiếm bớt bề ngang, nên mình cho thu gọn được."),
-        l("Then I redrew both flows and marked the steps where people need more information. Those are the three decisions I explain in the solution.", "Sau đó mình vẽ lại hai luồng và đánh dấu những bước mà người dùng cần thêm thông tin. Đó cũng là ba quyết định mình kể ở phần giải pháp."),
+        l("I tried two visual directions for the same Overview screen and chose the one that feels like a workspace: a fixed menu, white cards, and colour kept for status. I assumed HR starts the day by checking what is due, so that work has to be easy to spot. The trade-off is that the menu takes up width, so it can be collapsed.", "Đầu tiên là giao diện. Mình thử hai hướng cho cùng một màn hình Overview, sau đó chọn hướng giống một bàn làm việc gọn gàng: menu cố định, thẻ trắng, còn màu sắc chỉ dùng để báo trạng thái. Lý do là mình giả định HR thường bắt đầu ngày mới bằng việc xem có gì sắp đến hạn, nên những việc đó phải nổi bật nhất. Đổi lại, menu cố định chiếm khá nhiều bề ngang, nên mình cho phép thu gọn khi cần."),
+        l("Then I redrew both flows and marked the steps where people need more information. Those are the three decisions I explain in the solution.", "Tiếp theo, mình vẽ lại hai user flow và đánh dấu những bước mà người dùng cần thêm thông tin mới quyết định được. Có ba bước như vậy, và đó cũng là ba quyết định mình sẽ kể kỹ hơn ở phần giải pháp."),
       ],
       flows: [
         {
@@ -313,13 +313,13 @@ export const peopledesk: Project = {
     {
       id: "system",
       label: "Design system",
-      title: l("Warnings appear only when something is wrong.", "Chỉ cảnh báo khi thật sự có vấn đề."),
+      title: l("Warnings appear only when something is wrong.", "Nếu chỗ nào cũng cảnh báo thì sẽ không ai để ý nữa."),
       body: [
         l(
           "I adapted a design system based on Ant Design v6 to peopleDesk’s colours and type. When a piece was missing, I changed the design instead of drawing a new component.",
-          "Mình điều chỉnh một design system dựa trên Ant Design v6 cho hợp màu và chữ của peopleDesk. Gặp chỗ còn thiếu component, mình đổi cách thiết kế chứ không vẽ thêm cái mới.",
+          "Mình không làm design system từ đầu mà dùng bộ có sẵn dựa trên Ant Design v6, rồi chỉnh lại màu và chữ theo peopleDesk. Chỗ nào thiếu component thì mình tìm cách thiết kế khác, chứ không vẽ thêm component mới.",
         ),
-        l("One example: the same message box stays neutral when you have enough days, and turns into a warning when you ask for too many. If every message were yellow, people would stop reading them.", "Ví dụ, cùng một ô thông báo: còn đủ ngày phép thì để màu trung tính, xin quá số ngày thì mới chuyển sang cảnh báo. Nếu thông báo nào cũng màu vàng, chẳng mấy chốc sẽ không ai để ý nữa."),
+        l("One example: the same message box stays neutral when you have enough days, and turns into a warning when you ask for too many. If every message were yellow, people would stop reading them.", "Màu cảnh báo cũng được dùng khá tiết kiệm. Ví dụ, cùng là một ô thông báo trong đơn xin nghỉ: khi còn đủ ngày phép thì nó có màu trung tính, chỉ khi bạn xin quá số ngày còn lại thì mới chuyển sang màu vàng."),
       ],
       figures: [
         {
@@ -356,15 +356,15 @@ export const peopledesk: Project = {
     {
       id: "brand",
       label: l("Brand colour", "Màu thương hiệu"),
-      title: l("From teal to violet, and from four accents to one.", "Từ xanh ngọc sang tím, từ bốn màu nhấn còn một."),
+      title: l("From teal to violet, and from four accents to one.", "Đổi màu thương hiệu, và để mỗi màu chỉ có một ý nghĩa."),
       body: [
         l(
           "The new brand guideline uses violet. The original used teal, dark blue, red and gold as accents, so colour could not tell you what to press or what was wrong. Red marked the open tab, for example, but also a total that was not an error.",
-          "Theo brand guideline mới, màu chính là tím. Bản cũ dùng cùng lúc xanh ngọc, xanh đậm, đỏ và vàng để nhấn, nên nhìn màu không biết nên bấm vào đâu hay chỗ nào đang có lỗi. Chẳng hạn màu đỏ vừa dùng cho tab đang mở, vừa dùng cho một con số tổng hoàn toàn bình thường.",
+          "Theo brand guideline mới, màu chính của peopleDesk chuyển từ xanh ngọc sang tím. Nhưng đổi màu thôi thì chưa đủ. Bản cũ nhấn bằng cả xanh ngọc, xanh đậm, đỏ và vàng, nên nhìn vào khó biết đâu là chỗ cần bấm, đâu là chỗ đang có lỗi. Chẳng hạn, màu đỏ vừa dùng cho tab đang mở, vừa dùng cho một con số tổng hoàn toàn bình thường.",
         ),
         l(
           "Now violet means “press here” or “you are here”. Yellow, red and green are only for status.",
-          "Giờ thì màu tím chỉ mang nghĩa “bấm vào đây” hoặc “bạn đang ở đây”. Vàng, đỏ và xanh lá để dành cho trạng thái.",
+          "Ở bản mới, thấy màu tím nghĩa là “bấm vào đây” hoặc “bạn đang ở đây”. Còn vàng, đỏ và xanh lá thì chỉ dùng cho trạng thái.",
         ),
       ],
       palettes: [
@@ -393,9 +393,9 @@ export const peopledesk: Project = {
     {
       id: "before-after",
       label: l("Design solution", "Giải pháp thiết kế"),
-      title: l("One rule for all four parts: information first, action second.", "Một nguyên tắc cho cả bốn phần: đủ thông tin trước, thao tác sau."),
+      title: l("One rule for all four parts: information first, action second.", "Cho người dùng đủ thông tin trước, rồi mới mời họ bấm nút."),
       body: [
-        l("Each part below compares the old and new screens. For time tracking and leave, I also explain the decisions behind the change: the problem, the option I dropped and what the new one costs.", "Mỗi phần dưới đây so sánh màn hình cũ và mới. Riêng ghi giờ và nghỉ phép, mình kể thêm các quyết định phía sau: vấn đề là gì, mình đã bỏ phương án nào và phải đánh đổi điều gì."),
+        l("Each part below compares the old and new screens. For time tracking and leave, I also explain the decisions behind the change: the problem, the option I dropped and what the new one costs.", "Đây là nguyên tắc chung cho cả bốn phần dưới đây. Ở mỗi phần, mình đặt màn hình cũ và mới cạnh nhau để bạn dễ so sánh. Riêng ghi giờ và nghỉ phép có ba quyết định khó hơn, nên mình kể thêm vì sao mình chọn như vậy, đã bỏ phương án nào và phải đánh đổi điều gì."),
       ],
     },
     {
@@ -403,7 +403,7 @@ export const peopledesk: Project = {
       label: l("Time tracking", "Ghi giờ"),
       title: l("Hours you can trust, from the timer to the report.", "Số giờ rõ ràng, từ lúc bấm timer đến khi ra báo cáo."),
       body: [
-        l("Hours pass through three screens: the day, the week and the report. If the first one is unclear, the last one is too.", "Giờ làm lần lượt đi qua ba màn hình: ngày, tuần và báo cáo. Ngay từ đầu đã không rõ thì đến báo cáo cũng khó mà tin được."),
+        l("Hours pass through three screens: the day, the week and the report. If the first one is unclear, the last one is too.", "Giờ làm được ghi ở màn hình ngày, tổng hợp ở màn hình tuần, rồi mới lên báo cáo. Vì vậy, nếu ngay từ bước đầu đã không rõ thì con số trên báo cáo cũng khó mà tin được."),
       ],
       figures: [
         {
@@ -420,7 +420,7 @@ export const peopledesk: Project = {
           title: l("See the whole week on one screen", "Xem cả tuần trên một màn hình"),
           ratio: 1440 / 828,
           pair: [
-            { label: before, tone: "old", say: l("“Weekly” is on, but the filter covers all of January and the rows say September.", "Đang ở chế độ “Weekly” nhưng bộ lọc lại lấy cả tháng 1, trong khi dữ liệu là của tháng 9."), image: `${pictures}/week-before.webp`, alt: l("Original weekly view: the date range covers January 2023 while every row is dated 03/09/2023.", "Màn weekly ở bản cũ: khoảng ngày chọn cả tháng 1/2023 nhưng mọi dòng ghi 03/09/2023.") },
+            { label: before, tone: "old", say: l("“Weekly” is on, but the filter covers all of January and the rows say September.", "Đang xem “Weekly” mà bộ lọc lại chọn cả tháng 1, còn dữ liệu thì của tháng 9."), image: `${pictures}/week-before.webp`, alt: l("Original weekly view: the date range covers January 2023 while every row is dated 03/09/2023.", "Màn weekly ở bản cũ: khoảng ngày chọn cả tháng 1/2023 nhưng mọi dòng ghi 03/09/2023.") },
             { label: after, tone: "new", say: l("Seven days, seven columns. Daily and weekly totals are on the same screen.", "Mỗi ngày một cột, tổng theo ngày và theo tuần đều có sẵn trên cùng màn hình."), image: `${pictures}/week-after.webp`, alt: l("New week view: seven days from 14 to 20 December, one column a day, with daily and weekly totals.", "Màn tuần mới: bảy ngày từ 14 đến 20/12, mỗi ngày một cột, có tổng ngày và tổng tuần.") },
           ],
         },
@@ -429,7 +429,7 @@ export const peopledesk: Project = {
           title: l("Know how the hours were counted", "Hiểu số giờ được tính ra sao"),
           ratio: 1440 / 828,
           pair: [
-            { label: before, tone: "old", say: l("The hours table is titled “Time off history”. 08:30 to 13:00 counts as 4 hours, with no reason.", "Bảng giờ làm lại mang tên “Time off history”. Làm từ 08:30 đến 13:00 nhưng chỉ tính 4 giờ, không kèm lời giải thích nào."), image: `${pictures}/report-before.webp`, alt: l("Original time report: the table of hours is titled Time off history, and 08:30 to 13:00 counts as 4 hours.", "Báo cáo giờ ở bản cũ: bảng giờ làm có tiêu đề Time off history, và 08:30 đến 13:00 ghi là 4 giờ.") },
+            { label: before, tone: "old", say: l("The hours table is titled “Time off history”. 08:30 to 13:00 counts as 4 hours, with no reason.", "Bảng giờ làm nhưng lại có tên “Time off history”. Làm từ 08:30 đến 13:00 mà chỉ được tính 4 giờ, cũng không thấy giải thích vì sao."), image: `${pictures}/report-before.webp`, alt: l("Original time report: the table of hours is titled Time off history, and 08:30 to 13:00 counts as 4 hours.", "Báo cáo giờ ở bản cũ: bảng giờ làm có tiêu đề Time off history, và 08:30 đến 13:00 ghi là 4 giờ.") },
             { label: after, tone: "new", say: l("The report names its period and its units: 1d is 8 hours, 1w is 5 days.", "Báo cáo ghi rõ đang xem khoảng thời gian nào và quy đổi ra sao: 1d là 8 giờ, 1w là 5 ngày."), image: `${pictures}/report-after.webp`, alt: l("New personal report: the period, total time, billable share and hours for each project.", "Báo cáo cá nhân mới: kỳ báo cáo, tổng giờ, phần tính phí và số giờ của từng dự án.") },
           ],
         },
@@ -440,15 +440,15 @@ export const peopledesk: Project = {
     {
       id: "stop",
       label: l("Stopping a timer", "Dừng timer"),
-      title: l("Decision 1: check the hours before saving them.", "Quyết định 1: xem lại giờ rồi mới lưu."),
+      title: l("Decision 1: check the hours before saving them.", "Quyết định 1: giờ nào đáng nghi thì hỏi lại rồi mới lưu."),
       body: [
         l(
           "The app knows when you pressed Stop. It does not know when you stopped working. On a normal day the two are close, so Stop saves at once, with Undo.",
-          "App biết bạn bấm Stop lúc nào, nhưng không biết bạn thật sự nghỉ tay lúc nào. Thường thì hai thời điểm này sát nhau, nên bấm Stop là app lưu luôn, nhầm thì Undo.",
+          "App biết bạn bấm Stop lúc nào, nhưng không thể biết bạn thật sự nghỉ tay lúc nào. Vào một ngày bình thường, hai thời điểm này gần như trùng nhau, nên mình để app lưu ngay khi bạn bấm Stop. Lỡ bấm nhầm thì đã có Undo.",
         ),
         l(
           "If the timer has run since yesterday, or pushes the day past eight hours, the app asks for the real times first.",
-          "Còn nếu timer chạy từ hôm qua, hoặc tổng giờ trong ngày vượt quá tám tiếng, app sẽ hỏi lại giờ thực tế rồi mới lưu.",
+          "Nhưng nếu timer đã chạy từ hôm qua, hoặc tổng giờ trong ngày vượt quá tám tiếng, thì có thể bạn đã quên tắt. Lúc này app sẽ hỏi lại giờ thực tế trước khi lưu.",
         ),
       ],
       compare: {
@@ -490,9 +490,9 @@ export const peopledesk: Project = {
     {
       id: "leave-before-after",
       label: l("Leave", "Nghỉ phép"),
-      title: l("Know what a day off costs before you ask or approve.", "Xin nghỉ hay duyệt nghỉ đều có đủ thông tin."),
+      title: l("Know what a day off costs before you ask or approve.", "Còn bao nhiêu ngày phép, và hôm đó có ai nghỉ cùng không?"),
       body: [
-        l("The original already had balances, a form and a calendar. They just did not work together.", "Bản cũ vốn đã có số ngày phép, form xin nghỉ và lịch, nhưng các phần này chưa ăn khớp với nhau."),
+        l("The original already had balances, a form and a calendar. They just did not work together.", "Đây là điều cả người xin nghỉ lẫn người duyệt đều cần biết. Thật ra bản cũ đã có số ngày phép, có form xin nghỉ, có cả lịch. Tuy nhiên, các phần này chưa ăn khớp với nhau, nên người dùng vẫn phải tự đoán."),
       ],
       figures: [
         {
@@ -529,10 +529,10 @@ export const peopledesk: Project = {
     {
       id: "request",
       label: l("Asking for leave", "Xin nghỉ"),
-      title: l("Decision 2: show the number of days before you send.", "Quyết định 2: cho biết tốn mấy ngày phép trước khi gửi."),
+      title: l("Decision 2: show the number of days before you send.", "Quyết định 2: cho biết đơn tốn mấy ngày phép ngay khi chọn ngày."),
       body: [
-        l("Three dates on a calendar are not always three days of leave: weekends and holidays do not count, half a day does. The app knows the rules, so it does the counting.", "Nghỉ ba ngày trên lịch chưa chắc đã mất ba ngày phép, vì cuối tuần và ngày lễ không tính, còn nghỉ nửa buổi thì tính nửa ngày. App nắm sẵn quy tắc nên cứ để app tính giúp."),
-        l("If you ask for more than you have left, the app warns you but still lets you send. Saying no is the manager’s job, not the form’s.", "Nếu bạn xin quá số ngày còn lại, app sẽ cảnh báo nhưng vẫn cho gửi. Đồng ý hay không là việc của quản lý, không phải của form."),
+        l("Three dates on a calendar are not always three days of leave: weekends and holidays do not count, half a day does. The app knows the rules, so it does the counting.", "Nghỉ ba ngày trên lịch chưa chắc đã mất ba ngày phép, vì cuối tuần và ngày lễ không tính, còn nghỉ một buổi thì chỉ tính nửa ngày. App vốn đã có sẵn các quy tắc này, nên không có lý do gì bắt người dùng phải tự nhẩm."),
+        l("If you ask for more than you have left, the app warns you but still lets you send. Saying no is the manager’s job, not the form’s.", "Vậy nếu xin quá số ngày còn lại thì sao? Mình chọn cách cảnh báo nhưng vẫn cho gửi, vì đồng ý hay không là quyết định của quản lý, không phải của cái form."),
       ],
       compare: {
         before: l("My draft", "Bản nháp"),
@@ -575,10 +575,10 @@ export const peopledesk: Project = {
     {
       id: "approve",
       label: l("Approving leave", "Duyệt nghỉ"),
-      title: l("Decision 3: put the facts beside the Approve button.", "Quyết định 3: đưa thông tin ra ngay cạnh nút duyệt."),
+      title: l("Decision 3: put the facts beside the Approve button.", "Quyết định 3: đặt thông tin cần xem ngay cạnh nút duyệt."),
       body: [
-        l("In my draft, a manager could approve in one click but had to guess: the row did not say how many days would be left or who else was away.", "Ở bản nháp, quản lý chỉ cần bấm một lần là duyệt xong, nhưng gần như phải đoán, vì không thấy nhân viên còn mấy ngày phép hay hôm đó còn ai nghỉ."),
-        l("A confirmation box would slow down every approval and still not answer that. So I put the facts in the row. Approving stays one click, and Undo is there for a few seconds.", "Nếu thêm hộp thoại xác nhận thì lần duyệt nào cũng chậm đi, mà câu hỏi đó vẫn chưa có lời đáp. Nên mình đưa hẳn thông tin ra từng dòng. Duyệt vẫn chỉ một lần bấm, lỡ nhầm thì có vài giây để Undo."),
+        l("In my draft, a manager could approve in one click but had to guess: the row did not say how many days would be left or who else was away.", "Ở bản nháp đầu tiên, quản lý chỉ cần bấm một lần là duyệt xong. Nghe thì tiện, nhưng thật ra họ gần như phải đoán, vì màn hình không cho biết nhân viên còn mấy ngày phép hay hôm đó còn ai nghỉ."),
+        l("A confirmation box would slow down every approval and still not answer that. So I put the facts in the row. Approving stays one click, and Undo is there for a few seconds.", "Cách dễ nghĩ tới nhất là thêm một popup xác nhận. Nhưng popup làm lần duyệt nào cũng chậm đi, mà quản lý vẫn không có thêm thông tin gì. Vì vậy mình bỏ cách này và đưa hẳn thông tin ra từng dòng. Duyệt vẫn chỉ cần bấm một lần, lỡ nhầm thì có vài giây để Undo."),
       ],
       compare: {
         before: l("My draft", "Bản nháp"),
@@ -621,9 +621,9 @@ export const peopledesk: Project = {
     {
       id: "overview-before-after",
       label: "Dashboard",
-      title: l("Open the app and see what needs you today.", "Mở app ra là biết hôm nay cần làm gì."),
+      title: l("Open the app and see what needs you today.", "Mở app lên là biết hôm nay cần làm gì."),
       body: [
-        l("The original had one page for everyone. Now each role opens its own page, with work to do near the top. The cost: three pages to keep consistent instead of one.", "Trước đây ai mở app cũng thấy cùng một trang. Giờ mỗi vai trò có trang riêng, và việc cần làm được đưa lên gần đầu. Đổi lại, mình phải giữ cho ba trang nhất quán thay vì chỉ một."),
+        l("The original had one page for everyone. Now each role opens its own page, with work to do near the top. The cost: three pages to keep consistent instead of one.", "Ở bản cũ, dù là nhân viên hay quản lý thì mở app lên cũng thấy cùng một trang. Trong khi đó, việc cần làm của mỗi người lại khác nhau. Vì vậy mình tách thành ba trang theo vai trò và đưa việc cần làm lên gần đầu trang. Đổi lại, sau này sửa gì cũng phải để ý cho cả ba trang nhất quán với nhau."),
       ],
       figures: [
         {
@@ -631,7 +631,7 @@ export const peopledesk: Project = {
           title: l("Work to finish, not just cards to look at", "Có việc để làm, không chỉ có thông tin để xem"),
           ratio: 1440 / 828,
           pair: [
-            { label: before, tone: "old", say: l("Days off, two colleagues and a lunch from 11 days ago. Leave waiting for approval is nowhere.", "Có số ngày nghỉ, hai đồng nghiệp và một bữa trưa đã qua 11 ngày. Còn đơn nghỉ đang chờ duyệt thì không thấy đâu."), image: `${pictures}/overview-before.webp`, alt: l("Original Overview: four balances of 10 days, two team members, a lunch due 11 days ago, then more cards below.", "Overview ở bản cũ: bốn số dư 10 days, hai người trong team, một bữa trưa đã qua 11 ngày, rồi thêm các thẻ bên dưới.") },
+            { label: before, tone: "old", say: l("Days off, two colleagues and a lunch from 11 days ago. Leave waiting for approval is nowhere.", "Có số ngày nghỉ, hai đồng nghiệp, cả một bữa trưa đã qua 11 ngày. Nhưng đơn nghỉ đang chờ duyệt thì lại không thấy đâu."), image: `${pictures}/overview-before.webp`, alt: l("Original Overview: four balances of 10 days, two team members, a lunch due 11 days ago, then more cards below.", "Overview ở bản cũ: bốn số dư 10 days, hai người trong team, một bữa trưa đã qua 11 ngày, rồi thêm các thẻ bên dưới.") },
             { label: after, tone: "new", say: l("A list of what is waiting. Leave can be approved right here.", "Những việc đang chờ được gom vào một danh sách, và có thể duyệt đơn nghỉ ngay tại đây."), image: `${pictures}/overview-after.webp`, alt: l("New Overview for Admin: company figures, eight items that need action with Approve, Open or Review, and a day schedule.", "Overview mới của Admin: số liệu công ty, tám việc cần xử lý với nút Approve, Open hoặc Review, và lịch trong ngày.") },
           ],
         },
@@ -650,9 +650,9 @@ export const peopledesk: Project = {
     {
       id: "access-before-after",
       label: l("Permissions", "Phân quyền"),
-      title: l("Know who a change affects before you save it.", "Biết ai bị ảnh hưởng trước khi đổi quyền."),
+      title: l("Know who a change affects before you save it.", "Đổi một quyền thì ai sẽ bị ảnh hưởng?"),
       body: [
-        l("This screen decides who can open a page or approve leave. One wrong switch changes the app for everyone in that role, so I added a summary to read before saving. It is one more step, on purpose.", "Đây là nơi quyết định ai xem được trang nào, ai được duyệt nghỉ. Chỉ cần bật nhầm một ô là tất cả những người cùng vai trò bị ảnh hưởng ngay. Vì vậy mình cố ý thêm một bước: xem lại bản tóm tắt rồi mới lưu."),
+        l("This screen decides who can open a page or approve leave. One wrong switch changes the app for everyone in that role, so I added a summary to read before saving. It is one more step, on purpose.", "Đây là màn hình quyết định ai xem được trang nào, ai được duyệt nghỉ. Chỉ cần bật nhầm một ô là tất cả những người cùng vai trò đều bị ảnh hưởng. Vì vậy, dù làm chậm đi một chút, mình vẫn cố ý thêm một bước: xem lại bản tóm tắt rồi mới lưu."),
       ],
       figures: [
         {
@@ -679,9 +679,9 @@ export const peopledesk: Project = {
     {
       id: "found",
       label: l("What they share", "Điểm chung"),
-      title: l("The app shows what it knows, and asks only what it cannot know.", "App biết gì thì hiện ra, không biết mới hỏi."),
+      title: l("The app shows what it knows, and asks only what it cannot know.", "Điều gì app đã biết thì hiện ra, chưa biết thì mới hỏi."),
       body: [
-        l("My first draft looked cleaner than the original but had the same gaps. No single screen showed that. I found it by running each flow from start to finish in each role, with help from AI. This was a self-check, not a test with users.", "Bản nháp đầu tiên của mình trông gọn hơn bản cũ, nhưng vẫn thiếu đúng những thông tin đó. Nhìn từng màn hình riêng lẻ thì không nhận ra. Phải đến khi chạy thử trọn từng luồng, lần lượt theo từng vai trò và có AI hỗ trợ, mình mới thấy. Đây là mình tự kiểm tra, chưa phải test với người dùng."),
+        l("My first draft looked cleaner than the original but had the same gaps. No single screen showed that. I found it by running each flow from start to finish in each role, with help from AI. This was a self-check, not a test with users.", "Thú thật là bản nháp đầu tiên của mình trông gọn hơn bản cũ, nhưng vẫn thiếu đúng những thông tin đó. Nếu chỉ nhìn từng màn hình thì rất khó nhận ra. Phải đến khi chạy thử trọn từng flow theo từng vai trò, có AI hỗ trợ, mình mới thấy vấn đề. Đây mới là bước tự kiểm tra, chưa phải test với người dùng."),
       ],
       compare: {
         before: l("Does the app know enough?", "App đã đủ thông tin chưa?"),
@@ -719,11 +719,11 @@ export const peopledesk: Project = {
     {
       id: "result",
       label: l("Result and lessons", "Kết quả và bài học"),
-      title: l("The redesign works from start to finish, but has not been tested with users.", "Bản redesign đã chạy được trọn vẹn, nhưng chưa test với người dùng."),
+      title: l("The redesign works from start to finish, but has not been tested with users.", "Bản redesign đã chạy được từ đầu đến cuối, nhưng chưa test với người dùng."),
       body: [
         l(
           "In the prototype, you can start a timer and follow it to the report, or ask for leave and see it approved. I have not tested it with users, so I cannot say it is faster or easier.",
-          "Trên bản chạy thử, bạn có thể bấm timer rồi theo dõi đến tận báo cáo, hoặc gửi đơn nghỉ rồi thấy đơn được duyệt. Có điều mình chưa test với người dùng, nên chưa dám nói bản này nhanh hơn hay dễ dùng hơn.",
+          "Trên bản chạy thử, bạn có thể bấm timer rồi theo dõi số giờ đó đến tận báo cáo, hoặc gửi một đơn xin nghỉ và xem đơn được duyệt. Tuy nhiên, mình chưa test với người dùng thật, nên chưa thể nói bản mới nhanh hơn hay dễ dùng hơn bản cũ.",
         ),
       ],
       groups: [
@@ -739,21 +739,21 @@ export const peopledesk: Project = {
         {
           title: l("What went well", "Điều mình hài lòng"),
           items: [
-            l("Each of the eight upgrades answers an issue from the audit", "Cả tám điểm nâng cấp đều xuất phát từ lỗi tìm thấy khi audit"),
-            l("I caught the gaps in my draft before anyone used it", "Tự tìm ra lỗ hổng của bản nháp trước khi đến tay người dùng"),
+            l("Each of the eight upgrades answers an issue from the audit", "Cả tám điểm nâng cấp đều bắt nguồn từ lỗi tìm thấy khi audit"),
+            l("I caught the gaps in my draft before anyone used it", "Mình phát hiện được chỗ thiếu của bản nháp trước khi đưa cho người dùng"),
           ],
         },
         {
           title: l("Lessons", "Bài học rút ra"),
           items: [
-            l("Group issues by cause to know where to start", "Gom lỗi theo nguyên nhân thì mới biết nên bắt đầu từ đâu"),
-            l("Each screen can look right while the whole flow is wrong", "Từng màn hình trông ổn chưa chắc cả luồng đã ổn"),
+            l("Group issues by cause to know where to start", "Khi có quá nhiều lỗi, hãy gom theo nguyên nhân để biết nên bắt đầu từ đâu"),
+            l("Each screen can look right while the whole flow is wrong", "Từng màn hình trông ổn chưa chắc cả flow đã ổn, phải đi hết flow mới biết"),
           ],
         },
         {
           title: l("Limits", "Còn hạn chế"),
           items: [
-            l("No interviews: personas come from the brief and audit", "Chưa phỏng vấn ai, persona dựa trên brief và audit"),
+            l("No interviews: personas come from the brief and audit", "Mình chưa phỏng vấn người dùng, persona mới dựa trên brief và audit"),
             l("No leave by the hour and no attachments yet", "Chưa cho nghỉ theo giờ và đính kèm file"),
             l("Designed for desktop only", "Mới thiết kế cho desktop"),
           ],
@@ -763,11 +763,11 @@ export const peopledesk: Project = {
     {
       id: "walkthrough",
       label: l("Self walkthrough", "Tự chạy thử"),
-      title: l("I ran five tasks myself and found four things to fix.", "Mình tự làm thử năm nhiệm vụ và thấy bốn chỗ cần sửa."),
+      title: l("I ran five tasks myself and found four things to fix.", "Tự làm thử năm nhiệm vụ, mình thấy còn bốn chỗ cần sửa."),
       body: [
         l(
           "Before inviting anyone, I tried the test tasks in the running app, one role at a time. This is a self-check, not user testing: I know the app too well to be a fair judge.",
-          "Trước khi mời người khác, mình tự làm các nhiệm vụ test trên app theo từng vai trò. Đây mới chỉ là tự kiểm tra: mình đã quá quen với app nên không thể thay cho người dùng thật.",
+          "Trước khi mời người khác test, mình tự làm thử các nhiệm vụ đó trên app theo từng vai trò. Tất nhiên cách này không thay được người dùng thật, vì mình đã quá quen với app rồi.",
         ),
       ],
       figures: [
@@ -817,7 +817,7 @@ export const peopledesk: Project = {
       body: [
         l(
           "The script, five tasks and the note sheet are ready, about 20 minutes a person. No session has taken place yet. I will watch for three ways my decisions could be wrong.",
-          "Mình đã chuẩn bị xong kịch bản, năm nhiệm vụ và phiếu ghi chú, mỗi người mất khoảng 20 phút. Hiện chưa có buổi test nào diễn ra. Khi test, mình sẽ để ý ba dấu hiệu cho thấy mình đã quyết định sai.",
+          "Kịch bản, năm nhiệm vụ và phiếu ghi chú đều đã sẵn sàng, mỗi người test mất khoảng 20 phút. Hiện mình chưa test buổi nào. Khi test, mình sẽ để ý ba dấu hiệu cho thấy quyết định của mình là sai.",
         ),
       ],
       compare: {

@@ -17,4 +17,5 @@
 
 - Chữ, dự án và link liên hệ nằm trong `content/site.ts`. Viết chữ theo cặp `l("English", "Tiếng Việt")` để nút VI / EN hoạt động.
 - Bài peopleDesk: luôn nói rõ đây là bản redesign của một app nhân sự có thật, đang được dùng nội bộ. Vai trò chỉ ghi "UX designer". Không nêu tên app cũ hay tên công ty.
+- Giọng tiếng Việt của case study: xưng "mình", gọi "bạn"; kể theo mạch tình huống, lý do, cách làm, đánh đổi; nối ý bằng "vì vậy", "tuy nhiên", "đổi lại" thay vì viết câu cụt; giữ các từ designer Việt hay dùng (user flow, flow, pain point, persona, audit). Không dịch từng câu từ bản tiếng Anh.
 - Màu và cỡ chữ nằm trong `app/globals.css`. Màu chính là `#D7B67D`, nền trang là trắng.
