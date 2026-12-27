@@ -164,7 +164,7 @@ export const splitwise: Project = {
         rows: [
           { label: l("Combined debts", "Gộp nợ"), before: l("On or off, with a video", "Bật hoặc tắt, kèm video"), after: l("Your debts, added up", "Các khoản nợ của bạn, cộng lại") },
           { label: l("“No money has been moved”", "“No money has been moved”"), before: l("Shown after saving", "Hiện sau khi đã lưu"), after: l("Shown above the button", "Hiện ngay trên nút") },
-          { label: l("The cost", "Cái giá"), before: l("You trust the result or watch the video", "Tin kết quả, hoặc xem video"), after: l("More to read before paying, so the button stays fixed at the bottom", "Phải đọc nhiều hơn trước khi trả, nên nút luôn nằm cố định ở đáy") },
+          { label: l("The cost", "Cái giá"), before: l("You trust the result or watch the video", "Tin kết quả, hoặc xem video"), after: l("More to read before paying, so the Record button stays fixed at the bottom", "Phải đọc nhiều hơn trước khi trả, nên nút Record luôn nằm cố định ở đáy") },
         ],
       },
       source: l("Audit issues UX-02 and UX-04. Splitwise screen from Mobbin.", "Vấn đề UX-02 và UX-04 trong audit. Màn Splitwise lấy từ Mobbin."),
@@ -176,14 +176,14 @@ export const splitwise: Project = {
       title: l("Decision 3: show the new balance before it is saved.", "Quyết định 3: cho thấy số dư mới trước khi lưu."),
       body: [
         l("A wrong split is easiest to fix before anyone else sees it. Splitwise’s form says “Paid by you and split equally” and leaves the amounts to another screen. You find out what you saved after you saved it.", "Chia sai thì sửa dễ nhất là trước khi người khác nhìn thấy. Form của Splitwise ghi “Paid by you and split equally”, còn số tiền từng người nằm ở màn hình khác. Lưu xong mới biết mình vừa lưu gì."),
-        l("Now each person’s share sits under their photo and changes as you type. Below it is the consequence: your balance goes from −$95 to −$59. I left out the original’s row of split icons, because an unnamed icon has to be pressed to be understood. Split is one row that says how it is divided in words.", "Giờ phần của mỗi người nằm ngay dưới ảnh của họ và đổi theo số bạn gõ. Bên dưới là hệ quả: số dư của bạn từ −$95 thành −$59. Mình bỏ hàng icon chọn cách chia của bản cũ, vì icon không có tên thì phải bấm thử mới hiểu. Split giờ là một dòng, ghi cách chia bằng chữ."),
+        l("Now each person’s share sits under their photo and changes as you type. Below it is the consequence: your balance goes from −⁠$95 to −⁠$59. I left out the original’s row of split icons, because an unnamed icon has to be pressed to be understood. Split is one row that says how it is divided in words.", "Giờ phần của mỗi người nằm ngay dưới ảnh của họ và đổi theo số bạn gõ. Bên dưới là hệ quả: số dư của bạn từ −⁠$95 thành −⁠$59. Mình bỏ hàng icon chọn cách chia của bản cũ, vì icon không có tên thì phải bấm thử mới hiểu. Split giờ là một dòng, ghi cách chia bằng chữ."),
       ],
       figures: [
         {
           early: true, phones: true,
           video: `${pictures}/add.mp4`, image: `${pictures}/add.webp`, ratio: phone,
-          alt: l("A $48 dinner is typed in. Each share becomes $12 and the balance preview changes from minus $95 to minus $59 before Save expense is pressed.", "Nhập một bữa tối $48. Phần mỗi người thành $12 và phần xem trước số dư đổi từ âm $95 thành âm $59, trước khi bấm Save expense."),
-          caption: l("Shares and the new balance follow the amount, before saving. Sample data.", "Phần từng người và số dư mới đổi theo số tiền, trước khi lưu. Dữ liệu mẫu."),
+          alt: l("A $48 dinner is typed in and each share becomes $12. Taking Linh out makes the shares $16 and changes the new balance from minus $59 to minus $63. Linh is added back and the expense is saved.", "Nhập một bữa tối $48, phần mỗi người thành $12. Bỏ Linh ra thì mỗi phần thành $16 và số dư mới đổi từ âm $59 thành âm $63. Thêm Linh lại rồi lưu."),
+          caption: l("Leave someone out and both the shares and the new balance change, before saving. Sample data.", "Bỏ một người ra là phần từng người và số dư mới đổi theo, trước khi lưu. Dữ liệu mẫu."),
         },
         {
           phones: true,
@@ -250,7 +250,7 @@ export const splitwise: Project = {
             { label: l("AI draft: adds up to $103", "Bản của AI: cộng ra $103"), image: `${pictures}/wire-v1.webp`, ratio: 900 / 1803, alt: l("Wireframe How we got $95: Khoa $106, Linh $5, Mai minus $8, total $95.", "Wireframe How we got $95: Khoa $106, Linh $5, Mai âm $8, tổng $95.") },
             { label: l("Corrected: 106 − 8 − 3 = 95", "Đã sửa: 106 − 8 − 3 = 95"), image: `${pictures}/wire-v2.webp`, ratio: 900 / 1803, alt: l("Corrected wireframe: You owe Khoa $106, Mai owes you minus $8, Linh owes you minus $3, You pay Khoa $95. The button says I’ve paid Khoa $95.", "Wireframe đã sửa: nợ Khoa $106, Mai nợ bạn trừ $8, Linh nợ bạn trừ $3, trả Khoa $95. Nút ghi I’ve paid Khoa $95.") },
           ],
-          caption: l("The same step before and after the check.", "Cùng một bước, trước và sau khi kiểm tra."),
+          caption: l("The same step before and after the check. The button later became “Record $95.00”.", "Cùng một bước, trước và sau khi kiểm tra. Nút sau đó đổi thành “Record $95.00”."),
         },
       ],
       compare: {

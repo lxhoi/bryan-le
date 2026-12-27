@@ -259,6 +259,7 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
   .study h2 { font-size: 27.5px; }
   .study section { padding-top: 64px; }
   .palette ul { grid-template-columns: 1fr 1fr; }
+  [data-phones] .pair-label { min-height: 2lh; }
   .flow ol { grid-template-columns: 1fr; }
   .flow li + li::before { content: "↓"; right: auto; left: 50%; top: -22px; transform: translateX(-50%); }
   .note textarea, .note input { font-size: 17.6px; }
