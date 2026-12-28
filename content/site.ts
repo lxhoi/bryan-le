@@ -1,5 +1,5 @@
 // All the words and pictures on the site live in this file.
-// Everything below is placeholder content, except peopleDesk, Splitwise and MyFitnessPal (see peopledesk.ts, splitwise.ts and myfitnesspal.ts): replace it with your own.
+// Everything below is placeholder content, except peopleDesk, Splitwise, MyFitnessPal and Ticketmaster (see peopledesk.ts, splitwise.ts, myfitnesspal.ts and ticketmaster.ts): replace it with your own.
 //
 // Words come in pairs: l("English", "Tiếng Việt"). A plain "string" shows in both languages.
 //
@@ -11,6 +11,7 @@ import { myfitnesspal } from "./myfitnesspal";
 import { peopledesk } from "./peopledesk";
 import { splitwise } from "./splitwise";
 import { l, type Text } from "./text";
+import { ticketmaster } from "./ticketmaster";
 
 export type Art =
   | "sun" | "orbit" | "bars" | "dots" | "tiles" | "waves" | "curve" | "steps";
@@ -188,6 +189,7 @@ export const projects: Project[] = [
   peopledesk,
   splitwise,
   myfitnesspal,
+  ticketmaster,
   project({ slug: "project-four", title: l("Project Four", "Dự án bốn"), status: l("Shipped 2025", "Ra mắt 2025"), art: "waves", ratio: 16 / 9 }),
   project({ slug: "project-five", title: l("Project Five", "Dự án năm"), status: l("Concept 2025", "Ý tưởng 2025"), art: "curve", ratio: 16 / 9 }),
   project({ slug: "project-six", title: l("Project Six", "Dự án sáu"), status: l("Shipped 2024", "Ra mắt 2024"), art: "bars", ratio: 13 / 9 }),
