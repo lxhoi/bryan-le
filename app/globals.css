@@ -108,7 +108,7 @@ main { padding: var(--start) calc(var(--gutter) + var(--ask)) 0 var(--side); tra
 
 /* Artwork */
 .art { overflow: hidden; }
-.art svg, .art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.art svg, .art img, .art video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .art-spin { transform-origin: 200px 200px; animation: spin linear infinite; }
 .art-rise { animation: rise 1.6s var(--ease) both; }
 
@@ -255,7 +255,7 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
   :is(a, button):not(.primary, .skip, .card):hover, :is(a, button):not(.primary, .skip, .card):hover *,
   .card-line:hover, .card-line:hover * { color: var(--primary); }
   .note-new:hover { border-color: var(--primary-text); }
-  .card:hover .art svg, .card:hover .art img { transform: scale(1.03); }
+  .card:hover .art svg, .card:hover .art img, .card:hover .art video { transform: scale(1.03); }
 }
 
 @container (min-width: 1200px) { .masonry { columns: 5; } }

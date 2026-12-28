@@ -78,6 +78,8 @@ export type Project = {
   video?: { src: string; alt: Text };
   /** An animated GIF for the card on the Work page. Visitors who ask for less motion see `image`. */
   gif?: string;
+  /** A silent MP4 for the card on the Work page, used instead of `gif` when motion has to be smooth. `poster` is its first frame. */
+  thumb?: { src: string; poster: string };
   /** Cover shape as width / height. */
   ratio: number;
   /** Set this to link the card to another site instead of a case study. */
