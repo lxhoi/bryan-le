@@ -3,6 +3,7 @@
 // Screens of the current MyFitnessPal are from Mobbin, with its credit bar cropped off. Every section that shows one names Mobbin in its source line. The name, logo and blue are MyFitnessPal's; food photos are from Unsplash.
 
 import { myfitnesspalClips as clip, myfitnesspalShots as shot } from "./screens";
+import { myfitnesspalCards } from "./cards";
 import type { Project } from "./site";
 import { l } from "./text";
 
@@ -152,16 +153,32 @@ export const myfitnesspal: Project = {
       label: l("Card sorting and structure", "Card sorting và IA"),
       title: l("Five ways to log a meal again. All in different places.", "Có năm cách ghi lại một bữa, mỗi cách nằm một nơi."),
       body: [
-        l("Each of the 82 features became a card, sorted into six groups. The five spots in the navigation stay. What changed is how things you already logged are arranged.", "Mỗi chức năng một thẻ, tổng cộng 82 thẻ, xếp thử thành sáu nhóm. Năm vị trí trên thanh điều hướng vẫn giữ nguyên. Chỗ thay đổi là cách sắp xếp những gì bạn đã ghi."),
+        l("Each of the 82 features became a card, sorted into six groups inside the project. The five spots in the navigation stay. What changed is how things you already logged are arranged.", "Mỗi chức năng một thẻ, tổng cộng 82 thẻ, dự án tự xếp thành sáu nhóm. Năm vị trí trên thanh điều hướng vẫn giữ nguyên. Chỗ thay đổi là cách sắp xếp những gì bạn đã ghi."),
       ],
       groups: [
-        { title: l("Diary, 16 cards", "Nhật ký, 16 thẻ"), moved: true, items: [l("See today, item by item", "Xem hôm nay, từng món một"), l("Log again, copy, move, save a meal, now together", "Ghi lại, sao chép, chuyển, lưu bữa, gom về một nhóm")] },
-        { title: l("Logging food, 10 cards", "Ghi món, 10 thẻ"), items: [l("Search, barcode, voice", "Tìm món, quét mã vạch, giọng nói")] },
+        { title: l("Diary, 17 cards", "Nhật ký, 17 thẻ"), moved: true, items: [l("See today, item by item, and edit servings there", "Xem hôm nay, từng món một, sửa khẩu phần tại chỗ"), l("Log again, copy, move, save a meal, now together", "Ghi lại, sao chép, chuyển, lưu bữa, gom về một nhóm")] },
+        { title: l("Logging food, 9 cards", "Ghi món, 9 thẻ"), items: [l("Search, barcode, voice", "Tìm món, quét mã vạch, giọng nói")] },
         { title: l("Recipes and plans, 9 cards", "Công thức và kế hoạch, 9 thẻ"), items: [l("Create a recipe, plan meals", "Tạo công thức, lên kế hoạch ăn")] },
         { title: l("Exercise and health, 17 cards", "Vận động và sức khỏe, 17 thẻ"), items: [l("Exercise, water, weight", "Vận động, nước, cân nặng")] },
         { title: l("Goals and progress, 10 cards", "Mục tiêu và tiến độ, 10 thẻ"), items: [l("Nutrition goals, progress", "Mục tiêu dinh dưỡng, tiến độ")] },
         { title: l("Account and settings, 20 cards", "Tài khoản và cài đặt, 20 thẻ"), items: [l("Profile, Premium, reminders", "Hồ sơ, Premium, lời nhắc")] },
       ],
+      sort: {
+        hard: {
+          before: l("Could go in", "Phân vân giữa"),
+          after: l("Where it went, and why", "Xếp vào đâu, vì sao"),
+          rows: [
+            { label: l("See macros per item and meal", "Xem macro của từng món và từng bữa"), before: l("Goals or Diary", "Mục tiêu hoặc Nhật ký"), after: l("Diary. You check macros while looking at the food, not while setting a goal", "Nhật ký. Bạn xem macro lúc nhìn món ăn, không phải lúc đặt mục tiêu") },
+            { label: l("Edit a serving", "Sửa khẩu phần"), before: l("Logging food or Diary", "Ghi món hoặc Nhật ký"), after: l("Diary. It needs fixing once the item is in the day, so you now edit it right there on Today", "Nhật ký. Món đã nằm trong ngày rồi mới cần sửa, nên bản mới cho sửa ngay trên Today") },
+            { label: l("Save a usual meal", "Lưu bữa thường ăn"), before: l("Recipes or Diary", "Công thức hoặc Nhật ký"), after: l("Diary. You save a meal you just logged so you can log it again", "Nhật ký. Bạn lưu bữa vừa ghi để lần sau ghi lại") },
+            { label: l("Set a calorie goal per meal", "Đặt mục tiêu calo theo bữa"), before: l("Diary or Goals", "Nhật ký hoặc Mục tiêu"), after: l("Goals. It shows in the diary, but you set it once with the other goals", "Mục tiêu. Con số hiện ở nhật ký, nhưng bạn chỉ đặt một lần, cùng các mục tiêu khác") },
+            { label: l("Calorie adjustment from exercise", "Điều chỉnh calo từ vận động"), before: l("Goals or Exercise", "Mục tiêu hoặc Vận động"), after: l("Exercise. The number comes from a workout, so the explanation belongs there", "Vận động. Con số này đến từ buổi tập, nên lời giải thích cũng nằm ở đó") },
+            { label: l("Log water", "Ghi nước"), before: l("Logging food or Health", "Ghi món hoặc Sức khỏe"), after: l("Health, beside weight and sleep. The + menu still has a shortcut to it", "Sức khỏe, cạnh cân nặng và giấc ngủ. Menu + vẫn có lối tắt để ghi nhanh") },
+            { label: l("Connect apps and devices", "Kết nối ứng dụng và thiết bị"), before: l("Exercise or Settings", "Vận động hoặc Cài đặt"), after: l("Settings. You connect once, and the data then flows to several places", "Cài đặt. Bạn kết nối một lần, sau đó dữ liệu đi về nhiều nơi") },
+          ],
+        },
+        cards: myfitnesspalCards,
+      },
       compare: {
         before: l("What I noticed", "Nhận ra điều gì"),
         after: l("What I changed", "Đổi gì trong thiết kế"),
@@ -171,7 +188,7 @@ export const myfitnesspal: Project = {
           { label: l("The macro switch", "Công tắc macro"), before: l("The same switch is in two places", "Một công tắc nằm ở hai nơi"), after: l("One place, Diary Settings", "Chỉ còn ở Diary Settings") },
         ],
       },
-      source: l("82 cards, expected groups and proposed sitemap. No participants have sorted the cards yet. The plan is 15 people with 36 cards each, so this structure is still a hypothesis.", "Bộ 82 thẻ, nhóm dự kiến và sitemap đề xuất. Chưa có người tham gia nào xếp thẻ. Kế hoạch là 15 người, mỗi người 36 thẻ, nên IA này vẫn là giả thuyết."),
+      source: l("82 cards from the function list, sorted within the project. This is an internal sort, not a result with participants, and it has not been validated with users.", "Bộ 82 thẻ lấy từ function list, do dự án tự xếp. Đây là bản xếp nội bộ, không phải kết quả với người tham gia, và chưa kiểm chứng với người dùng."),
       child: true,
     },
     {
@@ -367,7 +384,7 @@ export const myfitnesspal: Project = {
       ],
       groups: [
         { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of 76 flows, 9 issues", "Audit 76 flow, 9 vấn đề"), l("Review of seven products", "So sánh bảy sản phẩm"), l("25 Figma screens, 15 of them states and edge cases", "25 màn Figma, trong đó 15 trạng thái và edge case"), l("SwiftUI prototype", "Bản chạy thử bằng SwiftUI")] },
-        { title: l("Limits", "Còn hạn chế"), items: [l("The audit used screenshots of an older version, not the live app", "Audit dựa trên ảnh chụp của một bản cũ hơn, chưa thao tác trên app thật"), l("Nobody outside the project has sorted the cards yet, and the personas are assumptions", "Card sorting mới có nhóm dự kiến, chưa có người tham gia xếp thẻ. Persona cũng mới là giả định"), l("Three other issues have no screens yet: promo cards, the weight prediction and the More menu", "Còn ba vấn đề chưa vẽ màn hình: thẻ giới thiệu, dự đoán cân nặng và mục More")] },
+        { title: l("Limits", "Còn hạn chế"), items: [l("The audit used screenshots of an older version, not the live app", "Audit dựa trên ảnh chụp của một bản cũ hơn, chưa thao tác trên app thật"), l("The card sort is internal and the personas are assumptions, neither validated with users", "Card sorting là bản xếp nội bộ, persona là giả định, cả hai chưa kiểm chứng với người dùng"), l("Three other issues have no screens yet: promo cards, the weight prediction and the More menu", "Còn ba vấn đề chưa vẽ màn hình: thẻ giới thiệu, dự đoán cân nặng và mục More")] },
         { title: l("What I would do differently", "Nếu làm lại, mình sẽ"), items: [l("Count before arguing. The ledger’s big lead was one item", "Đếm thử trước rồi mới lập luận. Trang sổ tưởng hơn hẳn, hoá ra chỉ hơn một món"), l("Run it on a phone before drawing every state", "Chạy thử trên máy trước khi vẽ đủ các trạng thái"), l("Lock the logo and colours first. I did it late and recoloured 25 screens", "Chốt logo và màu gốc trước. Lần này mình làm muộn nên phải đổi màu lại cả 25 màn hình")] },
       ],
     },

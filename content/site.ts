@@ -55,6 +55,12 @@ export type Figure = {
   decision?: Decision;
 };
 
+/** A three-column table: a label, then two texts side by side. */
+export type Compare = { before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
+
+/** One group of a card sort. `true` marks a card that was hard to place. */
+export type CardGroup = { title: Text; cards: [text: Text, hard?: true][] };
+
 export type Section = {
   id: string;
   label: Text;
@@ -66,11 +72,13 @@ export type Section = {
   /** The biggest upgrades as close-ups. */
   highlights?: { before: Text; after: Text; items: Highlight[] };
   /** A before and after table. */
-  compare?: { before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
+  compare?: Compare;
   /** The changes at a glance: one line each, grouped by part of the product. `to` is the `id` of the figure that shows it. */
   upgrades?: { title?: Text; before: Text; after: Text; areas: { icon: IconName; title: Text; rows: { to: string; before: Text; after: Text }[] }[] };
   /** Short lists side by side, such as the areas of a menu. `moved` gives one the accent colour. */
   groups?: { title: Text; items: Text[]; moved?: boolean }[];
+  /** An internal card sort: the cards that fitted two groups, then every card by group. `compare` is then shown below it. */
+  sort?: { hard: Compare; cards: CardGroup[] };
   /** Colour chips with what each colour is for. */
   palettes?: { title: Text; colors: { hex: string; use: Text }[] }[];
   /** Steps of a user flow. `ask` marks a step where the app stops to ask. */

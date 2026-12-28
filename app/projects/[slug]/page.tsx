@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
 import { T } from "@/components/Lang";
 import { Shot } from "@/components/Shot";
-import { projects, type Decision, type Fact, type Figure, type Section } from "@/content/site";
+import { projects, type Compare, type Decision, type Fact, type Figure, type Section } from "@/content/site";
 import { en, l } from "@/content/text";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -115,6 +115,41 @@ const Upgrades = ({ title, before, after, areas }: NonNullable<Section["upgrades
   </div>
 );
 
+const CompareTable = ({ before, after, rows }: Compare) => (
+  <table className="compare">
+    <thead>
+      <tr><td /><th scope="col"><T text={before} /></th><th scope="col"><T text={after} /></th></tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr key={en(row.label)}><th scope="row"><T text={row.label} /></th><td><T text={row.before} /></td><td><T text={row.after} /></td></tr>
+      ))}
+    </tbody>
+  </table>
+);
+
+const CardSort = ({ hard, cards }: NonNullable<Section["sort"]>) => {
+  const total = cards.reduce((sum, g) => sum + g.cards.length, 0);
+  return (
+    <div className="sort">
+      <h3><T text={l("Cards that fitted two groups", "Những thẻ khó xếp")} /></h3>
+      <CompareTable {...hard} />
+      <details>
+        <summary><T text={l(`See all ${total} cards`, `Xem cả ${total} thẻ`)} /></summary>
+        <p><T text={l("Cards in bold gold were hard to place.", "Thẻ in đậm màu vàng là thẻ khó xếp.")} /></p>
+        <div className="sort-cards">
+          {cards.map((g) => (
+            <div key={en(g.title)}>
+              <h4><T text={g.title} /> <span>{g.cards.length}</span></h4>
+              <ul>{g.cards.map(([text, tricky]) => <li key={en(text)} data-hard={tricky}><T text={text} /></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    </div>
+  );
+};
+
 export default async function CaseStudy({ params }: Props) {
   const { slug } = await params;
   const index = studies.findIndex((x) => x.slug === slug);
@@ -143,18 +178,7 @@ export default async function CaseStudy({ params }: Props) {
             {s.highlights && <Highlights {...s.highlights} />}
             {s.upgrades && <Upgrades {...s.upgrades} />}
             <Figures list={s.figures?.filter((f) => f.early)} />
-            {s.compare && (
-              <table className="compare">
-                <thead>
-                  <tr><td /><th scope="col"><T text={s.compare.before} /></th><th scope="col"><T text={s.compare.after} /></th></tr>
-                </thead>
-                <tbody>
-                  {s.compare.rows.map((row) => (
-                    <tr key={en(row.label)}><th scope="row"><T text={row.label} /></th><td><T text={row.before} /></td><td><T text={row.after} /></td></tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+            {!s.sort && s.compare && <CompareTable {...s.compare} />}
             {s.groups && (
               <div className="groups">
                 {s.groups.map((g) => (
@@ -165,6 +189,9 @@ export default async function CaseStudy({ params }: Props) {
                 ))}
               </div>
             )}
+            {s.sort && <CardSort {...s.sort} />}
+            {s.sort && <h3><T text={l("What changed in the structure", "IA thay đổi ở đâu")} /></h3>}
+            {s.sort && s.compare && <CompareTable {...s.compare} />}
             {s.palettes?.map((g) => (
               <div className="palette" key={en(g.title)}>
                 <h3><T text={g.title} /></h3>

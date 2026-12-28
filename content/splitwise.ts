@@ -3,6 +3,7 @@
 // Screens of the current Splitwise come from Mobbin and belong to Splitwise, Inc. They are shown for commentary, with the Mobbin credit bar cropped off. Every section that shows one names Mobbin in its source line.
 
 import { splitwiseClips as clip, splitwiseShots as shot } from "./screens";
+import { splitwiseCards } from "./cards";
 import type { Project } from "./site";
 import { l } from "./text";
 
@@ -151,16 +152,31 @@ export const splitwise: Project = {
       label: l("Card sorting and structure", "Card sorting và IA"),
       title: l("You ask “why this person?” when paying, not in settings.", "Lúc sắp trả tiền mới thắc mắc “sao lại trả người này?”, chứ không phải lúc vào cài đặt."),
       body: [
-        l("Each of the 68 features became a card, sorted into eight groups. The four tabs stay, because nothing yet says they should change. Three things moved.", "Mỗi chức năng một thẻ, tổng cộng 68 thẻ, xếp thử thành tám nhóm. Bốn tab vẫn giữ nguyên, vì chưa có dữ liệu nào cho thấy cần đổi. Có ba chỗ được chuyển."),
+        l("Each of the 68 features became a card, sorted into eight groups inside the project. The four tabs stay, because nothing yet says they should change. Three things moved.", "Mỗi chức năng một thẻ, tổng cộng 68 thẻ, dự án tự xếp thành tám nhóm. Bốn tab vẫn giữ nguyên, vì chưa có dữ liệu nào cho thấy cần đổi. Có ba chỗ được chuyển."),
       ],
       groups: [
-        { title: l("Groups, 13 cards", "Nhóm, 13 thẻ"), items: [l("Why do I owe this, invite people", "Xem vì sao tôi nợ số này, mời người vào nhóm")] },
-        { title: l("Expenses, 20 cards", "Khoản chi, 20 thẻ"), items: [l("Add an expense, change the split", "Thêm khoản chi, đổi cách chia")] },
+        { title: l("Groups, 14 cards", "Nhóm, 14 thẻ"), items: [l("Why do I owe this, invite people, default split", "Xem vì sao tôi nợ số này, mời người vào nhóm, cách chia mặc định")] },
+        { title: l("Expenses, 20 cards", "Khoản chi, 20 thẻ"), items: [l("Add an expense, change the split, find an old one", "Thêm khoản chi, đổi cách chia, tìm khoản cũ")] },
         { title: l("Settling up, 8 cards", "Thanh toán, 8 thẻ"), moved: true, items: [l("Who to pay and why", "Xem phải trả ai và vì sao"), l("Simplify debts, moved from group settings", "Gộp nợ (trước đây ở cài đặt nhóm)")] },
-        { title: l("Summary, 6 cards", "Tổng kết, 6 thẻ"), moved: true, items: [l("Totals, charts and export, now together", "Tổng chi, biểu đồ, xuất dữ liệu, gom về một chỗ")] },
+        { title: l("Summary, 5 cards", "Tổng kết, 5 thẻ"), moved: true, items: [l("Totals, charts and export, now together", "Tổng chi, biểu đồ, xuất dữ liệu, gom về một chỗ")] },
         { title: l("Friends, 7 cards", "Bạn bè, 7 thẻ"), items: [l("Who owes me, remind a friend", "Xem ai đang nợ tôi, nhắc bạn trả tiền")] },
         { title: l("Activity, account and sign-in, 14 cards", "Hoạt động, tài khoản và truy cập, 14 thẻ"), items: [l("Three small groups", "Ba nhóm nhỏ còn lại")] },
       ],
+      sort: {
+        hard: {
+          before: l("Could go in", "Phân vân giữa"),
+          after: l("Where it went, and why", "Xếp vào đâu, vì sao"),
+          rows: [
+            { label: l("Combine debts, and its on/off switch", "Gộp nợ, và nút bật/tắt gộp nợ"), before: l("Group settings or Settling up", "Cài đặt nhóm hoặc Thanh toán"), after: l("Settling up. You only wonder about it when you see who to pay", "Thanh toán. Lúc thấy tên người nhận, bạn mới thắc mắc chuyện này") },
+            { label: l("See why I owe this", "Xem vì sao tôi nợ số này"), before: l("Settling up or Groups", "Thanh toán hoặc Nhóm"), after: l("Groups. The question comes from the balance at the top of the group", "Nhóm. Câu hỏi nảy ra ngay khi nhìn số dư ở đầu trang nhóm") },
+            { label: l("Find an old expense", "Tìm khoản chi cũ"), before: l("Summary or Expenses", "Tổng kết hoặc Khoản chi"), after: l("Expenses. You want to open one expense, not read totals", "Khoản chi. Bạn muốn mở lại một khoản, không phải xem tổng") },
+            { label: l("Default split", "Cách chia mặc định"), before: l("Expenses or Groups", "Khoản chi hoặc Nhóm"), after: l("Groups. You set it once for the whole group, in Group info", "Nhóm. Bạn đặt một lần cho cả nhóm, trong Group info") },
+            { label: l("Regular settle-up reminder", "Nhắc thanh toán định kỳ"), before: l("Settling up or Groups", "Thanh toán hoặc Nhóm"), after: l("Groups. It goes to everyone on a fixed day, so it is a group setting", "Nhóm. Lời nhắc gửi cả nhóm vào ngày cố định, nên là một cài đặt của nhóm") },
+            { label: l("Remind a friend to pay", "Nhắc bạn trả tiền"), before: l("Settling up or Friends", "Thanh toán hoặc Bạn bè"), after: l("Friends. You are thinking of a person, not of a payment of your own", "Bạn bè. Lúc này bạn nghĩ tới một người, không phải khoản mình cần trả") },
+          ],
+        },
+        cards: splitwiseCards,
+      },
       compare: {
         before: l("What I noticed", "Nhận ra điều gì"),
         after: l("What I changed", "Đổi gì trong thiết kế"),
@@ -170,7 +186,7 @@ export const splitwise: Project = {
           { label: l("Members and settings", "Thành viên và cài đặt"), before: l("Rarely used, yet they compete with the balance", "Ít dùng mà lại tranh chỗ với số dư"), after: l("One page, Group info", "Gộp vào trang Group info") },
         ],
       },
-      source: l("68 cards, expected groups and proposed sitemap. No participants have sorted the cards yet. The plan is a hybrid sort with 15 people, 36 cards each, so this structure is still a hypothesis.", "Bộ 68 thẻ, nhóm dự kiến và sitemap đề xuất. Chưa có người tham gia nào xếp thẻ. Kế hoạch là card sorting kiểu hybrid với 15 người, mỗi người 36 thẻ, nên IA này vẫn là giả thuyết."),
+      source: l("68 cards from the function list, sorted within the project. This is an internal sort, not a result with participants, and it has not been validated with users.", "Bộ 68 thẻ lấy từ function list, do dự án tự xếp. Đây là bản xếp nội bộ, không phải kết quả với người tham gia, và chưa kiểm chứng với người dùng."),
       child: true,
     },
     {
@@ -376,7 +392,7 @@ export const splitwise: Project = {
       ],
       groups: [
         { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of 65 flows, 11 issues", "Audit 65 flow, 11 vấn đề"), l("Review of seven apps", "So sánh bảy app"), l("45 Figma screens, 28 of them states and edge cases", "45 màn Figma, trong đó 28 trạng thái và edge case"), l("SwiftUI prototype", "Bản chạy thử bằng SwiftUI")] },
-        { title: l("Limits", "Còn hạn chế"), items: [l("No interviews, so the personas are assumptions", "Chưa phỏng vấn người dùng, nên persona mới là giả định"), l("Nobody outside the project has sorted the cards yet", "Card sorting mới có nhóm dự kiến, chưa có người tham gia xếp thẻ"), l("The audit used screenshots of an older version", "Audit dựa trên ảnh chụp của một bản cũ hơn")] },
+        { title: l("Limits", "Còn hạn chế"), items: [l("No interviews, so the personas are assumptions", "Chưa phỏng vấn người dùng, nên persona mới là giả định"), l("The card sort is internal, not validated with users", "Card sorting là bản xếp nội bộ, chưa kiểm chứng với người dùng"), l("The audit used screenshots of an older version", "Audit dựa trên ảnh chụp của một bản cũ hơn")] },
         { title: l("What I would do differently", "Nếu làm lại, mình sẽ"), items: [l("Test before polishing. I reworked the look five times while the main question stayed open", "Test trước rồi mới làm đẹp. Mình làm lại phần nhìn tới năm lần, trong khi câu hỏi chính vẫn chưa có lời đáp"), l("Check the numbers in a wireframe before its layout", "Kiểm tra con số trong wireframe trước, bố cục tính sau"), l("See every source before ranking. The last 12 flows added four issues", "Xem hết tư liệu rồi mới xếp ưu tiên. 12 flow cuối cùng cho thêm bốn vấn đề")] },
       ],
     },

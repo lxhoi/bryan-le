@@ -23,3 +23,4 @@
 - Mỗi quyết định thiết kế dùng khối `decision`: vấn đề, mình chọn, đã bỏ, đánh đổi. Mỗi ý một, hai câu.
 - Ảnh và khung đánh dấu nằm trong `content/screens.ts`. Khung (`marks`) và phần phóng to (`crop`) do trang vẽ lên, không sửa file ảnh.
 - Màu và cỡ chữ nằm trong `app/globals.css`. Màu chính là `#D7B67D`, nền trang là trắng.
+- Card sorting nằm trong `content/cards.ts`. Đây là bản xếp nội bộ của dự án: luôn ghi "chưa kiểm chứng với người dùng", không thêm số người tham gia hay tỉ lệ đồng thuận. Đổi nhóm của một thẻ thì sửa cả số thẻ trong `groups` của bài đó.
