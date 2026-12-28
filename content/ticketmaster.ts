@@ -28,7 +28,7 @@ export const ticketmaster: Project = {
       "Một đường thời gian chạy từ hôm nay tới trận đấu lúc 18:38 ngày 27/7. Hạn vé về lần lượt là 28/7, sau trận, rồi 25/7, trước trận, rồi 27/7, đúng ngày đấu. Đường này và câu chữ đổi theo từng trường hợp.",
     ),
   },
-  gif: `${pictures}/cover.gif`,
+  thumb: { src: `${pictures}/thumb.mp4`, poster: `${pictures}/thumb.webp` },
   ratio: 4 / 3,
   meta: [
     { icon: "person", label: l("Role", "Vai trò"), value: "UX designer" },

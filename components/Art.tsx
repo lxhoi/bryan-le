@@ -1,4 +1,5 @@
 import type { Art as ArtName } from "@/content/site";
+import { Thumb } from "./Thumb";
 
 const gold = "#D7B67D";
 const deep = "#22303A";
@@ -124,11 +125,13 @@ const drawings: Record<ArtName, { bg: string; draw: () => React.ReactNode }> = {
   },
 };
 
-export function Art({ name, image, gif, ratio, alt = "" }: { name: ArtName; image?: string; gif?: string; ratio: number; alt?: string }) {
+export function Art({ name, image, gif, thumb, ratio, alt = "" }: { name: ArtName; image?: string; gif?: string; thumb?: { src: string; poster: string }; ratio: number; alt?: string }) {
   const { bg, draw } = drawings[name];
   return (
-    <div className="art" style={{ aspectRatio: ratio, background: image ? undefined : bg }}>
-      {image ? (
+    <div className="art" style={{ aspectRatio: ratio, background: image || thumb ? undefined : bg }}>
+      {thumb ? (
+        <Thumb {...thumb} />
+      ) : image ? (
         <picture>
           {gif && <source srcSet={gif} media="(prefers-reduced-motion: no-preference)" />}
           {/* eslint-disable-next-line @next/next/no-img-element */}
