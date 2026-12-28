@@ -114,89 +114,12 @@ export const contacts: { label: Text; url: string }[] = [
   { label: "WhatsApp", url: `https://wa.me/${site.phone}` },
 ];
 
-const meta: Fact[] = [
-  { icon: "person", label: l("Role", "Vai trò"), value: l("Your role", "Vai trò của bạn") },
-  { icon: "hourglass", label: l("Timeline", "Thời gian"), value: l("Month to month, year", "Từ tháng đến tháng, năm") },
-  { icon: "people", label: l("Team", "Đội ngũ"), value: l("Who you worked with", "Bạn làm cùng ai") },
-  { icon: "layers", label: l("Scope", "Phạm vi"), value: l("What you owned", "Phần bạn phụ trách") },
-];
-
-// A case study outline shared by the placeholder projects.
-// Give each project its own `sections` array as you write it.
-const outline: Section[] = [
-  {
-    id: "overview",
-    label: l("Overview", "Tổng quan"),
-    title: l("Say what changed, in one sentence.", "Nói điều đã thay đổi, trong một câu."),
-    body: [
-      l("Start with the result, then who it was for. A reader who stops here should still know what you made and why it mattered.", "Bắt đầu bằng kết quả, rồi đến người được hưởng lợi. Người đọc dừng ở đây vẫn nên biết bạn đã làm gì và vì sao điều đó quan trọng."),
-    ],
-  },
-  {
-    id: "problem",
-    label: l("Problem", "Vấn đề"),
-    title: l("Show the problem before the solution.", "Cho thấy vấn đề trước khi nói giải pháp."),
-    body: [
-      l("Describe what people were trying to do and where it broke down. One real quote, recording or number does more than a paragraph of background.", "Mô tả người dùng đang cố làm gì và bị vướng ở đâu. Một câu trích dẫn, đoạn ghi hình hay con số thật có giá trị hơn cả đoạn văn bối cảnh."),
-    ],
-    figures: [{ art: "dots", caption: l("Evidence: a screenshot, a journey or a chart", "Bằng chứng: ảnh chụp màn hình, hành trình hoặc biểu đồ") }],
-  },
-  {
-    id: "exploration",
-    label: l("Exploration", "Khám phá"),
-    title: l("Include the ideas you dropped.", "Kể cả những ý tưởng đã bỏ."),
-    body: [
-      l("Show two or three directions side by side and explain what each one got right.", "Đặt hai hoặc ba hướng cạnh nhau và giải thích điểm hay của từng hướng."),
-    ],
-    figures: [{ art: "tiles", caption: l("Early directions", "Các hướng ban đầu") }],
-    child: true,
-  },
-  {
-    id: "decision",
-    label: l("Decision", "Quyết định"),
-    title: l("Explain the trade-off you chose.", "Giải thích sự đánh đổi bạn đã chọn."),
-    body: [
-      l("Name the constraint that settled it, such as time, technology or something you learned in testing.", "Nêu ràng buộc đã quyết định lựa chọn, như thời gian, công nghệ hoặc điều bạn học được khi thử nghiệm."),
-    ],
-    child: true,
-  },
-  {
-    id: "solution",
-    label: l("Solution", "Giải pháp"),
-    title: l("Let the final work take up space.", "Để sản phẩm cuối có không gian."),
-    body: [
-      l("Use large images or short videos, with one caption each. Point at the details you would want a colleague to notice.", "Dùng ảnh lớn hoặc video ngắn, mỗi cái một chú thích. Chỉ ra những chi tiết bạn muốn đồng nghiệp chú ý."),
-    ],
-    figures: [{ art: "steps", caption: l("The final design", "Thiết kế cuối cùng") }],
-  },
-  {
-    id: "reflection",
-    label: l("Reflection", "Nhìn lại"),
-    title: l("Close with what you would do next.", "Kết bằng việc bạn sẽ làm tiếp theo."),
-    body: [l("Share the outcome you can back up, and one thing you would do differently.", "Chia sẻ kết quả bạn có thể chứng minh, và một điều bạn sẽ làm khác đi.")],
-  },
-];
-
-const project = (
-  p: Pick<Project, "slug" | "title" | "status" | "art" | "ratio">,
-): Project => ({
-  ...p,
-  summary: l("One line on what this project is and who it helps.", "Một câu về dự án này là gì và giúp cho ai."),
-  meta,
-  sections: outline,
-});
-
 // Cards fill the two columns in turn: left, right, left, right.
 export const projects: Project[] = [
   peopledesk,
   splitwise,
   myfitnesspal,
   ticketmaster,
-  project({ slug: "project-four", title: l("Project Four", "Dự án bốn"), status: l("Shipped 2025", "Ra mắt 2025"), art: "waves", ratio: 16 / 9 }),
-  project({ slug: "project-five", title: l("Project Five", "Dự án năm"), status: l("Concept 2025", "Ý tưởng 2025"), art: "curve", ratio: 16 / 9 }),
-  project({ slug: "project-six", title: l("Project Six", "Dự án sáu"), status: l("Shipped 2024", "Ra mắt 2024"), art: "bars", ratio: 13 / 9 }),
-  project({ slug: "project-seven", title: l("Project Seven", "Dự án bảy"), status: l("Concept 2024", "Ý tưởng 2024"), art: "dots", ratio: 5 / 4 }),
-  project({ slug: "project-eight", title: l("Project Eight", "Dự án tám"), status: l("Shipped 2023", "Ra mắt 2023"), art: "steps", ratio: 16 / 9 }),
 ];
 
 export type Note = { text: Text; from: Text };
