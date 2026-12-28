@@ -28,7 +28,7 @@ export const splitwise: Project = {
       "Lần lượt từng phần của bản chạy thử: số dư $95 với mỗi khoản chi một bậc, bữa tối $48 đổi phần từng người khi bỏ Linh ra, cùng các khoản nợ dưới dạng ba hoặc sáu lần trả, và chiếc vali bị cắt làm bốn khép lại khi ghi khoản trả $95.",
     ),
   },
-  gif: `${pictures}/cover.gif`,
+  gif: `${pictures}/thumb.webp`,
   ratio: 4 / 3,
   meta: [
     { icon: "person", label: l("Role", "Vai trò"), value: "UX designer", note: l("Audit, competitor review, flows, screens", "Audit, nghiên cứu đối thủ, user flow, thiết kế màn hình") },
