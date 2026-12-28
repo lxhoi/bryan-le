@@ -2,14 +2,13 @@
 // It is an independent concept with no user testing, so nothing here may claim a measured result.
 // Screens of the current app are from Mobbin, with its credit bar cropped off. Every section that shows one names Mobbin in its source line. The Jul 25 deadline, today's date and the card are sample data.
 
+import { ticketmasterClips as clip, ticketmasterShots as shot } from "./screens";
 import type { Project } from "./site";
 import { l } from "./text";
 
 const pictures = "/work/ticketmaster";
-const app = 393 / 852;
-const old = 900 / 1950;
 const today = l("Ticketmaster today", "Ticketmaster hiện tại");
-const concept = l("Concept", "Concept");
+const concept = l("My redesign", "Bản mình thiết kế lại");
 
 export const ticketmaster: Project = {
   slug: "ticketmaster",
@@ -46,32 +45,56 @@ export const ticketmaster: Project = {
   ],
   sections: [
     {
+      id: "before-after",
+      label: l("Before and after", "Trước và sau"),
+      title: l("Before, a date. After, an answer: will it arrive in time?", "Trước: một ngày để tự đoán. Sau: câu trả lời vé có kịp không."),
+      body: [
+        l("With a resale ticket you pay now and the seller sends it later. These three changes put the risks in front of you before you pay.", "Mua vé bán lại nghĩa là bạn trả tiền ngay, còn vé thì người bán gửi sau. Ba thay đổi dưới đây đưa những rủi ro đó ra trước mắt bạn, trước khi trả tiền."),
+      ],
+      highlights: {
+        before: today,
+        after: concept,
+        items: [
+          {
+            to: "up-gate",
+            title: l("See whether the ticket arrives before the game", "Thấy ngay vé có về trước trận đấu không"),
+            before: { ...shot["ticket-before-app"], say: l("“Available by Jul 27”. The game is that evening. In time or not?", "“Available by Jul 27”. Trận đấu cũng tối hôm đó. Vậy có kịp không?") },
+            after: { ...shot.ticket, say: l("“May arrive after the game starts”, drawn on one line.", "“May arrive after the game starts”, vẽ rõ trên một đường.") },
+          },
+          {
+            to: "up-checkout",
+            title: l("Read the conditions next to the amount", "Đọc được điều kiện ngay cạnh số tiền"),
+            before: { ...shot["checkout-before"], say: l("Another date, Jul 28, and “the original provider’s app”. Which app?", "Lại một ngày khác, 28/7, và “app của nhà cung cấp gốc”. Là app nào?") },
+            after: { ...shot["checkout-after"], say: l("When it arrives, which app opens the gate, no refunds. In one place.", "Vé về khi nào, vào cổng bằng app gì, không hoàn tiền. Tất cả ở một chỗ.") },
+          },
+          {
+            to: "up-insurance",
+            title: l("Choose the extras, instead of refusing them", "Muốn thêm gì thì bật, không phải đi từ chối"),
+            before: { ...shot["insurance-before"], say: l("You must answer the insurance offer. The email box is already ticked.", "Bắt buộc trả lời phần bảo hiểm. Ô nhận email thì đánh dấu sẵn.") },
+            after: { ...shot.insured, say: l("Two switches, both off until you turn them on.", "Hai công tắc, đều tắt cho tới khi bạn bật.") },
+          },
+        ],
+      },
+      source: l("Screens of the current app are from Mobbin, viewed December 28, 2026. In the last picture, insurance has been turned on to show the change.", "Màn hình app hiện tại lấy từ Mobbin, xem ngày 28/12/2026. Ở ảnh cuối, bảo hiểm đã được bật để bạn thấy thay đổi."),
+    },
+    {
       id: "overview",
       label: l("Overview", "Tổng quan"),
       title: l("The game is on Jul 27. The ticket may arrive on Jul 28.", "Trận đấu ngày 27/7. Vé có thể về ngày 28/7."),
       body: [
-        l("Say you buy a $10 resale ticket for Angels vs Astros, 6:38 PM on July 27. You pay now, and the seller sends the ticket later. The ticket page says it will be available by July 27. At checkout, the same ticket says July 28.", "Giả sử bạn mua một tấm vé bán lại giá $10 cho trận Angels gặp Astros, 18:38 ngày 27/7. Bạn trả tiền ngay, còn vé thì người bán gửi sau. Ở trang vé, app ghi vé có chậm nhất ngày 27/7. Sang đến checkout, vẫn tấm vé đó, app lại ghi 28/7."),
-        l("If the second date is right, the ticket can arrive the day after the game, and the order says no refunds. Neither screen points this out. This concept follows one rule: anything that could make the ticket useless is shown before you pay.", "Nếu ngày thứ hai đúng thì vé có thể về sau khi trận đấu đã xong, mà đơn này lại ghi không hoàn tiền. Cả hai màn hình đều không nhắc gì tới chuyện đó. Vì vậy, concept này đi theo một nguyên tắc: điều gì có thể khiến tấm vé trở nên vô dụng thì phải cho người mua thấy trước khi trả tiền."),
+        l("You buy a $10 resale ticket for Angels vs Astros, 6:38 PM on July 27. The ticket page says it arrives by July 27. At checkout, the same ticket says July 28, the day after the game, with no refunds. Neither screen points it out.", "Bạn mua một tấm vé bán lại giá $10 cho trận Angels gặp Astros, 18:38 ngày 27/7. Trang vé ghi vé về chậm nhất 27/7. Sang checkout, vẫn tấm vé đó lại ghi 28/7, tức là sau trận một ngày, mà đơn thì không hoàn tiền. Cả hai màn hình đều không nhắc gì."),
+        l("So this concept follows one rule: anything that could make the ticket useless is shown before you pay.", "Vì vậy, concept này đi theo một nguyên tắc: điều gì có thể khiến tấm vé thành vô dụng thì phải cho người mua thấy trước khi trả tiền."),
       ],
-      figures: [
-        {
-          phones: true,
-          pair: [
-            { label: l("Ticket page: by Jul 27", "Trang vé: chậm nhất 27/7"), image: `${pictures}/ticket-before-app.webp`, ratio: old, alt: l("Ticketmaster’s ticket page for Sec V512: Tickets Available by Mon, Jul 27, 2026, subtotal $10.00.", "Trang vé của Ticketmaster cho ghế V512: Tickets Available by Mon, Jul 27, 2026, tạm tính $10.00.") },
-            { label: l("Checkout: by Jul 28", "Checkout: chậm nhất 28/7"), image: `${pictures}/checkout-before.webp`, ratio: old, alt: l("Ticketmaster’s checkout for the same seat: Tickets Available by Tue Jul 28, 2026, on the original ticket provider’s mobile app.", "Checkout của Ticketmaster cho cùng ghế: Tickets Available by Tue Jul 28, 2026, nhận trên app của nhà cung cấp vé gốc.") },
-          ],
-          caption: l("Same game, same seat, two dates. Why they differ is unknown; a time zone could be the cause.", "Cùng trận, cùng ghế, nhưng có hai ngày khác nhau. Mình chưa biết vì sao, cũng có thể là do múi giờ."),
-        },
-      ],
-      source: l("Ticketmaster iOS, screens on Mobbin, viewed December 28, 2026.", "Ticketmaster iOS, xem màn hình trên Mobbin ngày 28/12/2026."),
+      facts: true,
+      source: l("Ticketmaster iOS, screens on Mobbin. Why the two dates differ is unknown; a time zone could be the cause.", "Ticketmaster iOS, xem trên Mobbin. Mình chưa biết vì sao hai ngày khác nhau, cũng có thể là do múi giờ."),
     },
     {
       id: "problem",
       label: l("Context and problem", "Bối cảnh và vấn đề"),
-      title: l("Three questions decide whether the ticket works. The answers are in three places.", "Ba câu hỏi quyết định tấm vé có dùng được không, nhưng câu trả lời nằm ở ba chỗ."),
+      title: l("Three questions decide whether the ticket works.", "Ba câu hỏi quyết định tấm vé có dùng được không."),
       body: [
-        l("At first this looked like a story about fees: the price seemed to go from $10 to $19.75. Checking the teams and the seats showed those were two different orders inside one flow. In this order the price stays at $10 from start to finish, so the fee story was dropped.", "Ban đầu, đây trông như một câu chuyện về phí, vì giá có vẻ nhảy từ $10 lên $19.75. Tuy nhiên, khi đối chiếu lại tên đội và số ghế thì đó là hai đơn hàng khác nhau nằm chung một flow. Ở đơn này, giá vẫn là $10 từ đầu đến cuối. Vì vậy, hướng về phí bị bỏ hẳn."),
-        l("What remained was time, and the conditions around it. The buyer has to put them together alone. Meanwhile a $7 insurance offer takes 211 words in the middle of checkout, and you can’t pay until you answer it.", "Vấn đề còn lại là thời gian, cùng những điều kiện đi kèm. Người mua phải tự ghép các mẩu thông tin này với nhau. Trong khi đó, phần mời mua bảo hiểm $7 dài tới 211 từ, nằm ngay giữa checkout, và bạn phải chọn có hoặc không thì mới trả tiền được."),
+        l("The app does have the answers, but in three places, and the buyer has to put them together. Meanwhile a $7 insurance offer takes 211 words in the middle of checkout.", "App có câu trả lời, nhưng rải ở ba chỗ và người mua phải tự ghép lại. Trong khi đó, lời mời mua bảo hiểm $7 dài tới 211 từ lại nằm ngay giữa checkout."),
+        l("I nearly told a different story. The price seemed to jump from $10 to $19.75, so I started with fees. Then I checked the teams and seats: those were two separate orders. In this one the price never changes, so I dropped that direction.", "Suýt nữa mình kể một câu chuyện khác. Ban đầu giá trông như nhảy từ $10 lên $19.75, nên mình đi theo hướng phí ẩn. Đến khi đối chiếu tên đội và số ghế thì hóa ra đó là hai đơn khác nhau. Ở đơn này giá không hề đổi, nên mình bỏ hẳn hướng đó."),
       ],
       compare: {
         before: today,
@@ -87,113 +110,162 @@ export const ticketmaster: Project = {
     {
       id: "research",
       label: l("Research", "Khám phá"),
-      title: l("Other apps already answer parts of this.", "Các app khác đã trả lời được phần nào?"),
+      title: l("How do other apps talk about something that arrives later?", "Các app khác nói về thứ “trả tiền trước, nhận sau” như thế nào?"),
       body: [
-        l("Three ideas came from products that sell something you receive later. None of the screens reviewed drew the delivery date against the start of the event, so that part had to be designed.", "Có ba ý học được từ những sản phẩm bán thứ mà người mua nhận sau. Tuy nhiên, trong các màn hình đã xem, chưa có app nào đặt hạn giao vé cạnh giờ sự kiện, nên phần đó phải tự thiết kế."),
+        l("Each app answered a part. None of the screens I saw put the delivery date next to the start of the event, so that part I had to design.", "Mỗi app trả lời được một phần. Nhưng trong những màn hình mình xem, chưa app nào đặt hạn giao vé cạnh giờ sự kiện, nên phần đó mình phải tự thiết kế."),
       ],
       compare: {
         before: l("What I learned", "Học được gì"),
-        after: l("What it changed", "Áp dụng vào thiết kế"),
+        after: l("What I changed", "Đổi gì trong thiết kế"),
         rows: [
-          { label: "SeatGeek, StubHub", before: l("Ticket conditions sit right above the button", "Điều kiện của vé nằm ngay trên nút bấm"), after: l("Three conditions on the ticket page, and right under the amount in checkout", "Ba điều kiện hiện ở trang vé, và ngay dưới số tiền ở checkout") },
-          { label: "Agoda", before: l("A policy can be drawn as a timeline", "Chính sách có thể vẽ thành một đường thời gian"), after: l("The Gate line", "Gate line, đường thời gian tới giờ vào cổng") },
+          { label: "SeatGeek, StubHub", before: l("Ticket conditions sit right above the button", "Điều kiện của vé nằm ngay trên nút bấm"), after: l("Three conditions on the ticket page, and again under the amount in checkout", "Ba điều kiện hiện ở trang vé, và ngay dưới số tiền ở checkout") },
+          { label: "Agoda", before: l("A policy can be drawn as a timeline", "Chính sách có thể vẽ thành một đường thời gian"), after: l("The Gate line, from today to the gate", "Gate line, đường thời gian từ hôm nay tới giờ vào cổng") },
           { label: l("SeatGeek, after paying", "SeatGeek, sau khi trả tiền"), before: l("It says the seller has not confirmed yet", "App nói rõ đang chờ người bán"), after: l("“The ticket isn’t here yet”, with a deadline", "“The ticket isn’t here yet”, kèm hạn cụ thể") },
         ],
       },
       source: l("SeatGeek, StubHub and Agoda, reviewed from screenshots on Mobbin.", "SeatGeek, StubHub và Agoda, xem qua ảnh chụp trên Mobbin."),
     },
     {
-      id: "gate",
-      label: l("The Gate line", "Gate line"),
-      title: l("Decision 1: draw the deadline next to the game.", "Quyết định 1: đặt hạn vé ngay cạnh giờ đấu."),
+      id: "direction",
+      label: l("Direction", "Định hướng"),
+      title: l("The receipt was shorter. The deadline got lost in it.", "Dạng hoá đơn gọn hơn, nhưng hạn vé lại chìm mất."),
       body: [
-        l("Ticketmaster does show the date, twice. A date on its own still leaves the comparing to you. The Gate line does it: a line to scale from today to the start of the game, with everything after the start in stripes.", "Thật ra Ticketmaster có ghi ngày, thậm chí ghi hai lần. Nhưng một ngày đứng riêng thì người mua vẫn phải tự so sánh. Gate line làm việc đó thay bạn: một đường vẽ đúng tỷ lệ từ hôm nay tới giờ đấu, phần nào nằm sau giờ đấu thì có sọc."),
-        l("If the seller promises the day of the game but gives no time, the app says the ticket may arrive after the game starts. If the deadline is after the game, the ticket can’t be bought at all, and the button leads to other seats. The price is real: some orders are lost, and the line takes up height on a small screen.", "Nếu người bán hẹn đúng ngày đấu mà không ghi giờ, app báo rằng vé có thể về sau khi trận bắt đầu. Còn nếu hạn nằm sau trận thì app không bán tấm vé đó nữa, nút bấm sẽ dẫn sang ghế khác. Đổi lại, sàn mất một số đơn hàng, và đường này cũng tốn thêm chiều cao trên màn hình nhỏ."),
+        l("I tried checkout two ways. As a receipt, everything fits in tidy rows, and the one thing that matters most becomes one row among ten. So I chose the other: draw the deadline, and let the rest stay quiet.", "Mình thử checkout theo hai cách. Dạng hoá đơn thì mọi thứ gọn trong từng dòng, nhưng điều quan trọng nhất lại thành một dòng lẫn giữa mười dòng khác. Vì vậy mình chọn cách còn lại: vẽ hẳn hạn vé ra, những phần khác lùi về sau."),
       ],
       figures: [
         {
           phones: true,
           pair: [
-            { label: l("Same day, no time given", "Đúng ngày đấu, không ghi giờ"), image: `${pictures}/ticket.webp`, ratio: app, alt: l("Ticket page with the stadium, a black line up to the game with an amber stripe past it, and the words May arrive after the game starts. The button is Continue.", "Trang vé có hình sân, đường màu đen chạy tới giờ đấu, sọc cam sau giờ đấu và dòng May arrive after the game starts. Nút là Continue.") },
-            { label: l("After the game: not sold", "Sau trận: không bán"), image: `${pictures}/ticket-late.webp`, ratio: app, alt: l("Ticket page titled This ticket can miss the game, with a black line and long red stripes after the game. The only button is See other seats in V512.", "Trang vé có tiêu đề This ticket can miss the game, đường màu đen và phần sọc đỏ dài sau giờ đấu. Chỉ có nút See other seats in V512.") },
+            { ...shot["look-a"], label: l("Dropped: a receipt", "Đã bỏ: dạng hoá đơn") },
+            { ...shot["checkout-after"], label: l("Chosen: the Gate line", "Đã chọn: Gate line") },
+          ],
+          caption: l("The same order in both. Look for the arrival date.", "Cùng một đơn hàng. Bạn thử tìm hạn vé ở mỗi bên xem."),
+        },
+      ],
+    },
+    {
+      id: "solution",
+      label: l("Design solution", "Giải pháp thiết kế"),
+      title: l("Three moments: looking, paying, waiting.", "Ba thời điểm: xem vé, trả tiền và chờ vé."),
+      body: [
+        l("Each has one decision. In the pairs, the dashed box marks the problem and the gold box marks the answer.", "Mỗi thời điểm có một quyết định. Trong mỗi cặp ảnh, khung nét đứt là chỗ có vấn đề, khung vàng là câu trả lời ở bản mới."),
+      ],
+    },
+    {
+      id: "gate",
+      label: l("Looking at the ticket", "Xem vé"),
+      title: l("Decision 1: draw the deadline next to the game.", "Quyết định 1: đặt hạn vé ngay cạnh giờ đấu."),
+      body: [
+        l("I call it the Gate line: a line to scale from today to the start of the game. Anything after the start is striped.", "Mình gọi đây là Gate line: một đường vẽ đúng tỷ lệ từ hôm nay tới giờ đấu. Phần nào nằm sau giờ đấu thì có sọc."),
+      ],
+      figures: [
+        {
+          id: "up-gate", phones: true,
+          pair: [
+            { ...shot["ticket-before-app"], label: today, tone: "old", say: l("A date on its own. You do the comparing.", "Một ngày đứng riêng, bạn phải tự so sánh.") },
+            { ...shot.ticket, label: concept, tone: "new", say: l("The date against the game, in words and on a line.", "Hạn vé đặt cạnh giờ đấu, bằng cả chữ và hình.") },
+          ],
+          decision: {
+            problem: l("Ticketmaster shows the date twice, but never says what it means for the game.", "Ticketmaster ghi ngày tới hai lần, nhưng không nói ngày đó có kịp trận đấu không."),
+            choice: l("Compare for the buyer. If the deadline is after the game, the ticket isn’t sold and the button leads to other seats.", "So sánh thay người mua. Nếu hạn nằm sau trận thì app không bán vé đó nữa, nút bấm dẫn sang ghế khác."),
+            dropped: l("A receipt with the date as one row.", "Dạng hoá đơn, hạn vé chỉ là một dòng."),
+            cost: l("Some orders are lost, and the line takes height on a small screen.", "Sàn mất một số đơn, và đường này tốn chiều cao trên màn hình nhỏ."),
+          },
+        },
+        {
+          phones: true,
+          pair: [
+            { ...shot["checkout-after"], label: l("Same day: a warning, still sold", "Đúng ngày đấu: cảnh báo, vẫn bán") },
+            { ...shot["ticket-late"], label: l("After the game: not sold", "Sau trận: không bán") },
           ],
           caption: l("Words always say what the colour says, so nobody has to read the line by colour alone.", "Màu nói gì thì chữ cũng nói lại điều đó, nên không ai phải đoán nghĩa chỉ bằng màu."),
         },
-        {
-          phones: true,
-          pair: [
-            { label: l("Dropped: a receipt", "Đã bỏ: dạng hoá đơn"), image: `${pictures}/look-a.webp`, ratio: app, alt: l("Checkout as a receipt: a large $10.00 and rows for seat, arrival, entry app, refunds, card and total.", "Checkout dạng hoá đơn: số $10.00 lớn, bên dưới là các dòng ghế, hạn vé, app vào cổng, hoàn tiền, thẻ và tổng tiền.") },
-            { label: l("Chosen: the Gate line", "Đã chọn: Gate line"), image: `${pictures}/checkout-after.webp`, ratio: app, alt: l("Checkout with $10.00 at the top, the card and seat, then the Gate line, entry app and refunds.", "Checkout có $10.00 ở trên cùng, thẻ và ghế, rồi tới Gate line, app vào cổng và hoàn tiền.") },
-          ],
-          caption: l("The receipt is shorter, but the deadline becomes one row among ten.", "Dạng hoá đơn gọn hơn, tuy nhiên hạn vé chỉ còn là một dòng lẫn giữa nhiều dòng khác."),
-        },
       ],
-      source: l("Audit issue UX-01. The July 25 and July 28 versions are switched by hand in the prototype.", "Vấn đề UX-01 trong audit. Các trường hợp 25/7 và 28/7 được đổi bằng tay trong bản chạy thử."),
+      source: l("Audit issue UX-01. Ticketmaster screen from Mobbin. The versions for each date are switched by hand in the prototype.", "Vấn đề UX-01 trong audit. Màn Ticketmaster lấy từ Mobbin. Các trường hợp ngày khác nhau được đổi bằng tay trong bản chạy thử."),
+      child: true,
     },
     {
       id: "checkout",
-      label: l("Checkout", "Checkout"),
-      title: l("Decision 2: conditions first, insurance later.", "Quyết định 2: đưa điều kiện lên trước, lùi bảo hiểm lại sau."),
+      label: l("Paying", "Trả tiền"),
+      title: l("Decision 2: conditions first, insurance later.", "Quyết định 2: điều kiện lên trước, bảo hiểm lùi lại sau."),
       body: [
-        l("The longest thing in the current checkout is a $7 insurance offer for a $10 ticket. Here the amount comes first, and right under it are the answers to three questions: when it arrives, which app opens the gate, and that there are no refunds.", "Ở checkout hiện tại, phần dài nhất lại là lời mời mua bảo hiểm $7 cho tấm vé $10. Ở bản mới, số tiền đứng đầu, và ngay bên dưới là câu trả lời cho ba câu hỏi: vé về khi nào, vào cổng bằng app nào, và đơn này không được hoàn tiền."),
-        l("Insurance becomes a switch that starts off, in 19 words, with the details one tap away. Turn it on and the total goes to $17.00, in two charges. In the current screens the total stays at $10.00, because the insurer charges the card separately.", "Bảo hiểm trở thành một công tắc tắt sẵn, chỉ còn 19 từ, muốn đọc kỹ thì chạm thêm một lần. Khi bật lên, tổng tiền thành $17.00 và app ghi rõ là hai lần trừ tiền, vì công ty bảo hiểm trừ thẻ riêng."),
-        l("The trade-off is with the business. All six travel apps reviewed make you choose, so a switch that starts off will probably sell less insurance. How much less has not been measured.", "Đánh đổi ở đây nằm về phía business. Cả sáu app du lịch đã xem đều bắt người dùng phải chọn có hoặc không, nên để tắt sẵn nhiều khả năng sẽ bán được ít bảo hiểm hơn. Ít hơn bao nhiêu thì chưa đo được."),
+        l("The longest thing in the current checkout is an offer for $7 of insurance on a $10 ticket. Now the amount comes first, and right under it what you are agreeing to.", "Ở checkout hiện tại, phần dài nhất lại là lời mời mua bảo hiểm $7 cho tấm vé $10. Ở bản mới, số tiền đứng đầu, ngay bên dưới là những gì bạn đang đồng ý."),
       ],
       figures: [
         {
-          early: true, phones: true,
-          video: `${pictures}/checkout.mp4`, image: `${pictures}/ticket.webp`, ratio: app,
-          alt: l("From the ticket page to checkout. Insurance is turned on and the total becomes $17.00, then off again. The terms are ticked, $10.00 is paid, and the order says the ticket isn’t here yet.", "Đi từ trang vé sang checkout. Bật bảo hiểm thì tổng thành $17.00, rồi tắt đi. Đánh dấu đồng ý điều khoản, trả $10.00, và đơn hàng báo vé chưa về."),
-          caption: l("From the ticket to the order. Recorded from the prototype, no real payment.", "Từ trang vé tới đơn hàng. Quay từ bản chạy thử, không có thanh toán thật."),
+          id: "up-checkout", phones: true,
+          pair: [
+            { ...shot["checkout-before"], label: today, tone: "old", say: l("A paragraph on delivery. “No refunds” is far below.", "Một đoạn văn về giao vé. “No refunds” nằm tít bên dưới.") },
+            { ...shot["checkout-after"], label: concept, tone: "new", say: l("Arrival, entry app and refunds, right under the amount.", "Hạn vé, app vào cổng và hoàn tiền, ngay dưới số tiền.") },
+          ],
         },
         {
-          phones: true,
+          id: "up-insurance", phones: true,
           pair: [
-            { tone: "old", label: today, say: l("You must answer the insurance offer, and marketing emails are already ticked.", "Bắt buộc trả lời phần bảo hiểm, còn ô nhận email quảng cáo thì đánh dấu sẵn."), image: `${pictures}/insurance-before.webp`, ratio: old, alt: l("Insurance text, Added by 60,766 fans in the last 3 days, a Highly recommended yes option and a no option, then a ticked box for commercial emails.", "Đoạn chữ về bảo hiểm, dòng Added by 60,766 fans in the last 3 days, lựa chọn có gắn nhãn Highly recommended, lựa chọn không, rồi ô nhận email quảng cáo đã đánh dấu.") },
-            { tone: "new", label: concept, say: l("Both are off until you turn them on, and the total follows.", "Cả hai đều tắt cho tới khi bạn bật, và tổng tiền thay đổi theo."), image: `${pictures}/insured.webp`, ratio: app, alt: l("Ticket insurance is on and team emails are off. The bill lists $5.00, $5.00 and $7.00 charged by Allianz, total $17.00.", "Bảo hiểm đang bật, email của đội đang tắt. Bảng tiền ghi $5.00, $5.00 và $7.00 do Allianz trừ, tổng $17.00.") },
+            { ...shot["insurance-before"], label: today, tone: "old", say: l("An answer is required, and emails are ticked for you.", "Bắt buộc phải trả lời, còn email thì tự đánh dấu sẵn.") },
+            { ...shot.insured, label: concept, tone: "new", say: l("Off until you turn them on, and the total follows.", "Tắt cho tới khi bạn bật, và tổng tiền đổi theo.") },
           ],
-          caption: l("The insurance step, before and after.", "Phần bảo hiểm, trước và sau."),
+          decision: {
+            problem: l("You can’t pay before answering an insurance offer of 211 words.", "Phải trả lời lời mời bảo hiểm dài 211 từ thì mới trả tiền được."),
+            choice: l("A switch that starts off, in 19 words. Turn it on and the total becomes $17.00, in two charges.", "Một công tắc tắt sẵn, chỉ 19 từ. Bật lên thì tổng thành $17.00, ghi rõ là hai lần trừ tiền."),
+            dropped: l("Making people choose yes or no, as all six travel apps I reviewed do.", "Bắt chọn có hoặc không, như cả sáu app du lịch mình đã xem."),
+            cost: l("The business will probably sell less insurance. How much less is not measured.", "Nhiều khả năng sẽ bán được ít bảo hiểm hơn. Ít hơn bao nhiêu thì chưa đo được."),
+          },
+        },
+        {
+          ...clip.checkout, phones: true,
+          caption: l("From the ticket to the order. Recorded from the prototype, no real payment.", "Từ trang vé tới đơn hàng. Quay từ bản chạy thử, không có thanh toán thật."),
         },
       ],
       compare: {
         before: today,
         after: concept,
         rows: [
-          { label: l("“No refunds” appears in", "“No refunds” nằm ở"), before: l("The sixth block of checkout", "Khối thứ sáu của checkout"), after: l("The second block, above the pay button, and the ticket page", "Khối thứ hai, ngay trên nút trả tiền, và cả trang vé") },
+          { label: l("“No refunds” appears in", "“No refunds” nằm ở"), before: l("The sixth block of checkout", "Khối thứ sáu của checkout"), after: l("The second block, and the ticket page", "Khối thứ hai, và cả trang vé") },
           { label: l("Choices required to pay", "Lựa chọn bắt buộc để trả tiền"), before: "3", after: "2" },
           { label: l("Boxes ticked for you", "Ô đánh dấu sẵn"), before: "1", after: "0" },
           { label: l("Words about insurance", "Số từ về bảo hiểm"), before: "211", after: l("19, or 61 with details open", "19, hoặc 61 khi mở chi tiết") },
         ],
       },
-      source: l("Audit issues UX-02 to UX-06. Ticketmaster screen from Mobbin. These are counts from the screens, not results from users.", "Vấn đề UX-02 đến UX-06 trong audit. Màn Ticketmaster lấy từ Mobbin. Đây là số đếm trên màn hình, không phải kết quả với người dùng."),
+      source: l("Audit issues UX-02 to UX-06. Ticketmaster screens from Mobbin. These are counts from the screens, not results from users.", "Vấn đề UX-02 đến UX-06 trong audit. Màn Ticketmaster lấy từ Mobbin. Đây là số đếm trên màn hình, không phải kết quả với người dùng."),
+      child: true,
     },
     {
       id: "waiting",
-      label: l("After paying", "Sau khi trả tiền"),
-      title: l("Decision 3: paid does not mean you have the ticket.", "Quyết định 3: trả tiền xong chưa có nghĩa là đã có vé."),
+      label: l("Waiting for the ticket", "Chờ vé"),
+      title: l("Decision 3: paid doesn’t mean you have the ticket.", "Quyết định 3: trả tiền xong chưa có nghĩa là đã có vé."),
       body: [
-        l("An early wireframe ended with “You’re going to Angels vs Astros!”. It felt good, and it could be untrue, because the ticket was still with the seller. Now the screen says “You’ve paid. The ticket isn’t here yet.” and shows who has to do what, and by when.", "Wireframe đầu tiên kết thúc bằng câu “You’re going to Angels vs Astros!”. Đọc thì vui, nhưng chưa chắc đúng, vì lúc đó vé vẫn đang ở chỗ người bán. Vì vậy, màn hình mới ghi “You’ve paid. The ticket isn’t here yet.”, rồi cho biết ai cần làm gì và hạn tới khi nào."),
-        l("The cost is the small celebration after buying. There is also a screen for a seller who misses the deadline. It is the weakest one: it only opens support, because Ticketmaster’s compensation policy for this case was not verified.", "Đổi lại, người mua mất đi khoảnh khắc ăn mừng nho nhỏ. Ngoài ra còn một màn hình cho trường hợp người bán trễ hạn. Đây là màn hình yếu nhất, vì mới chỉ dẫn tới phần hỗ trợ: chính sách bồi hoàn của Ticketmaster trong trường hợp này chưa được kiểm chứng."),
+        l("My first wireframe ended with “You’re going to Angels vs Astros!”. Nice to read, and possibly untrue: the ticket was still with the seller.", "Wireframe đầu tiên của mình kết thúc bằng câu “You’re going to Angels vs Astros!”. Đọc thì vui, nhưng chưa chắc đúng, vì lúc đó vé vẫn đang ở chỗ người bán."),
       ],
       figures: [
         {
           phones: true,
           pair: [
-            { label: l("Waiting for the seller", "Đang chờ người bán"), image: `${pictures}/waiting.webp`, ratio: app, alt: l("You’ve paid. The ticket isn’t here yet. A picture of a ticket beside a phone that is still empty, four steps with the second one active, and the seller’s date, July 27.", "You’ve paid. The ticket isn’t here yet. Hình tấm vé cạnh chiếc điện thoại còn trống, bốn bước đang ở bước hai, và hạn của người bán là 27/7.") },
-            { label: l("The seller missed the deadline", "Người bán trễ hạn"), image: `${pictures}/missed.webp`, ratio: app, alt: l("The seller missed the deadline. Nothing arrived by July 27. The button is Get help with this order.", "The seller missed the deadline. Tới hết 27/7 vẫn chưa có vé. Nút là Get help with this order.") },
+            { ...shot.waiting, label: l("Waiting for the seller", "Đang chờ người bán") },
+            { ...shot.missed, label: l("The seller missed the deadline", "Người bán trễ hạn") },
           ],
-          caption: l("The same steps in both cases, and the ticket is still outside the phone, so it is clear where the order stopped.", "Cả hai trường hợp đều dùng chung các bước, và tấm vé vẫn nằm ngoài điện thoại, nên nhìn là biết đơn đang dừng ở đâu."),
+          caption: l("The same four steps in both cases, so it is clear where the order stopped.", "Cả hai trường hợp dùng chung bốn bước, nên nhìn là biết đơn đang dừng ở đâu."),
+          decision: {
+            problem: l("After paying, people may think everything is done.", "Trả tiền xong, người mua dễ nghĩ là đã xong hết."),
+            choice: l("“You’ve paid. The ticket isn’t here yet.” Then who does what, and by when.", "“You’ve paid. The ticket isn’t here yet.” Sau đó là ai cần làm gì, hạn tới khi nào."),
+            dropped: l("The congratulations screen.", "Màn hình chúc mừng."),
+            cost: l("The small celebration is gone. And the late-seller screen only leads to support, because I couldn’t verify the compensation policy.", "Mất đi khoảnh khắc ăn mừng. Màn trễ hạn cũng mới chỉ dẫn tới hỗ trợ, vì mình chưa kiểm chứng được chính sách bồi hoàn."),
+          },
         },
       ],
+      child: true,
     },
     {
       id: "reflection",
       label: l("Results and lessons", "Kết quả và bài học"),
-      title: l("The prototype works. Whether people read the line correctly is still open.", "Bản chạy thử đã xong, nhưng người mua có đọc đúng đường này không thì chưa biết."),
+      title: l("The prototype works. Do buyers read the line correctly? Not known yet.", "Bản chạy thử đã xong. Người mua có đọc đúng không thì chưa biết."),
       body: [
-        l("What exists: a prototype with 23 screen states, a design system for them, and the full four-week documentation. What does not: any test with buyers. It is also unknown how many resale tickets have a deadline after the event.", "Hiện đã có bản chạy thử với 23 trạng thái màn hình, design system đi kèm và tài liệu của cả bốn tuần. Còn thiếu là phần test với người mua thật. Mình cũng chưa biết có bao nhiêu vé bán lại có hạn nằm sau giờ sự kiện."),
-        l("The next step is to give both versions to five people who have bought resale tickets, then ask three questions: when is the latest it can arrive, which app opens the gate, and can you get a refund. The proposed target is four out of five getting all three right.", "Bước tiếp theo là cho năm người từng mua vé bán lại dùng cả hai bản, rồi hỏi ba câu: vé về chậm nhất khi nào, mở app nào ở cổng, và có được hoàn tiền không. Mục tiêu đề xuất là bốn trên năm người trả lời đúng cả ba."),
-        l("Two lessons stay with this project. Check that two screens belong to the same order before comparing their numbers. And read the resale policy before drawing the late-seller screen, not after.", "Dự án này để lại hai bài học. Một là phải chắc hai màn hình thuộc cùng một đơn hàng rồi mới so số. Hai là nên đọc kỹ chính sách bán lại trước khi vẽ màn hình người bán trễ hạn, chứ đừng để đến sau."),
+        l("Next, I would show both versions to five people who have bought resale tickets and ask: when is the latest it can arrive, which app opens the gate, can you get a refund? The proposed target is four out of five getting all three right.", "Bước tiếp theo, mình muốn đưa cả hai bản cho năm người từng mua vé bán lại rồi hỏi ba câu: vé về chậm nhất khi nào, mở app nào ở cổng, có được hoàn tiền không. Mục tiêu đề xuất là bốn trên năm người trả lời đúng cả ba."),
+      ],
+      groups: [
+        { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of six flows", "Audit sáu flow"), l("Prototype with 23 screen states", "Bản chạy thử với 23 trạng thái màn hình"), l("A design system for them", "Design system đi kèm")] },
+        { title: l("Limits", "Còn hạn chế"), items: [l("No test with buyers", "Chưa test với người mua thật"), l("Unknown how many resale tickets have a deadline after the event", "Chưa biết có bao nhiêu vé bán lại có hạn nằm sau sự kiện"), l("The compensation policy is not verified", "Chưa kiểm chứng được chính sách bồi hoàn")] },
+        { title: l("Lessons", "Bài học rút ra"), items: [l("Check that two screens belong to the same order before comparing their numbers", "Phải chắc hai màn hình thuộc cùng một đơn rồi mới so số"), l("Read the resale policy before drawing the late-seller screen, not after", "Đọc kỹ chính sách bán lại trước khi vẽ màn hình người bán trễ hạn")] },
       ],
       source: l("The Ticketmaster name and logo, and the other apps, belong to their owners. Screens of the current app are from Mobbin, used for comment.", "Tên, logo Ticketmaster và các app khác thuộc về chủ sở hữu tương ứng. Ảnh app hiện tại lấy từ Mobbin, dùng để bình luận."),
     },

@@ -165,11 +165,15 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .icon { flex: none; color: var(--primary-text); }
 .study section { padding-top: 88px; scroll-margin-top: 0; }
 .study-label { color: var(--ink-3); }
+/* Parts of a section sit closer and speak softer than the section itself. */
+.study section[data-child] { padding-top: 64px; }
+.study [data-child] h2 { font-size: 24.2px; }
 .study h2 { margin: 6px 0 12px; font-size: 30.8px; line-height: 1.25; }
 .study section > p:not(.study-label, .study-source) { font-size: 17.6px; line-height: 1.65; color: var(--ink-2); margin-bottom: 12px; }
 .study figure { margin-top: 24px; }
 .study figcaption { margin-top: 8px; color: var(--ink-3); }
 .shot, .clip { position: relative; overflow: hidden; }
+.shot-in { position: absolute; }
 .shot img, .clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .clip-toggle {
   position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center;
@@ -196,21 +200,48 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
 .pair-say { padding: 14px 16px; background: var(--tone, transparent); line-height: 1.45; }
 .pair > :not([data-tone]) > .pair-say { padding: 0 0 10px; color: var(--ink-2); }
 .pair-say .pair-label { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; font-weight: 560; }
+.mark { position: absolute; border: 2.5px solid var(--mark); border-radius: 6px; box-shadow: 0 0 0 1.5px var(--paper); }
+[data-tone="old"] { --mark: var(--ink-2); }
+[data-tone="new"] { --mark: #b8832a; }
+[data-tone="old"] .mark { border-style: dashed; }
 [data-tone="old"] .icon { color: var(--ink-3); }
 [data-tone] > .pair-say + .shot { border: 2px solid var(--tone); }
 .pair-say p:last-child { font-size: 17.6px; }
-.upgrades { margin-top: 24px; display: grid; gap: 28px; }
+.upgrades { margin-top: 64px; display: grid; gap: 28px; }
 .upgrades-head { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: -20px; color: var(--ink-3); }
 .upgrades-head span + span { padding-left: 14px; }
-.upgrades h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 18.7px; }
+.upgrades > .upgrades-title { display: block; margin: 0; font-size: 22px; }
+.upgrades h4 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font: inherit; font-weight: 560; }
 .upgrades ul { display: grid; gap: 6px; }
 .upgrades a { display: grid; grid-template-columns: 1fr 1fr; line-height: 1.4; }
 .upgrades a > span { display: flex; gap: 10px; padding: 12px 14px; background: var(--tone); }
 .upgrades [data-tone="old"] { color: var(--ink-2); }
 .upgrades [data-tone="new"] { font-weight: 560; }
+/* The biggest upgrades: a claim, then the part of each screen that proves it. */
+.highlights { list-style: none; margin-top: 32px; display: grid; gap: 56px; }
+.highlights h3 { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; font-size: 24px; line-height: 1.3; letter-spacing: -0.015em; }
+.highlights h3 span { flex: none; color: var(--primary-text); }
+.close-ups { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.close-ups > div { display: flex; flex-direction: column; border: 2px solid var(--tone); background: var(--tone); }
+.close-ups > [data-tone="new"] { border-color: var(--primary); }
+.close-say { padding: 14px 16px 16px; line-height: 1.45; }
+.close-say .pair-label { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.close-say p + p { font-size: 17.6px; }
+.close-ups [data-tone="new"] .close-say { font-weight: 560; }
+.more { display: inline-block; margin-top: 10px; padding: 6px 0; color: var(--primary-text); }
+/* A design decision in four short answers. */
+.why { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 24px; background: var(--line); border: 1px solid var(--line); }
+.why > div { padding: 14px 16px 16px; background: var(--paper); line-height: 1.5; }
+.why > [data-tone] { background: var(--tone); }
+.study .why dd { margin-top: 2px; font-weight: 400; }
 /* Phone screens keep their own shape, on a quiet ground so white screens have an edge. */
 [data-phones] > :is(.pair, .clip) { --phone: 300px; }
 [data-phones] .pair { grid-template-columns: repeat(2, minmax(0, var(--phone))); justify-content: center; align-items: start; gap: 20px clamp(12px, 5cqw, 56px); padding: clamp(16px, 5cqw, 40px); background: #f1f3f2; }
+/* Both labels take the height of the longer one, so the screens start level. */
+[data-phones] .pair > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 10px; }
+[data-phones] .pair-say { padding: 12px 14px; }
+[data-phones] [data-tone="old"] { --tone: var(--paper); }
+[data-phones] .pair-say p:last-child { font-size: inherit; }
 [data-phones] :is(.shot, .clip) { border: 1px solid var(--line); border-radius: clamp(14px, 4cqw, 28px); }
 [data-phones] > .clip { width: min(100%, var(--phone)); margin-inline: auto; }
 [data-phones]:has(> .clip) figcaption { text-align: center; }
@@ -284,12 +315,14 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
   .work-col { display: contents; }
   .bio h1 { font-size: 33px; }
   .study h1 { font-size: 37.4px; }
-  .study h2 { font-size: 27.5px; }
+  .study section:not([data-child]) h2 { font-size: 27.5px; }
   .study section { padding-top: 64px; }
+  .study [data-child] h2 { font-size: 23.1px; }
+  .close-ups, .why { grid-template-columns: 1fr; }
+  .highlights h3 { font-size: 22px; }
   .upgrades a { grid-template-columns: 1fr; }
   .upgrades-head { display: none; }
   .palette ul { grid-template-columns: 1fr 1fr; }
-  [data-phones] .pair-label { min-height: 2lh; }
   .flow ol { grid-template-columns: 1fr; }
   .flow li + li::before { content: "↓"; right: auto; left: 50%; top: -22px; transform: translateX(-50%); }
   .note textarea, .note input { font-size: 17.6px; }

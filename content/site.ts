@@ -16,8 +16,20 @@ import { ticketmaster } from "./ticketmaster";
 export type Art =
   | "sun" | "orbit" | "bars" | "dots" | "tiles" | "waves" | "curve" | "steps";
 
-/** One screen of a pair. `say` is its point in a sentence; `tone` marks the version left behind and the one that replaced it. */
-export type Side = { label: Text; image: string; alt: Text; ratio?: number; say?: Text; tone?: "old" | "new" };
+/** A box on a picture as [x, y, width, height], in fractions of the picture. */
+export type Mark = [number, number, number, number];
+
+/** A screenshot, see screens.ts. `marks` point at the change; `crop` is the part shown up close, as [x, y, width]. */
+export type Screen = { image: string; alt: Text; ratio: number; marks?: Mark[]; crop?: [number, number, number] };
+
+/** One screen of a pair. `say` is its point in a sentence; `tone` marks the version left behind and the one that replaced it, and turns on the screen's marks. */
+export type Side = Screen & { label: Text; say?: Text; tone?: "old" | "new" };
+
+/** One upgrade, shown as two close-ups side by side. `to` is the `id` of the figure with the full screens. */
+export type Highlight = { to: string; title: Text; before: Screen & { say: Text }; after: Screen & { say: Text } };
+
+/** Why a design is the way it is, in four short answers. */
+export type Decision = { problem: Text; choice: Text; dropped: Text; cost: Text };
 
 export type Figure = {
   /** Lets a link jump to this picture. */
@@ -40,6 +52,7 @@ export type Figure = {
   phones?: boolean;
   /** What `image` shows, for people who can't see it. */
   alt?: Text;
+  decision?: Decision;
 };
 
 export type Section = {
@@ -48,10 +61,14 @@ export type Section = {
   title: Text;
   body: Text[];
   figures?: Figure[];
+  /** Puts the project's facts (role, status, scope) in this section. */
+  facts?: boolean;
+  /** The biggest upgrades as close-ups. */
+  highlights?: { before: Text; after: Text; items: Highlight[] };
   /** A before and after table. */
   compare?: { before: Text; after: Text; rows: { label: Text; before: Text; after: Text }[] };
   /** The changes at a glance: one line each, grouped by part of the product. `to` is the `id` of the figure that shows it. */
-  upgrades?: { before: Text; after: Text; areas: { icon: IconName; title: Text; rows: { to: string; before: Text; after: Text }[] }[] };
+  upgrades?: { title?: Text; before: Text; after: Text; areas: { icon: IconName; title: Text; rows: { to: string; before: Text; after: Text }[] }[] };
   /** Short lists side by side, such as the areas of a menu. `moved` gives one the accent colour. */
   groups?: { title: Text; items: Text[]; moved?: boolean }[];
   /** Colour chips with what each colour is for. */
@@ -64,7 +81,7 @@ export type Section = {
   child?: boolean;
 };
 
-/** One fact at the top of a case study: a short answer, then a line of detail or a row of labelled icons. */
+/** One fact about a project: a short answer, then a line of detail or a row of labelled icons. */
 export type Fact = { icon: IconName; label: Text; value: Text; note?: Text; items?: { icon: IconName; text: Text }[] };
 
 export type Project = {
