@@ -1,13 +1,13 @@
 // Case study: Splitwise redesign. Facts come from docs/ in the lxhoi/splitwise repo.
 // It is an independent concept with sample data and no user testing, so nothing here may claim a measured result.
-// Screens of the current Splitwise come from Mobbin and belong to Splitwise, Inc. They are shown for commentary, unedited.
+// Screens of the current Splitwise come from Mobbin and belong to Splitwise, Inc. They are shown for commentary, with the Mobbin credit bar cropped off. Every section that shows one names Mobbin in its source line.
 
 import type { Project } from "./site";
 import { l } from "./text";
 
 const pictures = "/work/splitwise";
 const phone = 1206 / 2622;
-const old = 1179 / 2676;
+const old = 900 / 1950;
 const before = l("Before: Splitwise 25.10.1", "Trước: Splitwise 25.10.1");
 const after = l("After: my prototype", "Sau: bản chạy thử của mình");
 

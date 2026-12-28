@@ -1,13 +1,13 @@
 // Case study: Ticketmaster resale checkout redesign. Facts come from docs/ in the lxhoi/Ticketmaster repo.
 // It is an independent concept with no user testing, so nothing here may claim a measured result.
-// Screens of the current app are from Mobbin and keep its credit bar. The Jul 25 deadline, today's date and the card are sample data.
+// Screens of the current app are from Mobbin, with its credit bar cropped off. Every section that shows one names Mobbin in its source line. The Jul 25 deadline, today's date and the card are sample data.
 
 import type { Project } from "./site";
 import { l } from "./text";
 
 const pictures = "/work/ticketmaster";
 const app = 393 / 852;
-const mobbin = 900 / 2043;
+const old = 900 / 1950;
 const today = l("Ticketmaster today", "Ticketmaster hiện tại");
 const concept = l("Concept", "Concept");
 
@@ -57,8 +57,8 @@ export const ticketmaster: Project = {
         {
           phones: true,
           pair: [
-            { label: l("Ticket page: by Jul 27", "Trang vé: chậm nhất 27/7"), image: `${pictures}/ticket-before-app.webp`, ratio: mobbin, alt: l("Ticketmaster’s ticket page for Sec V512: Tickets Available by Mon, Jul 27, 2026, subtotal $10.00.", "Trang vé của Ticketmaster cho ghế V512: Tickets Available by Mon, Jul 27, 2026, tạm tính $10.00.") },
-            { label: l("Checkout: by Jul 28", "Checkout: chậm nhất 28/7"), image: `${pictures}/checkout-before.webp`, ratio: mobbin, alt: l("Ticketmaster’s checkout for the same seat: Tickets Available by Tue Jul 28, 2026, on the original ticket provider’s mobile app.", "Checkout của Ticketmaster cho cùng ghế: Tickets Available by Tue Jul 28, 2026, nhận trên app của nhà cung cấp vé gốc.") },
+            { label: l("Ticket page: by Jul 27", "Trang vé: chậm nhất 27/7"), image: `${pictures}/ticket-before-app.webp`, ratio: old, alt: l("Ticketmaster’s ticket page for Sec V512: Tickets Available by Mon, Jul 27, 2026, subtotal $10.00.", "Trang vé của Ticketmaster cho ghế V512: Tickets Available by Mon, Jul 27, 2026, tạm tính $10.00.") },
+            { label: l("Checkout: by Jul 28", "Checkout: chậm nhất 28/7"), image: `${pictures}/checkout-before.webp`, ratio: old, alt: l("Ticketmaster’s checkout for the same seat: Tickets Available by Tue Jul 28, 2026, on the original ticket provider’s mobile app.", "Checkout của Ticketmaster cho cùng ghế: Tickets Available by Tue Jul 28, 2026, nhận trên app của nhà cung cấp vé gốc.") },
           ],
           caption: l("Same game, same seat, two dates. Why they differ is unknown; a time zone could be the cause.", "Cùng trận, cùng ghế, nhưng có hai ngày khác nhau. Mình chưa biết vì sao, cũng có thể là do múi giờ."),
         },
@@ -149,7 +149,7 @@ export const ticketmaster: Project = {
         {
           phones: true,
           pair: [
-            { tone: "old", label: today, say: l("You must answer the insurance offer, and marketing emails are already ticked.", "Bắt buộc trả lời phần bảo hiểm, còn ô nhận email quảng cáo thì đánh dấu sẵn."), image: `${pictures}/insurance-before.webp`, ratio: mobbin, alt: l("Insurance text, Added by 60,766 fans in the last 3 days, a Highly recommended yes option and a no option, then a ticked box for commercial emails.", "Đoạn chữ về bảo hiểm, dòng Added by 60,766 fans in the last 3 days, lựa chọn có gắn nhãn Highly recommended, lựa chọn không, rồi ô nhận email quảng cáo đã đánh dấu.") },
+            { tone: "old", label: today, say: l("You must answer the insurance offer, and marketing emails are already ticked.", "Bắt buộc trả lời phần bảo hiểm, còn ô nhận email quảng cáo thì đánh dấu sẵn."), image: `${pictures}/insurance-before.webp`, ratio: old, alt: l("Insurance text, Added by 60,766 fans in the last 3 days, a Highly recommended yes option and a no option, then a ticked box for commercial emails.", "Đoạn chữ về bảo hiểm, dòng Added by 60,766 fans in the last 3 days, lựa chọn có gắn nhãn Highly recommended, lựa chọn không, rồi ô nhận email quảng cáo đã đánh dấu.") },
             { tone: "new", label: concept, say: l("Both are off until you turn them on, and the total follows.", "Cả hai đều tắt cho tới khi bạn bật, và tổng tiền thay đổi theo."), image: `${pictures}/insured.webp`, ratio: app, alt: l("Ticket insurance is on and team emails are off. The bill lists $5.00, $5.00 and $7.00 charged by Allianz, total $17.00.", "Bảo hiểm đang bật, email của đội đang tắt. Bảng tiền ghi $5.00, $5.00 và $7.00 do Allianz trừ, tổng $17.00.") },
           ],
           caption: l("The insurance step, before and after.", "Phần bảo hiểm, trước và sau."),
@@ -165,7 +165,7 @@ export const ticketmaster: Project = {
           { label: l("Words about insurance", "Số từ về bảo hiểm"), before: "211", after: l("19, or 61 with details open", "19, hoặc 61 khi mở chi tiết") },
         ],
       },
-      source: l("Audit issues UX-02 to UX-06. These are counts from the screens, not results from users.", "Vấn đề UX-02 đến UX-06 trong audit. Đây là số đếm trên màn hình, không phải kết quả với người dùng."),
+      source: l("Audit issues UX-02 to UX-06. Ticketmaster screen from Mobbin. These are counts from the screens, not results from users.", "Vấn đề UX-02 đến UX-06 trong audit. Màn Ticketmaster lấy từ Mobbin. Đây là số đếm trên màn hình, không phải kết quả với người dùng."),
     },
     {
       id: "waiting",
