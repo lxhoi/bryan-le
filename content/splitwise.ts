@@ -253,6 +253,11 @@ export const splitwise: Project = {
           ],
           caption: l("Four people, four pieces. The suitcase closes when your balance reaches zero. Sample data.", "Nhóm có bốn người nên vali có bốn mảnh, và khép lại khi số dư của bạn về 0. Dữ liệu mẫu."),
         },
+        {
+          video: `${pictures}/motion.mp4`, image: `${pictures}/motion.webp`, ratio: 4 / 3,
+          alt: l("Three motions. A whole pizza is chopped into two halves beside You get back $61.50. A suitcase, cup, ticket, pin and coin float and slide past each other as the page is scrolled. Trip, Home, Couple and Other each play their own short move when chosen.", "Ba chuyển động. Chiếc pizza nguyên bị chém làm hai cạnh dòng You get back $61.50. Vali, ly cà phê, tấm vé, ghim bản đồ và đồng xu lơ lửng, trượt qua nhau khi vuốt trang. Trip, Home, Couple và Other mỗi ô có một chuyển động riêng khi được chọn."),
+          caption: l("The cut happens in front of you, things float at different depths as you scroll, and each group type answers in its own way. This is a simulation made from the app’s pictures and timings, not a recording of the app.", "Nhát cắt diễn ra ngay trước mắt, các vật lơ lửng ở độ sâu khác nhau khi vuốt, và mỗi loại nhóm phản hồi theo một cách riêng. Đây là video mô phỏng, dựng từ hình và nhịp chuyển động của app, chưa phải bản quay từ app."),
+        },
       ],
       compare: {
         before: l("Rule", "Quy tắc"),
