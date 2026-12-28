@@ -311,6 +311,10 @@ export const ticketmasterShots = {
     crop: [0, 0.32, 1], marks: [[0.035, 0.433, 0.93, 0.237]],
     alt: l("Ticket page with the stadium, a black line up to the game with an amber stripe past it, and the words May arrive after the game starts. The button is Continue.", "Trang vé có hình sân, đường màu đen chạy tới giờ đấu, sọc cam sau giờ đấu và dòng May arrive after the game starts. Nút là Continue."),
   },
+  "ticket-ontime": {
+    image: "/work/ticketmaster/ticket-ontime.webp", ratio: 786 / 1704,
+    alt: l("Ticket page titled Arrives by Sat, Jul 25, two days before the game. A green line stops well before the game marker.", "Trang vé có tiêu đề Arrives by Sat, Jul 25, trước trận hai ngày. Đường màu xanh lá dừng trước mốc giờ đấu."),
+  },
   "ticket-late": {
     image: "/work/ticketmaster/ticket-late.webp", ratio: 786 / 1704,
     alt: l("Ticket page titled This ticket can miss the game, with a black line and long red stripes after the game. The only button is See other seats in V512.", "Trang vé có tiêu đề This ticket can miss the game, đường màu đen và phần sọc đỏ dài sau giờ đấu. Chỉ có nút See other seats in V512."),

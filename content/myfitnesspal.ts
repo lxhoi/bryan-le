@@ -111,6 +111,24 @@ export const myfitnesspal: Project = {
       source: l("Heuristic audit of MyFitnessPal iOS 26.8.0 from screenshots on Mobbin and the help pages, issues UX-01 to UX-05. Rating from 2,408,404 ratings on the US App Store, December 2026, a total over many years. The effect on users is a hypothesis, and the live app has been updated since.", "Audit theo heuristic trên MyFitnessPal iOS 26.8.0 qua ảnh chụp trên Mobbin và trang trợ giúp, vấn đề UX-01 đến UX-05. Điểm lấy từ 2.408.404 lượt đánh giá trên App Store Mỹ, tháng 12/2026, cộng dồn nhiều năm. Ảnh hưởng tới người dùng mới là giả thuyết, và app thật đã có bản mới hơn."),
     },
     {
+      id: "users",
+      label: l("Users", "Người dùng"),
+      title: l("Same diary, three reasons to open it.", "Cùng một cuốn nhật ký, ba lý do để mở."),
+      body: [
+        l("Someone counting protein, someone who eats the same breakfast every day and someone back after a few months do not need the same thing from this screen.", "Người đang đếm protein, người sáng nào cũng ăn y như nhau và người bỏ app vài tháng rồi quay lại không cần cùng một thứ ở màn hình này."),
+      ],
+      compare: {
+        before: l("Needs", "Cần gì"),
+        after: l("So the design", "Nên thiết kế"),
+        rows: [
+          { label: l("Tracks macros", "Người theo dõi macro"), before: l("To scan protein by item and by meal", "Dò protein theo từng món, từng bữa"), after: l("Always shows the meal’s macros on top of the tray", "Luôn hiện macro của cả bữa ngay trên đầu khay") },
+          { label: l("Eats the same meals", "Người ăn lặp lại"), before: l("To log a usual meal in seconds", "Ghi bữa quen trong vài giây"), after: l("Puts Log again in plain sight on an empty meal", "Đặt nút Log again ngay ở bữa còn trống") },
+          { label: l("Coming back", "Người mới quay lại"), before: l("To know what is left for today", "Biết hôm nay còn được ăn bao nhiêu"), after: l("Leads with one number, the calories left", "Đặt một số chính lên đầu: calo còn lại") },
+        ],
+      },
+      source: l("Personas inferred from roles in the audit. They are assumptions, nobody has been interviewed yet.", "Persona suy ra từ các vai trò trong audit. Đây là giả định, mình chưa phỏng vấn ai."),
+    },
+    {
       id: "research",
       label: l("Research", "Khám phá"),
       title: l("Has anyone solved all of this?", "Đã có app nào giải quyết trọn vẹn chưa?"),
@@ -128,6 +146,33 @@ export const myfitnesspal: Project = {
         ],
       },
       source: l("MacroFactor, Yazio, Lifesum, Cal AI, Ladder, BitePal and Swiggy, all rated above 4.4 in December 2026. Reviewed from screenshots, not live accounts.", "MacroFactor, Yazio, Lifesum, Cal AI, Ladder, BitePal và Swiggy, đều trên 4,4 sao trong tháng 12/2026. Mình xem qua ảnh chụp, chưa dùng thử bằng tài khoản thật."),
+    },
+    {
+      id: "structure",
+      label: l("Card sorting and structure", "Card sorting và IA"),
+      title: l("Five ways to log a meal again. All in different places.", "Có năm cách ghi lại một bữa, mỗi cách nằm một nơi."),
+      body: [
+        l("Each of the 82 features became a card, sorted into six groups. The five spots in the navigation stay. What changed is how things you already logged are arranged.", "Mỗi chức năng một thẻ, tổng cộng 82 thẻ, xếp thử thành sáu nhóm. Năm vị trí trên thanh điều hướng vẫn giữ nguyên. Chỗ thay đổi là cách sắp xếp những gì bạn đã ghi."),
+      ],
+      groups: [
+        { title: l("Diary, 16 cards", "Nhật ký, 16 thẻ"), moved: true, items: [l("See today, item by item", "Xem hôm nay, từng món một"), l("Log again, copy, move, save a meal, now together", "Ghi lại, sao chép, chuyển, lưu bữa, gom về một nhóm")] },
+        { title: l("Logging food, 10 cards", "Ghi món, 10 thẻ"), items: [l("Search, barcode, voice", "Tìm món, quét mã vạch, giọng nói")] },
+        { title: l("Recipes and plans, 9 cards", "Công thức và kế hoạch, 9 thẻ"), items: [l("Create a recipe, plan meals", "Tạo công thức, lên kế hoạch ăn")] },
+        { title: l("Exercise and health, 17 cards", "Vận động và sức khỏe, 17 thẻ"), items: [l("Exercise, water, weight", "Vận động, nước, cân nặng")] },
+        { title: l("Goals and progress, 10 cards", "Mục tiêu và tiến độ, 10 thẻ"), items: [l("Nutrition goals, progress", "Mục tiêu dinh dưỡng, tiến độ")] },
+        { title: l("Account and settings, 20 cards", "Tài khoản và cài đặt, 20 thẻ"), items: [l("Profile, Premium, reminders", "Hồ sơ, Premium, lời nhắc")] },
+      ],
+      compare: {
+        before: l("What I noticed", "Nhận ra điều gì"),
+        after: l("What I changed", "Đổi gì trong thiết kế"),
+        rows: [
+          { label: l("The full diary", "Nhật ký đầy đủ"), before: l("It is the reason to open the app, yet it sits behind “View all”", "Là lý do mở app, vậy mà nằm sau nút “View all”"), after: l("Merged into Today, no separate screen", "Gộp thẳng vào Today, bỏ màn riêng") },
+          { label: l("Logging again", "Ghi lại"), before: l("Five separate ways in", "Năm lối vào khác nhau"), after: l("One tray, from an empty meal or from select mode", "Một khay chung, mở từ bữa trống hoặc từ chế độ chọn") },
+          { label: l("The macro switch", "Công tắc macro"), before: l("The same switch is in two places", "Một công tắc nằm ở hai nơi"), after: l("One place, Diary Settings", "Chỉ còn ở Diary Settings") },
+        ],
+      },
+      source: l("82 cards, expected groups and proposed sitemap. No participants have sorted the cards yet. The plan is 15 people with 36 cards each, so this structure is still a hypothesis.", "Bộ 82 thẻ, nhóm dự kiến và sitemap đề xuất. Chưa có người tham gia nào xếp thẻ. Kế hoạch là 15 người, mỗi người 36 thẻ, nên IA này vẫn là giả thuyết."),
+      child: true,
     },
     {
       id: "direction",
@@ -322,7 +367,7 @@ export const myfitnesspal: Project = {
       ],
       groups: [
         { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of 76 flows, 9 issues", "Audit 76 flow, 9 vấn đề"), l("Review of seven products", "So sánh bảy sản phẩm"), l("25 Figma screens, 15 of them states and edge cases", "25 màn Figma, trong đó 15 trạng thái và edge case"), l("SwiftUI prototype", "Bản chạy thử bằng SwiftUI")] },
-        { title: l("Limits", "Còn hạn chế"), items: [l("The audit used screenshots of an older version, not the live app", "Audit dựa trên ảnh chụp của một bản cũ hơn, chưa thao tác trên app thật"), l("Card sorting is prepared but not run", "Card sorting mới chuẩn bị xong, chưa chạy"), l("Three other issues have no screens yet: promo cards, the weight prediction and the More menu", "Còn ba vấn đề chưa vẽ màn hình: thẻ giới thiệu, dự đoán cân nặng và mục More")] },
+        { title: l("Limits", "Còn hạn chế"), items: [l("The audit used screenshots of an older version, not the live app", "Audit dựa trên ảnh chụp của một bản cũ hơn, chưa thao tác trên app thật"), l("Nobody outside the project has sorted the cards yet, and the personas are assumptions", "Card sorting mới có nhóm dự kiến, chưa có người tham gia xếp thẻ. Persona cũng mới là giả định"), l("Three other issues have no screens yet: promo cards, the weight prediction and the More menu", "Còn ba vấn đề chưa vẽ màn hình: thẻ giới thiệu, dự đoán cân nặng và mục More")] },
         { title: l("What I would do differently", "Nếu làm lại, mình sẽ"), items: [l("Count before arguing. The ledger’s big lead was one item", "Đếm thử trước rồi mới lập luận. Trang sổ tưởng hơn hẳn, hoá ra chỉ hơn một món"), l("Run it on a phone before drawing every state", "Chạy thử trên máy trước khi vẽ đủ các trạng thái"), l("Lock the logo and colours first. I did it late and recoloured 25 screens", "Chốt logo và màu gốc trước. Lần này mình làm muộn nên phải đổi màu lại cả 25 màn hình")] },
       ],
     },

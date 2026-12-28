@@ -30,7 +30,9 @@ export const ticketmaster: Project = {
   thumb: { src: `${pictures}/thumb.mp4`, poster: `${pictures}/thumb.webp` },
   ratio: 4 / 3,
   meta: [
-    { icon: "person", label: l("Role", "Vai trò"), value: "UX designer" },
+    { icon: "person", label: l("Role", "Vai trò"), value: "UX designer", note: l("Audit, competitor review, flows, screens", "Audit, nghiên cứu đối thủ, user flow, thiết kế màn hình") },
+    { icon: "figma", label: l("Tools", "Công cụ"), value: l("Figma, web prototype", "Figma, bản chạy thử trên web"), note: l("Prototype in HTML, CSS and JavaScript", "Bản chạy thử bằng HTML, CSS và JavaScript") },
+    { icon: "talk", label: l("Brief", "Đề bài"), value: l("A four-week course outline", "Khung bài tập bốn tuần"), note: l("The app and the problem are my choice", "App và vấn đề do mình chọn") },
     { icon: "screen", label: l("Platform", "Nền tảng"), value: "iOS", note: l("Keeps the logo, black bar and blue", "Giữ logo, thanh đen và màu xanh của app") },
     { icon: "people", label: l("Relation to Ticketmaster", "Liên hệ với Ticketmaster"), value: l("Independent concept", "Concept tự làm"), note: l("Not made for, or connected to, Ticketmaster", "Không làm cho Ticketmaster và không liên kết") },
     { icon: "flask", label: l("Status", "Tình trạng"), value: l("Working prototype", "Bản chạy thử"), note: l("Not tested with users yet", "Chưa test với người dùng") },
@@ -108,6 +110,24 @@ export const ticketmaster: Project = {
       source: l("Heuristic audit of six Ticketmaster flows on Mobbin. The effect on buyers is a hypothesis, and today’s app may differ from these screens.", "Audit theo heuristic trên sáu flow của Ticketmaster trên Mobbin. Ảnh hưởng tới người mua mới là giả thuyết, và app hiện hành có thể đã khác những ảnh này."),
     },
     {
+      id: "users",
+      label: l("Users", "Người dùng"),
+      title: l("Who takes the risk when the ticket comes later?", "Vé về sau thì ai là người chịu rủi ro?"),
+      body: [
+        l("The buyer pays first and holds nothing yet. What worries them depends on why they are buying resale.", "Người mua trả tiền trước mà trong tay chưa có gì. Họ lo điều gì thì còn tùy vì sao họ mua vé bán lại."),
+      ],
+      compare: {
+        before: l("Needs", "Cần gì"),
+        after: l("So the design", "Nên thiết kế"),
+        rows: [
+          { label: l("Buying close to the game", "Người mua sát ngày"), before: l("To know whether it arrives before the start", "Biết vé có kịp giờ đấu không"), after: l("Shows time first, with the Gate line", "Cho thấy thời gian đầu tiên, bằng Gate line") },
+          { label: l("Looking for a cheap seat", "Người săn vé rẻ"), before: l("To know exactly what will be charged", "Biết chính xác bị trừ bao nhiêu"), after: l("Keeps one amount, right beside the button", "Chỉ có một số tiền, nằm cạnh nút") },
+          { label: l("First time buying resale", "Người lần đầu mua vé bán lại"), before: l("To understand why they paid and still have no ticket", "Hiểu vì sao trả tiền rồi mà chưa có vé"), after: l("Uses everyday words, no industry terms", "Dùng câu thường ngày, tránh từ của ngành") },
+        ],
+      },
+      source: l("Personas inferred from roles in the audit. They are assumptions, nobody has been interviewed yet.", "Persona suy ra từ các vai trò trong audit. Đây là giả định, mình chưa phỏng vấn ai."),
+    },
+    {
       id: "research",
       label: l("Research", "Khám phá"),
       title: l("How do other apps talk about something that arrives later?", "Các app khác nói về thứ “trả tiền trước, nhận sau” như thế nào?"),
@@ -126,6 +146,34 @@ export const ticketmaster: Project = {
       source: l("SeatGeek, StubHub and Agoda, reviewed from screenshots on Mobbin.", "SeatGeek, StubHub và Agoda, xem qua ảnh chụp trên Mobbin."),
     },
     {
+      id: "structure",
+      label: l("Card sorting and structure", "Card sorting và IA"),
+      title: l("The app sorts by department. Buyers sort by question.", "App xếp theo bộ phận, còn người mua nghĩ theo câu hỏi."),
+      body: [
+        l("The 33 cards use the buyer’s words, such as “Which app gets me in?”, and were sorted into six groups. The groups came out as questions, not as delivery, payment and insurance. The three screens stay; four things moved.", "Bộ 33 thẻ viết bằng lời của người mua, ví dụ “Vào cổng bằng app nào”, xếp thử thành sáu nhóm. Kết quả là sáu câu hỏi, chứ không phải giao vé, thanh toán, bảo hiểm như app đang chia. Ba màn hình vẫn giữ nguyên, chỉ có bốn chỗ được chuyển."),
+      ],
+      groups: [
+        { title: l("Will this ticket work? 6 cards", "Vé này có dùng được không? 6 thẻ"), moved: true, items: [l("Arrival, entry app, refunds, now side by side", "Hạn vé, app vào cổng, hoàn tiền, giờ nằm cạnh nhau")] },
+        { title: l("Where do I sit? 4 cards", "Tôi ngồi ở đâu? 4 thẻ"), items: [l("Section, row, place on the map", "Khu, hàng, vị trí trên sân")] },
+        { title: l("What do I pay? 8 cards", "Tôi trả bao nhiêu? 8 thẻ"), items: [l("Total, fees, who charges the card", "Tổng tiền, phí, công ty nào trừ tiền")] },
+        { title: l("Do I want anything else? 4 cards", "Tôi có muốn thêm gì không? 4 thẻ"), moved: true, items: [l("Insurance and emails, out of the main path", "Bảo hiểm và email, đưa ra khỏi luồng chính")] },
+        { title: l("What do I agree to? 3 cards", "Tôi đồng ý gì? 3 thẻ"), items: [l("Terms, resale policy, privacy", "Điều khoản, chính sách bán lại, quyền riêng tư")] },
+        { title: l("Where is my ticket? 8 cards", "Vé của tôi đang ở đâu? 8 thẻ"), moved: true, items: [l("Who has it, and until when", "Đang chờ ai, tới ngày nào")] },
+      ],
+      compare: {
+        before: l("Today", "App hiện tại"),
+        after: l("Proposed structure", "IA đề xuất"),
+        rows: [
+          { label: l("Refunds", "Hoàn tiền"), before: l("With the total, in the last block", "Đi cùng tổng tiền, ở khối cuối"), after: l("Beside the arrival date. Both answer “will this ticket work?”", "Đứng cạnh hạn vé, vì cả hai cùng trả lời câu “vé này có dùng được không”") },
+          { label: l("The three conditions", "Ba điều kiện của vé"), before: l("Spread over checkout", "Rải rác trong checkout"), after: l("On the ticket page, then again at the top of checkout", "Có ở trang vé, rồi nhắc lại ở đầu checkout") },
+          { label: l("Insurance and emails", "Bảo hiểm và email"), before: l("Two blocks in the middle of paying", "Hai khối chắn giữa lúc trả tiền"), after: l("One block, Optional extras", "Gộp thành một khối Optional extras") },
+          { label: l("The order", "Đơn hàng"), before: l("No screen seen for a resale ticket", "Chưa thấy màn riêng cho vé bán lại"), after: l("Four steps: paid, seller sends, you accept, the gate", "Bốn bước: đã trả, người bán gửi, bạn nhận, ra cổng") },
+        ],
+      },
+      source: l("33 cards, expected groups and proposed sitemap. No participants have sorted the cards yet. The plan is 15 people who have bought event tickets, so this structure is still a hypothesis.", "Bộ 33 thẻ, nhóm dự kiến và sitemap đề xuất. Chưa có người tham gia nào xếp thẻ. Kế hoạch là 15 người từng mua vé sự kiện, nên IA này vẫn là giả thuyết."),
+      child: true,
+    },
+    {
       id: "direction",
       label: l("Direction", "Định hướng"),
       title: l("The receipt was shorter. The deadline got lost in it.", "Dạng hoá đơn gọn hơn, nhưng hạn vé lại chìm mất."),
@@ -142,6 +190,47 @@ export const ticketmaster: Project = {
           caption: l("The same order in both. Look for the arrival date.", "Cùng một đơn hàng. Bạn thử tìm hạn vé ở mỗi bên xem."),
         },
       ],
+    },
+    {
+      id: "system",
+      label: "Design system",
+      title: l("Green, amber and red answer one question only.", "Xanh lá, cam và đỏ chỉ trả lời đúng một câu hỏi."),
+      body: [
+        l("In the current app, the Place Order button and the “Great choice!” praise share the same green. If green can mean “buy” and “well done”, it can’t also mean “your ticket will arrive in time”.", "Ở app hiện tại, nút Place Order và lời khen “Great choice!” dùng chung một màu xanh lá. Xanh lá đã vừa là “mua đi” vừa là “chọn hay lắm” thì không thể nói thêm “vé sẽ về kịp”."),
+        l("So buttons are blue, and green, amber and red are kept for arrival, finished steps and errors. The rest is small on purpose: 16 colours, 12 text styles and 14 components, only what three screens need.", "Vì vậy nút bấm dùng xanh dương, còn xanh lá, cam và đỏ để dành cho hạn vé, bước đã xong và lỗi. Phần còn lại mình cố ý giữ nhỏ: 16 màu, 12 kiểu chữ và 14 component, vừa đủ cho ba màn hình."),
+      ],
+      figures: [
+        {
+          early: true, phones: true,
+          pair: [
+            { ...shot["ticket-ontime"], label: l("Two days early: green", "Sớm hai ngày: xanh lá") },
+            { ...shot.ticket, label: l("Same day: amber stripes", "Đúng ngày đấu: sọc cam") },
+          ],
+          caption: l("One component, the Gate line. The colour, the stripes, the picture and the sentence change together. Jul 25 is sample data.", "Cùng một component là Gate line. Màu, sọc, hình và câu chữ cùng đổi theo. Hạn 25/7 là dữ liệu mẫu."),
+        },
+      ],
+      compare: {
+        before: l("Rule", "Nguyên tắc"),
+        after: l("Why", "Vì sao"),
+        rows: [
+          { label: "Gate line", before: l("Drawn to scale. A date with no time counts until 11:59 PM", "Vẽ đúng tỷ lệ. Chỉ có ngày mà không có giờ thì tính tới 23:59"), after: l("Better to warn once too often than to promise a ticket that comes late", "Thà cảnh báo dư còn hơn hứa một tấm vé về trễ") },
+          { label: l("Stripes", "Sọc"), before: l("Time after the start is always striped", "Phần sau giờ đấu luôn có sọc"), after: l("Clear even if you can’t tell the colours apart", "Người khó phân biệt màu vẫn hiểu được") },
+          { label: l("Amber", "Màu cam"), before: l("Changed from #F2A11D to #B06000", "Đổi từ #F2A11D sang #B06000"), after: l("On white, contrast went from 2.12:1 to over 4.5:1", "Trên nền trắng, tương phản tăng từ 2,12:1 lên trên 4,5:1") },
+          { label: l("Buttons", "Nút bấm"), before: l("Say what will happen: “Pay $10.00”", "Ghi rõ việc sắp xảy ra: “Pay $10.00”"), after: l("“Place Order” doesn’t say how much", "“Place Order” không cho biết trả bao nhiêu") },
+        ],
+      },
+      palettes: [
+        {
+          title: l("Four colours, one job each", "Bốn màu, mỗi màu một việc"),
+          colors: [
+            { hex: "#024DDF", use: l("Buttons, links, the current step", "Nút, link, bước hiện tại") },
+            { hex: "#0B6B3F", use: l("Arrives before the game", "Vé về trước trận") },
+            { hex: "#B06000", use: l("May arrive after the start", "Có thể về sau giờ đấu") },
+            { hex: "#B3171F", use: l("Arrives after the game, errors", "Về sau trận, lỗi") },
+          ],
+        },
+      ],
+      source: l("Rules borrowed from Ant Design v6: role-based names, component states, errors shown in place. The blue was sampled from the app’s screens. Typeface: Figtree. Contrast follows WCAG 2.2.", "Mượn quy tắc từ Ant Design v6: đặt tên theo vai trò, trạng thái của component, báo lỗi ngay tại chỗ. Màu xanh dương lấy mẫu từ ảnh màn hình của app. Font: Figtree. Tương phản tính theo WCAG 2.2."),
     },
     {
       id: "solution",
@@ -263,8 +352,8 @@ export const ticketmaster: Project = {
         l("Next, I would show both versions to five people who have bought resale tickets and ask: when is the latest it can arrive, which app opens the gate, can you get a refund? The proposed target is four out of five getting all three right.", "Bước tiếp theo, mình muốn đưa cả hai bản cho năm người từng mua vé bán lại rồi hỏi ba câu: vé về chậm nhất khi nào, mở app nào ở cổng, có được hoàn tiền không. Mục tiêu đề xuất là bốn trên năm người trả lời đúng cả ba."),
       ],
       groups: [
-        { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of six flows", "Audit sáu flow"), l("Prototype with 23 screen states", "Bản chạy thử với 23 trạng thái màn hình"), l("A design system for them", "Design system đi kèm")] },
-        { title: l("Limits", "Còn hạn chế"), items: [l("No test with buyers", "Chưa test với người mua thật"), l("Unknown how many resale tickets have a deadline after the event", "Chưa biết có bao nhiêu vé bán lại có hạn nằm sau sự kiện"), l("The compensation policy is not verified", "Chưa kiểm chứng được chính sách bồi hoàn")] },
+        { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of six flows", "Audit sáu flow"), l("Prototype with 23 screen states", "Bản chạy thử với 23 trạng thái màn hình"), l("A design system with 14 components", "Design system với 14 component"), l("33 cards and a proposed structure", "Bộ 33 thẻ và IA đề xuất")] },
+        { title: l("Limits", "Còn hạn chế"), items: [l("No test with buyers, and the personas are assumptions", "Chưa test với người mua thật, persona cũng mới là giả định"), l("Nobody outside the project has sorted the cards yet", "Card sorting mới có nhóm dự kiến, chưa có người tham gia xếp thẻ"), l("Unknown how many resale tickets have a deadline after the event", "Chưa biết có bao nhiêu vé bán lại có hạn nằm sau sự kiện"), l("The compensation policy is not verified", "Chưa kiểm chứng được chính sách bồi hoàn")] },
         { title: l("Lessons", "Bài học rút ra"), items: [l("Check that two screens belong to the same order before comparing their numbers", "Phải chắc hai màn hình thuộc cùng một đơn rồi mới so số"), l("Read the resale policy before drawing the late-seller screen, not after", "Đọc kỹ chính sách bán lại trước khi vẽ màn hình người bán trễ hạn")] },
       ],
       source: l("The Ticketmaster name and logo, and the other apps, belong to their owners. Screens of the current app are from Mobbin, used for comment.", "Tên, logo Ticketmaster và các app khác thuộc về chủ sở hữu tương ứng. Ảnh app hiện tại lấy từ Mobbin, dùng để bình luận."),

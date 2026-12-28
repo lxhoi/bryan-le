@@ -110,6 +110,24 @@ export const splitwise: Project = {
       source: l("Heuristic audit of Splitwise iOS 25.10.1 from screenshots, 65 flows on Mobbin, issues UX-01 to UX-04. The effect on users is a hypothesis. The live app has been updated since.", "Audit theo heuristic trên Splitwise iOS 25.10.1 qua ảnh chụp, 65 flow trên Mobbin, vấn đề UX-01 đến UX-04. Ảnh hưởng tới người dùng mới là giả thuyết, và app thật đã có bản mới hơn."),
     },
     {
+      id: "users",
+      label: l("Users", "Người dùng"),
+      title: l("One balance, three people reading it.", "Cùng một số dư, nhưng có ba kiểu người nhìn vào."),
+      body: [
+        l("Think of a trip with friends. One person pays for almost everything, one just wants to clear the debt, and one was invited yesterday. They open the same group with different questions.", "Thử nghĩ tới một chuyến đi chung. Có người trả trước gần hết, có người chỉ muốn trả nợ cho xong, có người mới được mời vào hôm qua. Cả ba mở cùng một nhóm, nhưng mỗi người thắc mắc một kiểu."),
+      ],
+      compare: {
+        before: l("Needs", "Cần gì"),
+        after: l("So the design", "Nên thiết kế"),
+        rows: [
+          { label: l("The one who pays first", "Người hay ứng tiền"), before: l("To know the group pays it all back, and to find a wrong entry fast", "Biết chắc nhóm sẽ trả đủ, và tìm nhanh khoản nhập sai"), after: l("Shows the balance after every expense in the list", "Hiện số dư sau từng khoản chi trong danh sách") },
+          { label: l("The one who wants it settled", "Người muốn trả cho xong"), before: l("Who to pay, and how much", "Biết ngay trả ai, bao nhiêu"), after: l("Has one large number and one main button", "Chỉ có một số lớn và một nút chính") },
+          { label: l("The one just invited", "Người mới được mời"), before: l("To understand the app without learning it", "Hiểu app mà không cần học"), after: l("Uses everyday words, with pictures that say the same", "Dùng chữ thường ngày, hình cũng nói cùng một ý") },
+        ],
+      },
+      source: l("Personas inferred from roles in the audit. They are assumptions, nobody has been interviewed yet.", "Persona suy ra từ các vai trò trong audit. Đây là giả định, mình chưa phỏng vấn ai."),
+    },
+    {
       id: "research",
       label: l("Research", "Khám phá"),
       title: l("How do other apps explain a debt?", "Các app khác giải thích khoản nợ như thế nào?"),
@@ -127,6 +145,33 @@ export const splitwise: Project = {
         ],
       },
       source: l("Tricount, Settle Up, Venmo, Monzo, Vipps, Revolut and Buddy, each above 4.7 on the App Store on 25 December 2026. Reviewed from screenshots and help pages, not live accounts.", "Tricount, Settle Up, Venmo, Monzo, Vipps, Revolut và Buddy, app nào cũng trên 4,7 sao trên App Store ngày 25/12/2026. Mình xem qua ảnh chụp và trang trợ giúp, chưa dùng thử bằng tài khoản thật."),
+    },
+    {
+      id: "structure",
+      label: l("Card sorting and structure", "Card sorting và IA"),
+      title: l("You ask “why this person?” when paying, not in settings.", "Lúc sắp trả tiền mới thắc mắc “sao lại trả người này?”, chứ không phải lúc vào cài đặt."),
+      body: [
+        l("Each of the 68 features became a card, sorted into eight groups. The four tabs stay, because nothing yet says they should change. Three things moved.", "Mỗi chức năng một thẻ, tổng cộng 68 thẻ, xếp thử thành tám nhóm. Bốn tab vẫn giữ nguyên, vì chưa có dữ liệu nào cho thấy cần đổi. Có ba chỗ được chuyển."),
+      ],
+      groups: [
+        { title: l("Groups, 13 cards", "Nhóm, 13 thẻ"), items: [l("Why do I owe this, invite people", "Xem vì sao tôi nợ số này, mời người vào nhóm")] },
+        { title: l("Expenses, 20 cards", "Khoản chi, 20 thẻ"), items: [l("Add an expense, change the split", "Thêm khoản chi, đổi cách chia")] },
+        { title: l("Settling up, 8 cards", "Thanh toán, 8 thẻ"), moved: true, items: [l("Who to pay and why", "Xem phải trả ai và vì sao"), l("Simplify debts, moved from group settings", "Gộp nợ (trước đây ở cài đặt nhóm)")] },
+        { title: l("Summary, 6 cards", "Tổng kết, 6 thẻ"), moved: true, items: [l("Totals, charts and export, now together", "Tổng chi, biểu đồ, xuất dữ liệu, gom về một chỗ")] },
+        { title: l("Friends, 7 cards", "Bạn bè, 7 thẻ"), items: [l("Who owes me, remind a friend", "Xem ai đang nợ tôi, nhắc bạn trả tiền")] },
+        { title: l("Activity, account and sign-in, 14 cards", "Hoạt động, tài khoản và truy cập, 14 thẻ"), items: [l("Three small groups", "Ba nhóm nhỏ còn lại")] },
+      ],
+      compare: {
+        before: l("What I noticed", "Nhận ra điều gì"),
+        after: l("What I changed", "Đổi gì trong thiết kế"),
+        rows: [
+          { label: l("Simplify debts", "Gộp nợ"), before: l("It is in group settings, but the question comes up when you see who to pay", "Nằm trong cài đặt nhóm, trong khi người ta chỉ thắc mắc lúc thấy tên người nhận"), after: l("It lives in Settle up", "Chuyển vào Settle up") },
+          { label: l("Totals, Charts, Export", "Totals, Charts, Export"), before: l("Three buttons in a sideways-scrolling row", "Ba nút nằm trong một hàng phải cuộn ngang"), after: l("One page, Summary", "Gộp thành một trang Summary") },
+          { label: l("Members and settings", "Thành viên và cài đặt"), before: l("Rarely used, yet they compete with the balance", "Ít dùng mà lại tranh chỗ với số dư"), after: l("One page, Group info", "Gộp vào trang Group info") },
+        ],
+      },
+      source: l("68 cards, expected groups and proposed sitemap. No participants have sorted the cards yet. The plan is a hybrid sort with 15 people, 36 cards each, so this structure is still a hypothesis.", "Bộ 68 thẻ, nhóm dự kiến và sitemap đề xuất. Chưa có người tham gia nào xếp thẻ. Kế hoạch là card sorting kiểu hybrid với 15 người, mỗi người 36 thẻ, nên IA này vẫn là giả thuyết."),
+      child: true,
     },
     {
       id: "direction",
@@ -331,7 +376,7 @@ export const splitwise: Project = {
       ],
       groups: [
         { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of 65 flows, 11 issues", "Audit 65 flow, 11 vấn đề"), l("Review of seven apps", "So sánh bảy app"), l("45 Figma screens, 28 of them states and edge cases", "45 màn Figma, trong đó 28 trạng thái và edge case"), l("SwiftUI prototype", "Bản chạy thử bằng SwiftUI")] },
-        { title: l("Limits", "Còn hạn chế"), items: [l("No interviews, so there are no personas", "Chưa phỏng vấn người dùng, nên bài này không có persona"), l("Card sorting is prepared but not run", "Card sorting mới chuẩn bị xong, chưa chạy"), l("The audit used screenshots of an older version", "Audit dựa trên ảnh chụp của một bản cũ hơn")] },
+        { title: l("Limits", "Còn hạn chế"), items: [l("No interviews, so the personas are assumptions", "Chưa phỏng vấn người dùng, nên persona mới là giả định"), l("Nobody outside the project has sorted the cards yet", "Card sorting mới có nhóm dự kiến, chưa có người tham gia xếp thẻ"), l("The audit used screenshots of an older version", "Audit dựa trên ảnh chụp của một bản cũ hơn")] },
         { title: l("What I would do differently", "Nếu làm lại, mình sẽ"), items: [l("Test before polishing. I reworked the look five times while the main question stayed open", "Test trước rồi mới làm đẹp. Mình làm lại phần nhìn tới năm lần, trong khi câu hỏi chính vẫn chưa có lời đáp"), l("Check the numbers in a wireframe before its layout", "Kiểm tra con số trong wireframe trước, bố cục tính sau"), l("See every source before ranking. The last 12 flows added four issues", "Xem hết tư liệu rồi mới xếp ưu tiên. 12 flow cuối cùng cho thêm bốn vấn đề")] },
       ],
     },
