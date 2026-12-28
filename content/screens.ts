@@ -251,7 +251,7 @@ export const myfitnesspalShots = {
   },
   preview: {
     image: "/work/myfitnesspal/preview.webp", ratio: 721 / 1568,
-    crop: [0, 0.44, 1], marks: [[0.055, 0.51, 0.89, 0.225], [0.055, 0.803, 0.4, 0.03]],
+    crop: [0, 0.44, 1], marks: [[0.055, 0.51, 0.89, 0.225], [0.055, 0.796, 0.4, 0.03]],
     alt: l("Log dinner again: salmon, rice and broccoli selected, 627 calories, with a blue pot beside the title.", "Màn Log dinner again: cá hồi, cơm và bông cải đã chọn, 627 calo, cạnh tiêu đề là chiếc nồi xanh."),
   },
   five: {
@@ -263,17 +263,17 @@ export const myfitnesspalShots = {
     alt: l("Dinner shows an empty plate, No earlier dinner to log again yet, and an Add food button.", "Bữa tối hiện đĩa trống, dòng No earlier dinner to log again yet và nút Add food."),
   },
   "today-before": {
-    image: "/work/myfitnesspal/today-before.webp", ratio: 299 / 648,
+    image: "/work/myfitnesspal/today-before.webp", ratio: 900 / 1950,
     crop: [0, 0.535, 1], marks: [[0.17, 0.665, 0.44, 0.052]],
     alt: l("MyFitnessPal’s Today: 963 cal, and breakfast shown as Caesar Salad and 1 more.", "Màn Today của MyFitnessPal: 963 cal, bữa sáng chỉ ghi Caesar Salad and 1 more."),
   },
   "again-before": {
-    image: "/work/myfitnesspal/again-before.webp", ratio: 299 / 648,
+    image: "/work/myfitnesspal/again-before.webp", ratio: 900 / 1950,
     crop: [0, 0.535, 1], marks: [[0.07, 0.815, 0.68, 0.055]],
     alt: l("MyFitnessPal’s Today: breakfast is empty, with Swipe right to log yesterday’s meal again, Sausage and 9 more.", "Màn Today của MyFitnessPal: bữa sáng trống, kèm dòng Swipe right to log yesterday’s meal again, Sausage and 9 more."),
   },
   "copy-before": {
-    image: "/work/myfitnesspal/copy-before.webp", ratio: 299 / 648,
+    image: "/work/myfitnesspal/copy-before.webp", ratio: 900 / 1950,
     crop: [0, 0.3, 1], marks: [[0.35, 0.318, 0.31, 0.08]],
     alt: l("MyFitnessPal’s Copy to sheet on the Lunch page: pick a meal and a day, then Log. There is no way to pick items.", "Bảng Copy to ở trang Lunch của MyFitnessPal: chọn bữa và ngày rồi bấm Log, không có chỗ chọn từng món."),
   },
