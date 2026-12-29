@@ -13,7 +13,6 @@ const concept = l("My redesign", "Bản tôi thiết kế lại");
 export const zoho: Project = {
   slug: "zoho",
   title: "Zoho CRM",
-  status: l("Learning redesign 2026", "Redesign để học tập 2026"),
   summary: l(
     "A learning project: a UX redesign of one feature, the activity flag in the deals list, so an open deal with nothing planned no longer looks like a deal that is fine.",
     "Dự án học tập: thiết kế lại UX của đúng một tính năng: cờ nhắc việc trong danh sách deal, để deal đang mở mà chưa ai lên việc không còn trông như một deal đang ổn.",

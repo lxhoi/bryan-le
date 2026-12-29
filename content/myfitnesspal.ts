@@ -14,7 +14,6 @@ const concept = l("My redesign", "Bản tôi thiết kế lại");
 export const myfitnesspal: Project = {
   slug: "myfitnesspal",
   title: "MyFitnessPal",
-  status: l("Learning redesign 2026", "Redesign để học tập 2026"),
   summary: l(
     "A learning project: a redesign of a food diary, so the food you log stays visible, item by item, and yesterday’s dinner is easy to log again.",
     "Dự án học tập: thiết kế lại nhật ký ăn uống. Món nào đã ghi thì nhìn là thấy, và ghi lại bữa tối hôm qua cũng dễ hơn.",

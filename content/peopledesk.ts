@@ -15,7 +15,6 @@ const after = l("Now", "Bản mới");
 export const peopledesk: Project = {
   slug: "peopledesk",
   title: "peopleDesk",
-  status: l("Working prototype 2026", "Bản chạy thử 2026"),
   summary: l(
     "A redesign of peopleDesk, the HR app a company uses internally to log hours, request leave and approve it. On every screen, you know what you need to know before you act or press any button.",
     "Thiết kế lại peopleDesk, app nhân sự nội bộ mà công ty đang dùng để ghi giờ làm, xin nghỉ và duyệt nghỉ. Ở màn hình nào bạn cũng biết điều cần biết trước khi thao tác hay bấm bất kỳ nút nào.",

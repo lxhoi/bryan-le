@@ -14,7 +14,6 @@ const concept = l("My redesign", "Bản tôi thiết kế lại");
 export const ticketmaster: Project = {
   slug: "ticketmaster",
   title: "Ticketmaster",
-  status: l("Learning redesign 2026", "Redesign để học tập 2026"),
   summary: l(
     "A learning project: a redesign of buying a resale ticket, so you know whether it can arrive in time before you pay for it.",
     "Dự án học tập: thiết kế lại phần mua vé bán lại, để bạn biết vé có về kịp giờ hay không trước khi trả tiền.",

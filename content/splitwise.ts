@@ -14,7 +14,6 @@ const after = l("My redesign", "Bản tôi thiết kế lại");
 export const splitwise: Project = {
   slug: "splitwise",
   title: "Splitwise",
-  status: l("Learning redesign 2026", "Redesign để học tập 2026"),
   summary: l(
     "A learning project: a redesign of an app that splits costs with friends, so every balance can show how it was worked out.",
     "Dự án học tập: thiết kế lại app chia tiền với bạn bè. Nhìn vào số dư nào, bạn cũng biết nó từ đâu ra.",

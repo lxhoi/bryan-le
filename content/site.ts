@@ -96,7 +96,6 @@ export type Fact = { icon: IconName; label: Text; value: Text; note?: Text; item
 export type Project = {
   slug: string;
   title: Text;
-  status: Text;
   summary: Text;
   art: Art;
   image?: string;

@@ -8,11 +8,7 @@ function Card({ project: p, order }: { project: Project; order: number }) {
   const inner = (
     <>
       <Art name={p.art} image={p.image} gif={p.gif} thumb={p.thumb} ratio={p.ratio} />
-      <div className="card-line">
-        <h2><T text={p.title} /></h2>
-        <span aria-hidden="true">/</span>
-        <p><T text={p.status} /></p>
-      </div>
+      <h2 className="card-line"><T text={p.title} /></h2>
     </>
   );
   const style = { order, "--i": order } as React.CSSProperties;
