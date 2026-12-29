@@ -87,7 +87,7 @@ export const splitwise: Project = {
       body: [
         l("You paid for the group. Splitwise says Sam owes you $148. You add up the November expenses right below and get $90. Nobody is wrong: the other $58 is in earlier months, further down. But the screen doesn’t say so, and anyone who checks will suspect a mistake.", "Bạn vừa trả tiền cho cả nhóm. Splitwise báo Sam nợ bạn $148, nhưng cộng các khoản tháng 11 ngay bên dưới thì chỉ được $90. Thật ra không ai sai cả: $58 còn lại nằm ở những tháng trước, phải kéo xuống mới thấy. Chỉ là màn hình không nói điều đó, nên ai cộng thử cũng dễ nghĩ app tính nhầm."),
         l("So this concept follows one rule: show an amount, and you must be able to show the sum behind it.", "Vì vậy, tôi thiết kế lại theo một nguyên tắc: đã hiện một con số về tiền thì phải cho xem được phép tính phía sau."),
-        l("I made this redesign to learn. It has no connection to Splitwise, Inc. or the original Splitwise project.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến Splitwise, Inc. hay dự án Splitwise gốc."),
+        l("I made this redesign to learn. It has no connection to the original Splitwise or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án Splitwise gốc hay công ty đứng sau."),
       ],
       facts: true,
     },

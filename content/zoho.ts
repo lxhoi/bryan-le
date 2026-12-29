@@ -85,7 +85,7 @@ export const zoho: Project = {
       body: [
         l("Zoho’s sample list has 14 deals, six of them still open. Four of those six have no flag: $160,000 with nothing planned on the deal, and the screen doesn’t mention it. Meanwhile the red and orange point mostly at finished deals.", "Danh sách mẫu của Zoho có 14 deal, sáu deal còn mở. Bốn trong sáu deal đó không có cờ: tổng cộng $160.000 mà chưa có việc nào gắn với deal, và màn hình không nhắc gì. Trong khi đó, màu đỏ và cam phần lớn lại chỉ vào những deal đã xong."),
         l("So the redesign follows one rule: an open deal always shows a flag, even when what it has to say is that nothing is planned.", "Vì vậy bản thiết kế lại đi theo một nguyên tắc: deal đang mở thì luôn có cờ, kể cả khi điều cần nói là chưa có việc nào."),
-        l("I made this redesign to learn. It has no connection to Zoho or the original Zoho CRM project.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến Zoho hay dự án Zoho CRM gốc."),
+        l("I made this redesign to learn. It has no connection to the original Zoho CRM or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án Zoho CRM gốc hay công ty đứng sau."),
       ],
       facts: true,
       source: l("Counted on Zoho CRM’s deals list on Mobbin. This is Zoho’s sample data, so it shows what the screen can hide, not how often it happens.", "Đếm trên danh sách deal của Zoho CRM ở Mobbin. Đây là dữ liệu mẫu của Zoho, nên nó cho thấy màn hình có thể giấu điều gì, chứ không cho biết chuyện này hay xảy ra tới đâu."),

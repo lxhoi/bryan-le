@@ -87,7 +87,7 @@ export const myfitnesspal: Project = {
       body: [
         l("You are having the same breakfast as yesterday. MyFitnessPal offers: “Swipe right to log yesterday’s meal again”, and below it, “Sausage and 9 more”. Handy. But apart from the sausage, do you remember the other nine?", "Sáng nay bạn ăn y như hôm qua. MyFitnessPal gợi ý ngay: “Swipe right to log yesterday’s meal again”, bên dưới là “Sausage and 9 more”. Rất tiện. Nhưng ngoài món xúc xích, bạn có nhớ chín món còn lại là gì không?"),
         l("So this concept follows one rule: food you logged stays in view, item by item, ready to be used again.", "Vì vậy, tôi thiết kế lại nhật ký theo một nguyên tắc: món đã ghi thì luôn nhìn thấy được, từng món một, và cần là lấy ra dùng lại."),
-        l("I made this redesign to learn. It has no connection to MyFitnessPal or the original MyFitnessPal project.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến MyFitnessPal hay dự án MyFitnessPal gốc."),
+        l("I made this redesign to learn. It has no connection to the original MyFitnessPal or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án MyFitnessPal gốc hay công ty đứng sau."),
       ],
       facts: true,
     },

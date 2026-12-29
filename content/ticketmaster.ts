@@ -87,7 +87,7 @@ export const ticketmaster: Project = {
       body: [
         l("You buy a $10 resale ticket for Angels vs Astros, 6:38 PM on July 27. The ticket page says it arrives by July 27. At checkout, the same ticket says July 28, the day after the game, with no refunds. Neither screen points it out.", "Bạn mua một tấm vé bán lại giá $10 cho trận Angels gặp Astros, 18:38 ngày 27/7. Trang vé ghi vé về chậm nhất 27/7. Sang checkout, vẫn tấm vé đó lại ghi 28/7, tức là sau trận một ngày, mà đơn thì không hoàn tiền. Cả hai màn hình đều không nhắc gì."),
         l("So this concept follows one rule: anything that could make the ticket useless is shown before you pay.", "Vì vậy, concept này đi theo một nguyên tắc: điều gì có thể khiến tấm vé thành vô dụng thì phải cho người mua thấy trước khi trả tiền."),
-        l("I made this redesign to learn. It has no connection to Ticketmaster or the original Ticketmaster project.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến Ticketmaster hay dự án Ticketmaster gốc."),
+        l("I made this redesign to learn. It has no connection to the original Ticketmaster or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án Ticketmaster gốc hay công ty đứng sau."),
       ],
       facts: true,
       source: l("Ticketmaster iOS, screens on Mobbin. Why the two dates differ is unknown; a time zone could be the cause.", "Ticketmaster iOS, xem trên Mobbin. Tôi chưa biết vì sao hai ngày khác nhau, cũng có thể là do múi giờ."),
