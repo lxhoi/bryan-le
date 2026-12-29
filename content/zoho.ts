@@ -27,7 +27,7 @@ export const zoho: Project = {
       "Danh sách deal của Zoho, Chemel không có cờ. Các cờ mới hiện ra, bấm No activity ở Chemel, gõ việc rồi lưu, cờ đổi thành Today.",
     ),
   },
-  thumb: { src: `${pictures}/cover.mp4`, poster: `${pictures}/cover.webp` },
+  thumb: { src: `${pictures}/thumb.mp4`, poster: `${pictures}/thumb.webp` },
   ratio: 4 / 3,
   meta: [
     { icon: "person", label: l("Role", "Vai trò"), value: "UX designer", note: l("Audit, pattern review, interaction, prototype", "Audit, xem pattern, thiết kế tương tác, bản chạy thử") },
