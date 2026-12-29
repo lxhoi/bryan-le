@@ -13,10 +13,10 @@ const concept = l("My redesign", "Bản tôi thiết kế lại");
 export const zoho: Project = {
   slug: "zoho",
   title: "Zoho CRM",
-  status: l("Concept 2026", "Concept 2026"),
+  status: l("Learning redesign 2026", "Redesign để học tập 2026"),
   summary: l(
-    "A UX redesign of one feature, the activity flag in the deals list, so an open deal with nothing planned no longer looks like a deal that is fine.",
-    "Thiết kế lại UX của đúng một tính năng: cờ nhắc việc trong danh sách deal, để deal đang mở mà chưa ai lên việc không còn trông như một deal đang ổn.",
+    "A learning project: a UX redesign of one feature, the activity flag in the deals list, so an open deal with nothing planned no longer looks like a deal that is fine.",
+    "Dự án học tập: thiết kế lại UX của đúng một tính năng: cờ nhắc việc trong danh sách deal, để deal đang mở mà chưa ai lên việc không còn trông như một deal đang ổn.",
   ),
   art: "bars",
   image: `${pictures}/cover.webp`,
@@ -33,7 +33,7 @@ export const zoho: Project = {
     { icon: "person", label: l("Role", "Vai trò"), value: "UX designer", note: l("Audit, pattern review, interaction, prototype", "Audit, xem pattern, thiết kế tương tác, bản chạy thử") },
     { icon: "screen", label: l("Platform", "Nền tảng"), value: l("Web, desktop", "Web, máy tính"), note: l("Zoho’s logo and interface stay as they are", "Giữ nguyên logo và giao diện của Zoho") },
     { icon: "figma", label: l("Tools", "Công cụ"), value: l("Mobbin, web prototype", "Mobbin, bản chạy thử trên web"), note: l("Prototype in HTML, CSS and JavaScript", "Bản chạy thử bằng HTML, CSS và JavaScript") },
-    { icon: "people", label: l("Relation to Zoho", "Liên hệ với Zoho"), value: l("Independent concept", "Concept tự làm"), note: l("Not made for, or connected to, Zoho", "Không làm cho Zoho và không liên kết") },
+    { icon: "people", label: l("Relation to Zoho", "Liên hệ với Zoho"), value: l("Redesign for learning", "Redesign để học tập"), note: l("Not made for, or connected to, Zoho", "Không làm cho Zoho, không liên quan tới sản phẩm gốc") },
     { icon: "flask", label: l("Status", "Tình trạng"), value: l("Working prototype", "Bản chạy thử"), note: l("Sample data, not tested with users yet", "Dữ liệu mẫu, chưa test với người dùng") },
     {
       icon: "layers", label: l("Scope", "Phạm vi"), value: l("One feature on one screen", "Một tính năng, trên một màn hình"),
@@ -85,6 +85,7 @@ export const zoho: Project = {
       body: [
         l("Zoho’s sample list has 14 deals, six of them still open. Four of those six have no flag: $160,000 with nothing planned on the deal, and the screen doesn’t mention it. Meanwhile the red and orange point mostly at finished deals.", "Danh sách mẫu của Zoho có 14 deal, sáu deal còn mở. Bốn trong sáu deal đó không có cờ: tổng cộng $160.000 mà chưa có việc nào gắn với deal, và màn hình không nhắc gì. Trong khi đó, màu đỏ và cam phần lớn lại chỉ vào những deal đã xong."),
         l("So the redesign follows one rule: an open deal always shows a flag, even when what it has to say is that nothing is planned.", "Vì vậy bản thiết kế lại đi theo một nguyên tắc: deal đang mở thì luôn có cờ, kể cả khi điều cần nói là chưa có việc nào."),
+        l("I made this redesign to learn. It has no connection to Zoho or the original Zoho CRM project.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến Zoho hay dự án Zoho CRM gốc."),
       ],
       facts: true,
       source: l("Counted on Zoho CRM’s deals list on Mobbin. This is Zoho’s sample data, so it shows what the screen can hide, not how often it happens.", "Đếm trên danh sách deal của Zoho CRM ở Mobbin. Đây là dữ liệu mẫu của Zoho, nên nó cho thấy màn hình có thể giấu điều gì, chứ không cho biết chuyện này hay xảy ra tới đâu."),

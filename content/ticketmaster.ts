@@ -14,10 +14,10 @@ const concept = l("My redesign", "Bản tôi thiết kế lại");
 export const ticketmaster: Project = {
   slug: "ticketmaster",
   title: "Ticketmaster",
-  status: l("Concept 2026", "Concept 2026"),
+  status: l("Learning redesign 2026", "Redesign để học tập 2026"),
   summary: l(
-    "A redesign concept for buying a resale ticket, so you know whether it can arrive in time before you pay for it.",
-    "Concept thiết kế lại phần mua vé bán lại, để bạn biết vé có về kịp giờ hay không trước khi trả tiền.",
+    "A learning project: a redesign of buying a resale ticket, so you know whether it can arrive in time before you pay for it.",
+    "Dự án học tập: thiết kế lại phần mua vé bán lại, để bạn biết vé có về kịp giờ hay không trước khi trả tiền.",
   ),
   art: "tiles",
   image: `${pictures}/cover.webp`,
@@ -35,7 +35,7 @@ export const ticketmaster: Project = {
     { icon: "figma", label: l("Tools", "Công cụ"), value: l("Figma, web prototype", "Figma, bản chạy thử trên web"), note: l("Prototype in HTML, CSS and JavaScript", "Bản chạy thử bằng HTML, CSS và JavaScript") },
     { icon: "talk", label: l("Brief", "Đề bài"), value: l("A four-week course outline", "Khung bài tập bốn tuần"), note: l("The app and the problem are my choice", "App và vấn đề do tôi chọn") },
     { icon: "screen", label: l("Platform", "Nền tảng"), value: "iOS", note: l("Keeps the logo, black bar and blue", "Giữ logo, thanh đen và màu xanh của app") },
-    { icon: "people", label: l("Relation to Ticketmaster", "Liên hệ với Ticketmaster"), value: l("Independent concept", "Concept tự làm"), note: l("Not made for, or connected to, Ticketmaster", "Không làm cho Ticketmaster và không liên kết") },
+    { icon: "people", label: l("Relation to Ticketmaster", "Liên hệ với Ticketmaster"), value: l("Redesign for learning", "Redesign để học tập"), note: l("Not made for, or connected to, Ticketmaster", "Không làm cho Ticketmaster, không liên quan tới sản phẩm gốc") },
     { icon: "flask", label: l("Status", "Tình trạng"), value: l("Working prototype", "Bản chạy thử"), note: l("Not tested with users yet", "Chưa test với người dùng") },
     {
       icon: "layers", label: l("Scope", "Phạm vi"), value: l("Three moments in buying a resale ticket", "Ba thời điểm khi mua vé bán lại"),
@@ -87,6 +87,7 @@ export const ticketmaster: Project = {
       body: [
         l("You buy a $10 resale ticket for Angels vs Astros, 6:38 PM on July 27. The ticket page says it arrives by July 27. At checkout, the same ticket says July 28, the day after the game, with no refunds. Neither screen points it out.", "Bạn mua một tấm vé bán lại giá $10 cho trận Angels gặp Astros, 18:38 ngày 27/7. Trang vé ghi vé về chậm nhất 27/7. Sang checkout, vẫn tấm vé đó lại ghi 28/7, tức là sau trận một ngày, mà đơn thì không hoàn tiền. Cả hai màn hình đều không nhắc gì."),
         l("So this concept follows one rule: anything that could make the ticket useless is shown before you pay.", "Vì vậy, concept này đi theo một nguyên tắc: điều gì có thể khiến tấm vé thành vô dụng thì phải cho người mua thấy trước khi trả tiền."),
+        l("I made this redesign to learn. It has no connection to Ticketmaster or the original Ticketmaster project.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến Ticketmaster hay dự án Ticketmaster gốc."),
       ],
       facts: true,
       source: l("Ticketmaster iOS, screens on Mobbin. Why the two dates differ is unknown; a time zone could be the cause.", "Ticketmaster iOS, xem trên Mobbin. Tôi chưa biết vì sao hai ngày khác nhau, cũng có thể là do múi giờ."),

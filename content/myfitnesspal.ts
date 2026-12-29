@@ -14,10 +14,10 @@ const concept = l("My redesign", "Bản tôi thiết kế lại");
 export const myfitnesspal: Project = {
   slug: "myfitnesspal",
   title: "MyFitnessPal",
-  status: l("Concept 2026", "Concept 2026"),
+  status: l("Learning redesign 2026", "Redesign để học tập 2026"),
   summary: l(
-    "A redesign concept for a food diary, so the food you log stays visible, item by item, and yesterday’s dinner is easy to log again.",
-    "Concept thiết kế lại nhật ký ăn uống. Món nào đã ghi thì nhìn là thấy, và ghi lại bữa tối hôm qua cũng dễ hơn.",
+    "A learning project: a redesign of a food diary, so the food you log stays visible, item by item, and yesterday’s dinner is easy to log again.",
+    "Dự án học tập: thiết kế lại nhật ký ăn uống. Món nào đã ghi thì nhìn là thấy, và ghi lại bữa tối hôm qua cũng dễ hơn.",
   ),
   art: "curve",
   image: `${pictures}/cover.webp`,
@@ -35,7 +35,7 @@ export const myfitnesspal: Project = {
     { icon: "figma", label: l("Tools", "Công cụ"), value: "Figma, SwiftUI", note: l("Screens in Figma, prototype in SwiftUI", "Màn hình trên Figma, bản chạy thử bằng SwiftUI") },
     { icon: "talk", label: l("Brief", "Đề bài"), value: l("A four-week course outline", "Khung bài tập bốn tuần"), note: l("The app and the problem are my choice", "App và vấn đề do tôi chọn") },
     { icon: "screen", label: l("Platform", "Nền tảng"), value: "iOS", note: l("Name, logo and blue stay MyFitnessPal’s", "Giữ tên, logo và màu xanh của MyFitnessPal") },
-    { icon: "people", label: l("Relation to MyFitnessPal", "Liên hệ với MyFitnessPal"), value: l("Independent concept", "Concept tự làm"), note: l("Not made for, or connected to, MyFitnessPal", "Không làm cho MyFitnessPal và không liên kết") },
+    { icon: "people", label: l("Relation to MyFitnessPal", "Liên hệ với MyFitnessPal"), value: l("Redesign for learning", "Redesign để học tập"), note: l("Not made for, or connected to, MyFitnessPal", "Không làm cho MyFitnessPal, không liên quan tới sản phẩm gốc") },
     { icon: "flask", label: l("Status", "Tình trạng"), value: l("Working prototype", "Bản chạy thử"), note: l("Sample data, not tested with users yet", "Dùng dữ liệu mẫu, chưa test với người dùng") },
     {
       icon: "layers", label: l("Scope", "Phạm vi"), value: l("Three things people do with food they already logged", "Ba việc người dùng làm với món đã ghi"),
@@ -87,6 +87,7 @@ export const myfitnesspal: Project = {
       body: [
         l("You are having the same breakfast as yesterday. MyFitnessPal offers: “Swipe right to log yesterday’s meal again”, and below it, “Sausage and 9 more”. Handy. But apart from the sausage, do you remember the other nine?", "Sáng nay bạn ăn y như hôm qua. MyFitnessPal gợi ý ngay: “Swipe right to log yesterday’s meal again”, bên dưới là “Sausage and 9 more”. Rất tiện. Nhưng ngoài món xúc xích, bạn có nhớ chín món còn lại là gì không?"),
         l("So this concept follows one rule: food you logged stays in view, item by item, ready to be used again.", "Vì vậy, tôi thiết kế lại nhật ký theo một nguyên tắc: món đã ghi thì luôn nhìn thấy được, từng món một, và cần là lấy ra dùng lại."),
+        l("I made this redesign to learn. It has no connection to MyFitnessPal or the original MyFitnessPal project.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến MyFitnessPal hay dự án MyFitnessPal gốc."),
       ],
       facts: true,
     },

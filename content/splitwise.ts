@@ -14,10 +14,10 @@ const after = l("My redesign", "Bản tôi thiết kế lại");
 export const splitwise: Project = {
   slug: "splitwise",
   title: "Splitwise",
-  status: l("Concept 2026", "Concept 2026"),
+  status: l("Learning redesign 2026", "Redesign để học tập 2026"),
   summary: l(
-    "A redesign concept for an app that splits costs with friends, so every balance can show how it was worked out.",
-    "Concept thiết kế lại app chia tiền với bạn bè. Nhìn vào số dư nào, bạn cũng biết nó từ đâu ra.",
+    "A learning project: a redesign of an app that splits costs with friends, so every balance can show how it was worked out.",
+    "Dự án học tập: thiết kế lại app chia tiền với bạn bè. Nhìn vào số dư nào, bạn cũng biết nó từ đâu ra.",
   ),
   art: "curve",
   image: `${pictures}/cover.webp`,
@@ -35,7 +35,7 @@ export const splitwise: Project = {
     { icon: "figma", label: l("Tools", "Công cụ"), value: "Figma, SwiftUI", note: l("Screens in Figma, prototype in SwiftUI", "Màn hình trên Figma, bản chạy thử bằng SwiftUI") },
     { icon: "talk", label: l("Brief", "Đề bài"), value: l("A four-week design course", "Khoá học thiết kế bốn tuần"), note: l("The app and the problem are my choice", "App và vấn đề do tôi chọn") },
     { icon: "screen", label: l("Platform", "Nền tảng"), value: "iOS", note: l("Name, icon and colours stay Splitwise’s", "Giữ tên, icon và màu của Splitwise") },
-    { icon: "people", label: l("Relation to Splitwise", "Liên hệ với Splitwise"), value: l("Independent concept", "Concept tự làm"), note: l("Not made for, or connected to, Splitwise, Inc.", "Không làm cho Splitwise, Inc. và không liên kết") },
+    { icon: "people", label: l("Relation to Splitwise", "Liên hệ với Splitwise"), value: l("Redesign for learning", "Redesign để học tập"), note: l("Not made for, or connected to, Splitwise, Inc.", "Không làm cho Splitwise, Inc., không liên quan tới sản phẩm gốc") },
     { icon: "flask", label: l("Status", "Tình trạng"), value: l("Working prototype", "Bản chạy thử"), note: l("Sample data, not tested with users yet", "Dữ liệu mẫu, chưa thử với người dùng") },
     {
       icon: "layers", label: l("Scope", "Phạm vi"), value: l("Three things people do with shared costs", "Ba việc người dùng làm với tiền chung"),
@@ -87,6 +87,7 @@ export const splitwise: Project = {
       body: [
         l("You paid for the group. Splitwise says Sam owes you $148. You add up the November expenses right below and get $90. Nobody is wrong: the other $58 is in earlier months, further down. But the screen doesn’t say so, and anyone who checks will suspect a mistake.", "Bạn vừa trả tiền cho cả nhóm. Splitwise báo Sam nợ bạn $148, nhưng cộng các khoản tháng 11 ngay bên dưới thì chỉ được $90. Thật ra không ai sai cả: $58 còn lại nằm ở những tháng trước, phải kéo xuống mới thấy. Chỉ là màn hình không nói điều đó, nên ai cộng thử cũng dễ nghĩ app tính nhầm."),
         l("So this concept follows one rule: show an amount, and you must be able to show the sum behind it.", "Vì vậy, tôi thiết kế lại theo một nguyên tắc: đã hiện một con số về tiền thì phải cho xem được phép tính phía sau."),
+        l("I made this redesign to learn. It has no connection to Splitwise, Inc. or the original Splitwise project.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến Splitwise, Inc. hay dự án Splitwise gốc."),
       ],
       facts: true,
     },
