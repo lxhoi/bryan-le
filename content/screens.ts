@@ -395,8 +395,4 @@ export const zohoShots = {
     image: "/work/zoho/saved.webp", ratio: 1920 / 1205,
     alt: l("After saving: Chemel has an orange Today flag, the tab count goes from 4 to 3 and a message says Task created for Chemel.", "Sau khi lưu: Chemel có cờ cam Today, số trên tab từ 4 còn 3 và có thông báo Task created for Chemel."),
   },
-  today: {
-    image: "/work/zoho/today.webp", ratio: 1.6,
-    alt: l("The dropped concept: a new Today page with its own menu, typeface and colours, saying $410,000 is waiting on you.", "Concept đã bỏ: một trang Today mới với menu, font và màu riêng, mở đầu bằng $410,000 is waiting on you."),
-  },
 } satisfies Record<string, Screen>;

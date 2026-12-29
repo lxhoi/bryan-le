@@ -144,24 +144,6 @@ export const zoho: Project = {
     {
       id: "direction",
       label: l("Direction", "Định hướng"),
-      title: l("I redesigned the whole app first. Then I put it aside.", "Ban đầu tôi vẽ lại cả app, rồi bỏ."),
-      body: [
-        l("The first concept had a new Today page, a new menu and a new look. It answered the question, but it also asked every Zoho user to learn a new product, and with so much changed at once you couldn’t tell which part helped.", "Concept đầu tiên có trang Today mới, menu mới, giao diện mới. Nó trả lời được câu hỏi, nhưng lại bắt người đang dùng Zoho học lại gần như một app khác. Mà đổi nhiều thứ cùng lúc thì cũng không biết phần nào thật sự có ích."),
-        l("So I went back to Zoho’s own screen and asked what the smallest change could be. The answer was already there: the flag, which only needed to speak in one more case.", "Vì vậy tôi quay lại màn hình của Zoho và tự hỏi thay đổi nhỏ nhất có thể là gì. Câu trả lời có sẵn ở đó: lá cờ, chỉ cần nó lên tiếng thêm trong một trường hợp nữa."),
-      ],
-      figures: [
-        {
-          pair: [
-            { ...shot.today, label: l("Dropped: a new page, a new look", "Đã bỏ: trang mới, giao diện mới") },
-            { ...shot.after, label: l("Chosen: Zoho’s list, with a flag that speaks up", "Đã chọn: danh sách của Zoho, với lá cờ biết lên tiếng") },
-          ],
-          caption: l("What is lost: the dropped version also sorted deals by urgency and added up the money at risk. This one doesn’t.", "Cái giá: bản đã bỏ còn xếp deal theo mức gấp và cộng số tiền đang chờ. Bản này thì không."),
-        },
-      ],
-    },
-    {
-      id: "system",
-      label: l("Interface rules", "Nguyên tắc giao diện"),
       title: l("Nothing new to learn: every part already exists in Zoho.", "Không có gì mới để học: phần nào cũng đã có trong Zoho."),
       body: [
         l("There is no new design system here. Each addition borrows a shape, colour or message that Zoho already uses.", "Bài này không có design system mới. Mỗi phần thêm vào đều mượn hình dạng, màu hoặc kiểu thông báo Zoho đang dùng."),
@@ -290,7 +272,7 @@ export const zoho: Project = {
       groups: [
         { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of four parts of Zoho CRM", "Audit bốn phần của Zoho CRM"), l("Rules for five kinds of flag", "Quy tắc cho năm loại cờ"), l("A prototype on Zoho’s own screen, usable by keyboard", "Bản chạy thử trên chính màn hình Zoho, dùng được bằng bàn phím")] },
         { title: l("Limits", "Còn hạn chế"), items: [l("Not tested with salespeople, or with hundreds of deals", "Chưa test với người bán hàng, cũng chưa thử với hàng trăm deal"), l("A task saved on the account doesn’t count. King may have two, but the names are cut off in the screenshot", "Việc gắn ở account thì chưa được tính. King có thể đang có hai việc như vậy, nhưng tên trong ảnh bị cắt nên tôi chưa chắc"), l("What Zoho does today when you click a flag is not verified", "Chưa kiểm chứng được hiện nay bấm vào cờ của Zoho thì có gì")] },
-        { title: l("Lessons", "Bài học rút ra"), items: [l("Look at what a screen leaves out, not only at what it shows", "Xem cả thứ màn hình không nói, đừng chỉ xem thứ nó đang hiện"), l("Try the smallest change inside the current product before drawing a new one", "Thử thay đổi nhỏ nhất trong sản phẩm hiện có trước khi vẽ cái mới")] },
+        { title: l("Lessons", "Bài học rút ra"), items: [l("Look at what a screen leaves out, not only at what it shows", "Xem cả thứ màn hình không nói, đừng chỉ xem thứ nó đang hiện"), l("A signal people already know can say more, without a new screen", "Một tín hiệu người dùng đã quen có thể nói thêm, không cần thêm màn hình mới")] },
       ],
       source: l("The table counts what is on the screens; it is not a result from users. The Zoho CRM name, logo and interface, and the other products named here, belong to their owners. Zoho screens are from Mobbin, used for comment.", "Bảng trên là số đếm trên màn hình, không phải kết quả với người dùng. Tên, logo và giao diện Zoho CRM cùng các sản phẩm được nhắc tới thuộc về chủ sở hữu tương ứng. Ảnh màn hình Zoho lấy từ Mobbin, dùng để bình luận."),
     },
