@@ -40,22 +40,21 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <a className="skip" href="#main">{t(l("Skip to content", "Đến nội dung chính"))}</a>
       <div className="veil" aria-hidden="true" />
 
+      {/* On a project page, components/Crumbs.tsx takes the tagline's place. */}
+      <header className="top">
+        <Link className="top-name" href="/">
+          <span className="logo" role="img" aria-label={site.name} />
+        </Link>
+        {!inProject && <p className="top-tagline">{t(site.tagline)}</p>}
+      </header>
       {!inProject && (
-        <>
-          <header className="top">
-            <Link className="top-name" href="/">
-              <span className="logo" role="img" aria-label={site.name} />
+        <nav className="side" aria-label={t(l("Main", "Menu chính"))}>
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={clean(link.href) === path ? "page" : undefined}>
+              {t(link.label)}
             </Link>
-            <p className="top-tagline">{t(site.tagline)}</p>
-          </header>
-          <nav className="side" aria-label={t(l("Main", "Menu chính"))}>
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} aria-current={clean(link.href) === path ? "page" : undefined}>
-                {t(link.label)}
-              </Link>
-            ))}
-          </nav>
-        </>
+          ))}
+        </nav>
       )}
 
       <LangSwitch />

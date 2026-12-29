@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Art } from "@/components/Art";
 import { Clip } from "@/components/Clip";
 import { Contents } from "@/components/Contents";
+import { Crumbs } from "@/components/Crumbs";
 import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
 import { T } from "@/components/Lang";
@@ -159,11 +160,7 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <>
-      <header className="top crumbs">
-        <Link href="/">← <T text={l("Work", "Dự án")} /></Link>
-        <span aria-hidden="true">/</span>
-        <span className="crumbs-here"><T text={p.title} /></span>
-      </header>
+      <Crumbs slug={slug} projects={studies.map(({ slug, title }) => ({ slug, title }))} />
       <Contents sections={p.sections.filter((s) => !s.child).map(({ id, label }) => ({ id, label }))} />
       <article className="page study">
         {p.video ? <Clip video={p.video.src} image={p.image} ratio={4 / 3} alt={p.video.alt} /> : <Art name={p.art} image={p.image} ratio={4 / 3} />}
