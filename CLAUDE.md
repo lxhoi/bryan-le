@@ -18,6 +18,7 @@
 - Chữ, dự án và link liên hệ nằm trong `content/site.ts`. Viết chữ theo cặp `l("English", "Tiếng Việt")` để nút VI / EN hoạt động.
 - Bài peopleDesk: luôn nói rõ đây là bản redesign của một app nhân sự có thật, đang được dùng nội bộ. Vai trò chỉ ghi "UX designer". Không nêu tên app cũ hay tên công ty.
 - Bài Splitwise và MyFitnessPal: vai trò chỉ ghi "UX designer". Theo yêu cầu của Hoi, không thêm lại phần nói về AI.
+- Bài Zoho CRM: chỉ làm UX cho một tính năng là cờ nhắc việc. Giữ nguyên logo và giao diện Zoho như trên Mobbin; ảnh bản mới chụp từ `prototype/deals-list` trong repo lxhoi/zoho. Link Mobbin cho từng số đếm nằm ở `docs/case-study-co-nhac-viec.md` trong repo đó.
 - Giọng tiếng Việt của case study: xưng "mình", gọi "bạn"; kể theo mạch tình huống, lý do, cách làm, đánh đổi; nối ý bằng "vì vậy", "tuy nhiên", "đổi lại" thay vì viết câu cụt; giữ các từ designer Việt hay dùng (user flow, flow, pain point, persona, audit). Không dịch từng câu từ bản tiếng Anh.
 - Cấu trúc chung của cả bốn case study: Trước và sau, Tổng quan (kèm thông tin dự án), Bối cảnh và vấn đề, Người dùng (nếu có dữ liệu), Khám phá, Định hướng, Design system (nếu có), Giải pháp, Kết quả và bài học. Mục đầu tiên luôn là các cặp cận cảnh cho thấy bản mới hơn bản gốc ở đâu.
 - Mỗi quyết định thiết kế dùng khối `decision`: vấn đề, mình chọn, đã bỏ, đánh đổi. Mỗi ý một, hai câu.

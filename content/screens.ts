@@ -354,3 +354,49 @@ export const ticketmasterClips = {
     alt: l("From the ticket page to checkout. Insurance is turned on and the total becomes $17.00, then off again. The terms are ticked, $10.00 is paid, and the order says the ticket isn’t here yet.", "Đi từ trang vé sang checkout. Bật bảo hiểm thì tổng thành $17.00, rồi tắt đi. Đánh dấu đồng ý điều khoản, trả $10.00, và đơn hàng báo vé chưa về."),
   },
 };
+
+// Zoho CRM. The current screens are from Mobbin with its credit bar cropped off. In the redesign, only the flags, the second tab and the task box are drawn on top of that same screen.
+export const zohoShots = {
+  before: {
+    image: "/work/zoho/before.webp", ratio: 1920 / 1205,
+    crop: [0.363, 0.51, 0.366], marks: [[0.381, 0.703, 0.078, 0.04]],
+    alt: l("Zoho CRM’s deals list with 14 deals. Five have a date flag, three of them on Closed Won deals. Chemel, USD 70,000, has an empty space where a flag would be.", "Danh sách 14 deal của Zoho CRM. Năm deal có cờ ngày, ba trong số đó đã Closed Won. Chemel, USD 70,000, để trống chỗ đáng lẽ có cờ."),
+  },
+  "before-closed": {
+    image: "/work/zoho/before.webp", ratio: 1920 / 1205,
+    crop: [0.363, 0.395, 0.366], marks: [[0.379, 0.453, 0.064, 0.075], [0.379, 0.589, 0.064, 0.036]],
+    alt: l("The same Zoho list: an orange Today flag on Commercial Press and red flags on Morlong Associates and Printing Dimensions, all Closed Won.", "Cũng danh sách đó của Zoho: cờ cam Today ở Commercial Press, cờ đỏ ở Morlong Associates và Printing Dimensions, cả ba đều Closed Won."),
+  },
+  after: {
+    image: "/work/zoho/after.webp", ratio: 1920 / 1205,
+    crop: [0.363, 0.51, 0.366], marks: [[0.379, 0.704, 0.08, 0.037]],
+    alt: l("The same screen with a No activity flag on the four open deals that had none, and a second tab, Open, no activity, with the number 4.", "Vẫn màn hình đó, bốn deal đang mở chưa có việc giờ có cờ No activity, và có thêm tab Open, no activity ghi số 4."),
+  },
+  "after-closed": {
+    image: "/work/zoho/after.webp", ratio: 1920 / 1205,
+    crop: [0.363, 0.395, 0.366], marks: [[0.379, 0.453, 0.064, 0.075], [0.379, 0.589, 0.064, 0.036]],
+    alt: l("The flags on the three Closed Won deals are grey and keep their dates.", "Cờ của ba deal Closed Won chuyển sang xám, vẫn giữ ngày."),
+  },
+  gap: {
+    image: "/work/zoho/gap.webp", ratio: 1920 / 1205,
+    alt: l("The Open, no activity tab lists four deals: Apex Analytics Deal, GreenBridge Logistics, King and Chemel.", "Tab Open, no activity liệt kê bốn deal: Apex Analytics Deal, GreenBridge Logistics, King và Chemel."),
+  },
+  "task-before": {
+    image: "/work/zoho/task-before.webp", ratio: 1920 / 1205,
+    crop: [0.165, 0.1, 0.42], marks: [[0.17, 0.33, 0.402, 0.104]],
+    alt: l("Zoho’s Create Task page with ten fields. Contact and Account are empty and have to be picked.", "Trang Create Task của Zoho có mười trường. Contact và Account đang trống, phải tự chọn."),
+  },
+  add: {
+    image: "/work/zoho/add.webp", ratio: 1920 / 1205,
+    crop: [0.363, 0.385, 0.366], marks: [[0.382, 0.416, 0.272, 0.288]],
+    alt: l("A small Add task box over the list, already tied to Chemel, USD 70,000, with two fields: Subject and Due Date.", "Khung nhỏ Add task ngay trên danh sách, đã gắn sẵn với Chemel, USD 70,000, có hai trường Subject và Due Date."),
+  },
+  saved: {
+    image: "/work/zoho/saved.webp", ratio: 1920 / 1205,
+    alt: l("After saving: Chemel has an orange Today flag, the tab count goes from 4 to 3 and a message says Task created for Chemel.", "Sau khi lưu: Chemel có cờ cam Today, số trên tab từ 4 còn 3 và có thông báo Task created for Chemel."),
+  },
+  today: {
+    image: "/work/zoho/today.webp", ratio: 1.6,
+    alt: l("The dropped concept: a new Today page with its own menu, typeface and colours, saying $410,000 is waiting on you.", "Concept đã bỏ: một trang Today mới với menu, font và màu riêng, mở đầu bằng $410,000 is waiting on you."),
+  },
+} satisfies Record<string, Screen>;

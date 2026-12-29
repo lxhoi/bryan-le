@@ -1,5 +1,5 @@
 // All the words and pictures on the site live in this file.
-// Everything below is placeholder content, except peopleDesk, Splitwise, MyFitnessPal and Ticketmaster (see peopledesk.ts, splitwise.ts, myfitnesspal.ts and ticketmaster.ts): replace it with your own.
+// Everything below is placeholder content, except peopleDesk, Splitwise, MyFitnessPal, Ticketmaster and Zoho CRM (see peopledesk.ts, splitwise.ts, myfitnesspal.ts, ticketmaster.ts and zoho.ts): replace it with your own.
 //
 // Words come in pairs: l("English", "Tiếng Việt"). A plain "string" shows in both languages.
 //
@@ -12,6 +12,7 @@ import { peopledesk } from "./peopledesk";
 import { splitwise } from "./splitwise";
 import { l, type Text } from "./text";
 import { ticketmaster } from "./ticketmaster";
+import { zoho } from "./zoho";
 
 export type Art =
   | "sun" | "orbit" | "bars" | "dots" | "tiles" | "waves" | "curve" | "steps";
@@ -145,6 +146,7 @@ export const projects: Project[] = [
   splitwise,
   myfitnesspal,
   ticketmaster,
+  zoho,
 ];
 
 export type Note = { text: Text; from: Text };
