@@ -1,5 +1,5 @@
 // All the words and pictures on the site live in this file.
-// Everything below is placeholder content, except peopleDesk, Splitwise, MyFitnessPal, Ticketmaster and Zoho CRM (see peopledesk.ts, splitwise.ts, myfitnesspal.ts, ticketmaster.ts and zoho.ts): replace it with your own.
+// Everything below is placeholder content, except peopleDesk, Splitwise, MyFitnessPal, Ticketmaster, Zoho CRM and Faire (see peopledesk.ts, splitwise.ts, myfitnesspal.ts, ticketmaster.ts, zoho.ts and faire.ts): replace it with your own.
 //
 // Words come in pairs: l("English", "Tiếng Việt"). A plain "string" shows in both languages.
 //
@@ -7,6 +7,7 @@
 // and set `image: "/work/one.jpg"`. Without `image`, the drawn `art` is shown.
 
 import type { IconName } from "@/components/Icon";
+import { faire } from "./faire";
 import { myfitnesspal } from "./myfitnesspal";
 import { peopledesk } from "./peopledesk";
 import { splitwise } from "./splitwise";
@@ -146,6 +147,7 @@ export const projects: Project[] = [
   myfitnesspal,
   ticketmaster,
   zoho,
+  faire,
 ];
 
 export type Note = { text: Text; from: Text };

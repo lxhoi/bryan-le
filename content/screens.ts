@@ -396,3 +396,50 @@ export const zohoShots = {
     alt: l("After saving: Chemel has an orange Today flag, the tab count goes from 4 to 3 and a message says Task created for Chemel.", "Sau khi lưu: Chemel có cờ cam Today, số trên tab từ 4 còn 3 và có thông báo Task created for Chemel."),
   },
 } satisfies Record<string, Screen>;
+
+// Faire. The current screens are from Mobbin with its credit bar cropped off. The new ones are captured from the prototype in the lxhoi/faire repo; "minimum-after" is the same page further down.
+export const faireShots = {
+  before: {
+    image: "/work/faire/before.webp", ratio: 1920 / 1200,
+    marks: [[0.122, 0.33, 0.026, 0.51], [0.605, 0.9, 0.272, 0.077]],
+    alt: l("Faire’s cart with three brands. All checkboxes are empty, but the bar at the bottom says 2 brands are ready, order total $98.00, Checkout 2 brands.", "Giỏ hàng Faire có ba thương hiệu. Mọi ô tick đều trống, nhưng thanh dưới ghi 2 thương hiệu đã sẵn sàng, tổng $98.00, nút Checkout 2 brands."),
+  },
+  "total-before": {
+    image: "/work/faire/total-before.webp", ratio: 1920 / 1200,
+    crop: [0.4, 0.44, 0.54], marks: [[0.681, 0.444, 0.18, 0.042], [0.608, 0.908, 0.06, 0.068]],
+    alt: l("Faire’s cart with Lady May Tallow opened: item total $180, a 10% code takes off $18, the Welcome Offer $90, brand total $72. The bar below shows an order total of $98.00.", "Giỏ hàng Faire khi mở Lady May Tallow: tiền hàng $180, mã 10% giảm $18, Welcome Offer giảm $90, tổng thương hiệu $72. Thanh dưới ghi tổng đơn $98.00."),
+  },
+  after: {
+    image: "/work/faire/after.webp", ratio: 1920 / 1200,
+    crop: [0.4, 0.11, 0.58], marks: [[0.675, 0.205, 0.221, 0.385]],
+    alt: l("New cart: Annie B’s and Lady May Tallow are ticked. The summary lists $36, $180, a Welcome Offer of minus $108, a total of $108 before shipping, and Check out 2 brands.", "Giỏ hàng mới: Annie B’s và Lady May Tallow được tick. Bảng tóm tắt ghi $36, $180, Welcome Offer giảm $108, tổng $108 chưa gồm ship và nút Check out 2 brands."),
+  },
+  saved: {
+    image: "/work/faire/saved.webp", ratio: 1920 / 1200,
+    alt: l("New cart after Lady May Tallow is saved for later: one brand is ticked, the total is $18.00 and the button says Check out 1 brand.", "Giỏ hàng mới sau khi để dành Lady May Tallow: một thương hiệu được tick, tổng $18.00, nút ghi Check out 1 brand."),
+  },
+  "minimum-before": {
+    image: "/work/faire/minimum-before.webp", ratio: 1920 / 1200,
+    crop: [0.5, 0.6, 0.4], marks: [[0.665, 0.74, 0.212, 0.133]],
+    alt: l("Faire’s cart: Three Bluebirds shows $99 minimum, $96 to go, and a greyed-out Proceed to checkout button.", "Giỏ hàng Faire: Three Bluebirds ghi $99 minimum, $96 to go, kèm nút Proceed to checkout màu xám."),
+  },
+  "minimum-after": {
+    image: "/work/faire/minimum-after.webp", ratio: 1920 / 1200,
+    crop: [0.093, 0.45, 0.55], marks: [[0.099, 0.689, 0.536, 0.232]],
+    alt: l("New cart, group Below the brand’s minimum: Add $96.00 to order from this brand, then three sets with Add buttons. The $96 starter set says reaches minimum.", "Giỏ hàng mới, nhóm Below the brand’s minimum: Add $96.00 to order from this brand, bên dưới là ba bộ khăn có nút Add. Starter set $96 ghi reaches minimum."),
+  },
+  "minimum-met": {
+    image: "/work/faire/minimum-met.webp", ratio: 1920 / 1200,
+    alt: l("New cart with three brands ticked. Three Bluebirds says $99.00 minimum reached, and the button says Check out 3 brands.", "Giỏ hàng mới có ba thương hiệu được tick. Three Bluebirds ghi $99.00 minimum reached, nút ghi Check out 3 brands."),
+  },
+  "shipping-before": {
+    image: "/work/faire/shipping-before.webp", ratio: 1920 / 1200,
+    crop: [0.6, 0.08, 0.36], marks: [[0.632, 0.28, 0.266, 0.075]],
+    alt: l("Faire’s checkout for Annie B’s: subtotal $36, Welcome Offer minus $18, estimated shipping $14, brand total $32.", "Trang thanh toán đơn Annie B’s của Faire: tiền hàng $36, Welcome Offer giảm $18, phí ship ước tính $14, tổng $32."),
+  },
+  "shipping-after": {
+    image: "/work/faire/shipping-after.webp", ratio: 1920 / 1200,
+    crop: [0.6, 0.12, 0.36], marks: [[0.675, 0.328, 0.221, 0.14]],
+    alt: l("New cart with ZIP 94025: shipping is $14 for Annie B’s and $16 for Lady May Tallow, $30 in the summary, estimated total $138.", "Giỏ hàng mới khi nhập ZIP 94025: phí ship $14 cho Annie B’s, $16 cho Lady May Tallow, tóm tắt ghi $30, tổng ước tính $138."),
+  },
+} satisfies Record<string, Screen>;
