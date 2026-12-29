@@ -113,8 +113,8 @@ main { padding: var(--start) calc(var(--gutter) + var(--ask)) 0 var(--side); tra
 .art-rise { animation: rise 1.6s var(--ease) both; }
 
 /* Work */
-.work { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.work-col { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.work { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 88%; }
+.work-col { display: flex; flex-direction: column; gap: 52px; min-width: 0; }
 .card { display: block; animation: arrive 0.7s calc(var(--i) * 60ms) var(--ease) both; }
 .card-line { display: flex; gap: 8px; margin-top: 8px; }
 .card-line span { color: var(--ink-3); }
@@ -322,7 +322,7 @@ main:has(.study) { padding-right: calc(var(--side) + var(--ask)); }
   .side a[aria-current] { padding-left: 6px; }
   .side a::before { display: none; }
   .ask { width: 100%; border: 0; }
-  .work { display: flex; flex-direction: column; gap: 28px; }
+  .work { display: flex; flex-direction: column; gap: 40px; width: auto; }
   .work-col { display: contents; }
   .bio h1 { font-size: 33px; }
   .study h1 { font-size: 37.4px; }
