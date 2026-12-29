@@ -8,7 +8,7 @@ import { l } from "./text";
 
 const pictures = "/work/zoho";
 const today = l("Zoho CRM today", "Zoho CRM hiện tại");
-const concept = l("My redesign", "Bản mình thiết kế lại");
+const concept = l("My redesign", "Bản tôi thiết kế lại");
 
 export const zoho: Project = {
   slug: "zoho",
@@ -50,7 +50,7 @@ export const zoho: Project = {
       label: l("Before and after", "Trước và sau"),
       title: l("Same Zoho screen. Now the empty space says something.", "Vẫn màn hình Zoho đó, nhưng giờ chỗ trống biết lên tiếng."),
       body: [
-        l("The flag beside a deal’s name shows the date of its task. I kept the logo, layout, colours and wording around it, and changed only how the flag behaves.", "Lá cờ cạnh tên deal cho biết ngày của việc cần làm. Mình giữ nguyên logo, bố cục, màu sắc và mọi thứ xung quanh, chỉ thay đổi cách lá cờ hoạt động."),
+        l("The flag beside a deal’s name shows the date of its task. I kept the logo, layout, colours and wording around it, and changed only how the flag behaves.", "Lá cờ cạnh tên deal cho biết ngày của việc cần làm. Tôi giữ nguyên logo, bố cục, màu sắc và mọi thứ xung quanh, chỉ thay đổi cách lá cờ hoạt động."),
       ],
       highlights: {
         before: today,
@@ -94,7 +94,7 @@ export const zoho: Project = {
       label: l("Scope", "Phạm vi"),
       title: l("One flag, one screen, UX only.", "Một lá cờ, một màn hình, chỉ làm UX."),
       body: [
-        l("Everything I noticed but didn’t touch is listed too, so it is clear where this work stops.", "Những điều mình thấy nhưng không đụng tới cũng ghi ra đây, để rõ bài này dừng ở đâu."),
+        l("Everything I noticed but didn’t touch is listed too, so it is clear where this work stops.", "Những điều tôi thấy nhưng không đụng tới cũng ghi ra đây, để rõ bài này dừng ở đâu."),
       ],
       groups: [
         { title: l("In scope", "Trong phạm vi"), moved: true, items: [l("When the flag appears and what it says", "Khi nào cờ xuất hiện và cờ nói gì"), l("A tab for open deals with no activity", "Tab riêng cho deal đang mở chưa có việc"), l("Adding a task from the flag", "Thêm việc ngay từ lá cờ")] },
@@ -109,14 +109,14 @@ export const zoho: Project = {
       label: l("Context and problem", "Bối cảnh và vấn đề"),
       title: l("No flag can mean “all fine” or “forgotten”.", "Không có cờ nghĩa là đang ổn, hay là đã bị quên?"),
       body: [
-        l("I compared four parts of Zoho CRM before choosing. The flag won because it hides the thing a salesperson most needs to know, on a screen made for scanning, and because it can be fixed without touching the look.", "Trước khi chọn, mình so bốn phần của Zoho CRM. Lá cờ được chọn vì nó giấu đúng điều người bán hàng cần biết nhất, lại nằm ở màn hình dùng để lướt nhanh, và sửa được mà không cần đụng tới giao diện."),
+        l("I compared four parts of Zoho CRM before choosing. The flag won because it hides the thing a salesperson most needs to know, on a screen made for scanning, and because it can be fixed without touching the look.", "Trước khi chọn, tôi so bốn phần của Zoho CRM. Lá cờ được chọn vì nó giấu đúng điều người bán hàng cần biết nhất, lại nằm ở màn hình dùng để lướt nhanh, và sửa được mà không cần đụng tới giao diện."),
       ],
       compare: {
         before: l("What the screen shows", "Màn hình cho thấy gì"),
-        after: l("Why I chose it, or not", "Vì sao chọn, hoặc không"),
+        after: l("Why I chose it, or not", "Vì sao tôi chọn, hoặc không"),
         rows: [
           { label: l("Flags in the deals list", "Cờ ở danh sách deal"), before: l("4 of 6 open deals have no flag, 3 of 5 flags are on won deals", "4 trên 6 deal đang mở không có cờ, 3 trên 5 cờ nằm ở deal đã thắng"), after: l("Chosen. The gap is invisible, so nobody knows to look for it", "Chọn. Chỗ thiếu không nhìn thấy được, nên chẳng ai biết mà đi tìm") },
-          { label: "Workqueue", before: l("8 tasks, no deal amount, record names cut off", "8 việc, không có giá trị deal, tên khách bị cắt"), after: l("Not chosen. It lists tasks that exist; my problem is the ones that don’t", "Không chọn. Màn này liệt kê việc đã có, còn vấn đề mình thấy là việc chưa có") },
+          { label: "Workqueue", before: l("8 tasks, no deal amount, record names cut off", "8 việc, không có giá trị deal, tên khách bị cắt"), after: l("Not chosen. It lists tasks that exist; my problem is the ones that don’t", "Không chọn. Màn này liệt kê việc đã có, còn vấn đề tôi thấy là việc chưa có") },
           { label: "Create Deal", before: l("16 fields, Next Step is optional and has no date", "16 trường, Next Step không bắt buộc và không có ngày"), after: l("Not chosen. It helps only new deals, not the ones already in the list", "Không chọn. Chỉ giúp được deal mới, không giúp deal đang nằm trong danh sách") },
           { label: l("Contact page", "Trang contact"), before: l("18 related lists, 2 with a count", "18 related list, 2 mục có số đếm"), after: l("Not chosen. Slow to scan, but it doesn’t hide a deal", "Không chọn. Khó lướt, nhưng không làm sót deal") },
         ],
@@ -128,26 +128,26 @@ export const zoho: Project = {
       label: l("Research", "Khám phá"),
       title: l("Others do warn you. Few say what is missing.", "App khác có cảnh báo, nhưng ít nơi nói rõ đang thiếu gì."),
       body: [
-        l("My first diagnosis was wrong. I thought Zoho had no place for today’s work, then found Workqueue, already filtered to “Today & Overdue”. The list of tasks was there all along. What it can’t show is a task nobody created.", "Chẩn đoán đầu tiên của mình bị sai. Mình tưởng Zoho thiếu chỗ xem việc hôm nay, xem tiếp mới thấy Workqueue, lọc sẵn “Today & Overdue”. Danh sách việc vẫn luôn ở đó. Thứ nó không thể cho thấy là việc mà chưa ai tạo."),
+        l("My first diagnosis was wrong. I thought Zoho had no place for today’s work, then found Workqueue, already filtered to “Today & Overdue”. The list of tasks was there all along. What it can’t show is a task nobody created.", "Chẩn đoán đầu tiên của tôi bị sai. Tôi tưởng Zoho thiếu chỗ xem việc hôm nay, xem tiếp mới thấy Workqueue, lọc sẵn “Today & Overdue”. Danh sách việc vẫn luôn ở đó. Thứ nó không thể cho thấy là việc mà chưa ai tạo."),
       ],
       compare: {
-        before: l("What I learned", "Học được gì"),
-        after: l("What I changed", "Đổi gì trong thiết kế"),
+        before: l("What I learned", "Tôi học được gì"),
+        after: l("What I changed", "Tôi đổi gì trong thiết kế"),
         rows: [
           { label: "Pipedrive", before: l("A yellow triangle on the deal, but it doesn’t say what is wrong", "Có tam giác vàng trên deal, nhưng không nói thiếu gì"), after: l("Words instead of an icon", "Dùng chữ thay vì icon") },
           { label: "HubSpot", before: l("“No activity scheduled”, in plain words", "Ghi hẳn “No activity scheduled”"), after: l("“No activity”, and you can click it", "“No activity”, và bấm vào được") },
           { label: l("Zoho itself", "Chính Zoho"), before: l("An Activities filter exists, for people who already suspect a gap", "Có bộ lọc Activities, dành cho người đã nghi là thiếu"), after: l("The gap shows by itself, no filter needed", "Chỗ thiếu tự hiện ra, không cần lọc") },
         ],
       },
-      source: l("Pipedrive, HubSpot and Zoho CRM, from screenshots on Mobbin. I haven’t seen Zoho’s Activities filter opened, so its options are not verified.", "Pipedrive, HubSpot và Zoho CRM, xem qua ảnh chụp trên Mobbin. Mình chưa thấy ảnh bộ lọc Activities của Zoho lúc mở ra, nên các lựa chọn bên trong cần kiểm chứng."),
+      source: l("Pipedrive, HubSpot and Zoho CRM, from screenshots on Mobbin. I haven’t seen Zoho’s Activities filter opened, so its options are not verified.", "Pipedrive, HubSpot và Zoho CRM, xem qua ảnh chụp trên Mobbin. Tôi chưa thấy ảnh bộ lọc Activities của Zoho lúc mở ra, nên các lựa chọn bên trong cần kiểm chứng."),
     },
     {
       id: "direction",
       label: l("Direction", "Định hướng"),
-      title: l("I redesigned the whole app first. Then I put it aside.", "Ban đầu mình vẽ lại cả app, rồi bỏ."),
+      title: l("I redesigned the whole app first. Then I put it aside.", "Ban đầu tôi vẽ lại cả app, rồi bỏ."),
       body: [
         l("The first concept had a new Today page, a new menu and a new look. It answered the question, but it also asked every Zoho user to learn a new product, and with so much changed at once you couldn’t tell which part helped.", "Concept đầu tiên có trang Today mới, menu mới, giao diện mới. Nó trả lời được câu hỏi, nhưng lại bắt người đang dùng Zoho học lại gần như một app khác. Mà đổi nhiều thứ cùng lúc thì cũng không biết phần nào thật sự có ích."),
-        l("So I went back to Zoho’s own screen and asked what the smallest change could be. The answer was already there: the flag, which only needed to speak in one more case.", "Vì vậy mình quay lại màn hình của Zoho và tự hỏi thay đổi nhỏ nhất có thể là gì. Câu trả lời có sẵn ở đó: lá cờ, chỉ cần nó lên tiếng thêm trong một trường hợp nữa."),
+        l("So I went back to Zoho’s own screen and asked what the smallest change could be. The answer was already there: the flag, which only needed to speak in one more case.", "Vì vậy tôi quay lại màn hình của Zoho và tự hỏi thay đổi nhỏ nhất có thể là gì. Câu trả lời có sẵn ở đó: lá cờ, chỉ cần nó lên tiếng thêm trong một trường hợp nữa."),
       ],
       figures: [
         {
@@ -176,7 +176,7 @@ export const zoho: Project = {
           { label: l("The task box", "Khung thêm việc"), before: l("The Sort box, form fields and the green success message", "Khung Sort, ô nhập liệu và thông báo thành công màu xanh"), after: l("It opens beside what you clicked, like Sort does", "Mở ra ngay cạnh chỗ bạn bấm, giống như Sort") },
         ],
       },
-      source: l("Shapes and colours sampled from Zoho CRM screens on Mobbin. New words are set in Figtree, the closest free typeface I found to Zoho’s.", "Hình dạng và màu lấy mẫu từ màn hình Zoho CRM trên Mobbin. Phần chữ mới dùng Figtree, font miễn phí gần với chữ của Zoho nhất mà mình tìm được."),
+      source: l("Shapes and colours sampled from Zoho CRM screens on Mobbin. New words are set in Figtree, the closest free typeface I found to Zoho’s.", "Hình dạng và màu lấy mẫu từ màn hình Zoho CRM trên Mobbin. Phần chữ mới dùng Figtree, font miễn phí gần với chữ của Zoho nhất mà tôi tìm được."),
     },
     {
       id: "solution",
@@ -233,7 +233,7 @@ export const zoho: Project = {
           decision: {
             problem: l("The same red means “you may lose this” and “there is some paperwork left”.", "Cùng một màu đỏ mà vừa là “có thể mất deal này” vừa là “còn chút việc cần dọn”."),
             choice: l("Grey on closed deals. The date stays.", "Dùng màu xám cho deal đã đóng, vẫn giữ ngày."),
-            dropped: l("Removing the flag. The task still exists, and hiding it repeats the problem I am fixing.", "Bỏ hẳn cờ. Việc vẫn còn đó, giấu đi thì lại lặp đúng vấn đề mình đang sửa."),
+            dropped: l("Removing the flag. The task still exists, and hiding it repeats the problem I am fixing.", "Bỏ hẳn cờ. Việc vẫn còn đó, giấu đi thì lại lặp đúng vấn đề tôi đang sửa."),
             cost: l("A late task on a won deal, such as an invoice, is easier to miss. Teams that do a lot after the sale may want the colour back.", "Việc trễ ở deal đã thắng, ví dụ gửi hóa đơn, sẽ dễ bị sót hơn. Đội có nhiều việc sau bán hàng có thể muốn giữ màu."),
           },
         },
@@ -265,7 +265,7 @@ export const zoho: Project = {
         {
           ...shot.saved,
           title: l("After saving, you are still in the list", "Lưu xong, bạn vẫn ở trong danh sách"),
-          caption: l("Chemel now has a Today flag and the tab goes from 4 to 3. The task text is an example I wrote.", "Chemel giờ có cờ Today, còn số trên tab từ 4 xuống 3. Nội dung việc là ví dụ mình tự viết."),
+          caption: l("Chemel now has a Today flag and the tab goes from 4 to 3. The task text is an example I wrote.", "Chemel giờ có cờ Today, còn số trên tab từ 4 xuống 3. Nội dung việc là ví dụ tôi tự viết."),
         },
       ],
       source: l("Zoho screen from Mobbin. Zoho may have a shorter way to add a task that Mobbin doesn’t show.", "Màn hình Zoho lấy từ Mobbin. Có thể Zoho có cách thêm việc ngắn hơn mà Mobbin không có ảnh."),
@@ -276,7 +276,7 @@ export const zoho: Project = {
       label: l("Results and lessons", "Kết quả và bài học"),
       title: l("The gap is visible now. Whether people act on it is not known yet.", "Chỗ thiếu đã nhìn thấy được. Người dùng có làm gì với nó không thì chưa biết."),
       body: [
-        l("Next, I would show both lists to five people who sell with a CRM and ask one thing: which deal would you work on first, and why? I would time the answer and count how many mention a deal with no activity.", "Bước tiếp theo, mình muốn đưa cả hai danh sách cho năm người đang bán hàng bằng CRM và hỏi một câu: bạn sẽ xử lý deal nào trước, vì sao? Mình sẽ đo thời gian trả lời và đếm xem bao nhiêu người nhắc tới deal chưa có việc."),
+        l("Next, I would show both lists to five people who sell with a CRM and ask one thing: which deal would you work on first, and why? I would time the answer and count how many mention a deal with no activity.", "Bước tiếp theo, tôi muốn đưa cả hai danh sách cho năm người đang bán hàng bằng CRM và hỏi một câu: bạn sẽ xử lý deal nào trước, vì sao? Tôi sẽ đo thời gian trả lời và đếm xem bao nhiêu người nhắc tới deal chưa có việc."),
       ],
       compare: {
         before: today,
@@ -289,7 +289,7 @@ export const zoho: Project = {
       },
       groups: [
         { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of four parts of Zoho CRM", "Audit bốn phần của Zoho CRM"), l("Rules for five kinds of flag", "Quy tắc cho năm loại cờ"), l("A prototype on Zoho’s own screen, usable by keyboard", "Bản chạy thử trên chính màn hình Zoho, dùng được bằng bàn phím")] },
-        { title: l("Limits", "Còn hạn chế"), items: [l("Not tested with salespeople, or with hundreds of deals", "Chưa test với người bán hàng, cũng chưa thử với hàng trăm deal"), l("A task saved on the account doesn’t count. King may have two, but the names are cut off in the screenshot", "Việc gắn ở account thì chưa được tính. King có thể đang có hai việc như vậy, nhưng tên trong ảnh bị cắt nên mình chưa chắc"), l("What Zoho does today when you click a flag is not verified", "Chưa kiểm chứng được hiện nay bấm vào cờ của Zoho thì có gì")] },
+        { title: l("Limits", "Còn hạn chế"), items: [l("Not tested with salespeople, or with hundreds of deals", "Chưa test với người bán hàng, cũng chưa thử với hàng trăm deal"), l("A task saved on the account doesn’t count. King may have two, but the names are cut off in the screenshot", "Việc gắn ở account thì chưa được tính. King có thể đang có hai việc như vậy, nhưng tên trong ảnh bị cắt nên tôi chưa chắc"), l("What Zoho does today when you click a flag is not verified", "Chưa kiểm chứng được hiện nay bấm vào cờ của Zoho thì có gì")] },
         { title: l("Lessons", "Bài học rút ra"), items: [l("Look at what a screen leaves out, not only at what it shows", "Xem cả thứ màn hình không nói, đừng chỉ xem thứ nó đang hiện"), l("Try the smallest change inside the current product before drawing a new one", "Thử thay đổi nhỏ nhất trong sản phẩm hiện có trước khi vẽ cái mới")] },
       ],
       source: l("The table counts what is on the screens; it is not a result from users. The Zoho CRM name, logo and interface, and the other products named here, belong to their owners. Zoho screens are from Mobbin, used for comment.", "Bảng trên là số đếm trên màn hình, không phải kết quả với người dùng. Tên, logo và giao diện Zoho CRM cùng các sản phẩm được nhắc tới thuộc về chủ sở hữu tương ứng. Ảnh màn hình Zoho lấy từ Mobbin, dùng để bình luận."),

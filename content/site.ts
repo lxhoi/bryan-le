@@ -161,7 +161,7 @@ export const notes: Note[] = [
 ];
 
 export const about = {
-  intro: l("Hi, I’m Bryan. I design products and build them too.", "Chào, mình là Bryan. Mình thiết kế sản phẩm và tự tay xây dựng chúng."),
+  intro: l("Hi, I’m Bryan. I design products and build them too.", "Chào, tôi là Bryan. Tôi thiết kế sản phẩm và tự tay xây dựng chúng."),
   body: [
     l("Use this paragraph for what you do now and the kind of problems you like working on.", "Dùng đoạn này để nói công việc hiện tại và loại vấn đề bạn thích giải quyết."),
     l("Use this one for how you got here, and what you do away from the screen.", "Dùng đoạn này để kể bạn đã đến đây thế nào, và bạn làm gì khi rời màn hình."),
@@ -189,7 +189,7 @@ export const ask = {
   greeting: l("Hey, ask away.", "Chào bạn, cứ hỏi nhé."),
   questions: [
     { q: l("What are you working on now?", "Bạn đang làm gì?"), a: l("Placeholder answer: a sentence or two on your current role or project.", "Câu trả lời mẫu: một hai câu về vai trò hoặc dự án hiện tại.") },
-    { q: l("Which project should I read first?", "Mình nên đọc dự án nào trước?"), a: l("Placeholder answer: point to the case study you are proudest of, and say why.", "Câu trả lời mẫu: chỉ ra dự án bạn tự hào nhất và nói lý do.") },
+    { q: l("Which project should I read first?", "Nên đọc dự án nào trước?"), a: l("Placeholder answer: point to the case study you are proudest of, and say why.", "Câu trả lời mẫu: chỉ ra dự án bạn tự hào nhất và nói lý do.") },
     { q: l("Are you open to new work?", "Bạn có nhận việc mới không?"), a: l("Placeholder answer: say what you are looking for and how to reach you.", "Câu trả lời mẫu: nói bạn đang tìm gì và cách liên hệ với bạn.") },
   ],
 };

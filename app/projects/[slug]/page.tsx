@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const Why = ({ problem, choice, dropped, cost }: Decision) => (
   <dl className="why">
     <div><dt><T text={l("Problem", "Vấn đề")} /></dt><dd><T text={problem} /></dd></div>
-    <div data-tone="new"><dt><T text={l("My choice", "Mình chọn")} /></dt><dd><T text={choice} /></dd></div>
+    <div data-tone="new"><dt><T text={l("My choice", "Tôi chọn")} /></dt><dd><T text={choice} /></dd></div>
     <div><dt><T text={l("Dropped", "Đã bỏ")} /></dt><dd><T text={dropped} /></dd></div>
     <div><dt><T text={l("Trade-off", "Đánh đổi")} /></dt><dd><T text={cost} /></dd></div>
   </dl>

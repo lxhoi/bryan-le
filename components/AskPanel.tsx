@@ -53,7 +53,7 @@ export function AskPanel({ onClose }: { onClose: () => void }) {
           ))}
         </ul>
         <div className="ask-mail">
-          <p>{t(l("Something else? Get in touch:", "Muốn hỏi thêm? Liên hệ mình:"))}</p>
+          <p>{t(l("Something else? Get in touch:", "Muốn hỏi thêm? Liên hệ tôi:"))}</p>
           {contacts.map((c) => (
             <a key={en(c.label)} href={c.url} {...(c.url.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>{t(c.label)}</a>
           ))}

@@ -9,7 +9,7 @@ import { l } from "./text";
 
 const pictures = "/work/ticketmaster";
 const today = l("Ticketmaster today", "Ticketmaster hiện tại");
-const concept = l("My redesign", "Bản mình thiết kế lại");
+const concept = l("My redesign", "Bản tôi thiết kế lại");
 
 export const ticketmaster: Project = {
   slug: "ticketmaster",
@@ -33,7 +33,7 @@ export const ticketmaster: Project = {
   meta: [
     { icon: "person", label: l("Role", "Vai trò"), value: "UX designer", note: l("Audit, competitor review, flows, screens", "Audit, nghiên cứu đối thủ, user flow, thiết kế màn hình") },
     { icon: "figma", label: l("Tools", "Công cụ"), value: l("Figma, web prototype", "Figma, bản chạy thử trên web"), note: l("Prototype in HTML, CSS and JavaScript", "Bản chạy thử bằng HTML, CSS và JavaScript") },
-    { icon: "talk", label: l("Brief", "Đề bài"), value: l("A four-week course outline", "Khung bài tập bốn tuần"), note: l("The app and the problem are my choice", "App và vấn đề do mình chọn") },
+    { icon: "talk", label: l("Brief", "Đề bài"), value: l("A four-week course outline", "Khung bài tập bốn tuần"), note: l("The app and the problem are my choice", "App và vấn đề do tôi chọn") },
     { icon: "screen", label: l("Platform", "Nền tảng"), value: "iOS", note: l("Keeps the logo, black bar and blue", "Giữ logo, thanh đen và màu xanh của app") },
     { icon: "people", label: l("Relation to Ticketmaster", "Liên hệ với Ticketmaster"), value: l("Independent concept", "Concept tự làm"), note: l("Not made for, or connected to, Ticketmaster", "Không làm cho Ticketmaster và không liên kết") },
     { icon: "flask", label: l("Status", "Tình trạng"), value: l("Working prototype", "Bản chạy thử"), note: l("Not tested with users yet", "Chưa test với người dùng") },
@@ -89,7 +89,7 @@ export const ticketmaster: Project = {
         l("So this concept follows one rule: anything that could make the ticket useless is shown before you pay.", "Vì vậy, concept này đi theo một nguyên tắc: điều gì có thể khiến tấm vé thành vô dụng thì phải cho người mua thấy trước khi trả tiền."),
       ],
       facts: true,
-      source: l("Ticketmaster iOS, screens on Mobbin. Why the two dates differ is unknown; a time zone could be the cause.", "Ticketmaster iOS, xem trên Mobbin. Mình chưa biết vì sao hai ngày khác nhau, cũng có thể là do múi giờ."),
+      source: l("Ticketmaster iOS, screens on Mobbin. Why the two dates differ is unknown; a time zone could be the cause.", "Ticketmaster iOS, xem trên Mobbin. Tôi chưa biết vì sao hai ngày khác nhau, cũng có thể là do múi giờ."),
     },
     {
       id: "problem",
@@ -97,7 +97,7 @@ export const ticketmaster: Project = {
       title: l("Three questions decide whether the ticket works.", "Ba câu hỏi quyết định tấm vé có dùng được không."),
       body: [
         l("The app does have the answers, but in three places, and the buyer has to put them together. Meanwhile a $7 insurance offer takes 211 words in the middle of checkout.", "App có câu trả lời, nhưng rải ở ba chỗ và người mua phải tự ghép lại. Trong khi đó, lời mời mua bảo hiểm $7 dài tới 211 từ lại nằm ngay giữa checkout."),
-        l("I nearly told a different story. The price seemed to jump from $10 to $19.75, so I started with fees. Then I checked the teams and seats: those were two separate orders. In this one the price never changes, so I dropped that direction.", "Suýt nữa mình kể một câu chuyện khác. Ban đầu giá trông như nhảy từ $10 lên $19.75, nên mình đi theo hướng phí ẩn. Đến khi đối chiếu tên đội và số ghế thì hóa ra đó là hai đơn khác nhau. Ở đơn này giá không hề đổi, nên mình bỏ hẳn hướng đó."),
+        l("I nearly told a different story. The price seemed to jump from $10 to $19.75, so I started with fees. Then I checked the teams and seats: those were two separate orders. In this one the price never changes, so I dropped that direction.", "Suýt nữa tôi kể một câu chuyện khác. Ban đầu giá trông như nhảy từ $10 lên $19.75, nên tôi đi theo hướng phí ẩn. Đến khi đối chiếu tên đội và số ghế thì hóa ra đó là hai đơn khác nhau. Ở đơn này giá không hề đổi, nên tôi bỏ hẳn hướng đó."),
       ],
       compare: {
         before: today,
@@ -126,18 +126,18 @@ export const ticketmaster: Project = {
           { label: l("First time buying resale", "Người lần đầu mua vé bán lại"), before: l("To understand why they paid and still have no ticket", "Hiểu vì sao trả tiền rồi mà chưa có vé"), after: l("Uses everyday words, no industry terms", "Dùng câu thường ngày, tránh từ của ngành") },
         ],
       },
-      source: l("Personas inferred from roles in the audit. They are assumptions, nobody has been interviewed yet.", "Persona suy ra từ các vai trò trong audit. Đây là giả định, mình chưa phỏng vấn ai."),
+      source: l("Personas inferred from roles in the audit. They are assumptions, nobody has been interviewed yet.", "Persona suy ra từ các vai trò trong audit. Đây là giả định, tôi chưa phỏng vấn ai."),
     },
     {
       id: "research",
       label: l("Research", "Khám phá"),
       title: l("How do other apps talk about something that arrives later?", "Các app khác nói về thứ “trả tiền trước, nhận sau” như thế nào?"),
       body: [
-        l("Each app answered a part. None of the screens I saw put the delivery date next to the start of the event, so that part I had to design.", "Mỗi app trả lời được một phần. Nhưng trong những màn hình mình xem, chưa app nào đặt hạn giao vé cạnh giờ sự kiện, nên phần đó mình phải tự thiết kế."),
+        l("Each app answered a part. None of the screens I saw put the delivery date next to the start of the event, so that part I had to design.", "Mỗi app trả lời được một phần. Nhưng trong những màn hình tôi xem, chưa app nào đặt hạn giao vé cạnh giờ sự kiện, nên phần đó tôi phải tự thiết kế."),
       ],
       compare: {
-        before: l("What I learned", "Học được gì"),
-        after: l("What I changed", "Đổi gì trong thiết kế"),
+        before: l("What I learned", "Tôi học được gì"),
+        after: l("What I changed", "Tôi đổi gì trong thiết kế"),
         rows: [
           { label: "SeatGeek, StubHub", before: l("Ticket conditions sit right above the button", "Điều kiện của vé nằm ngay trên nút bấm"), after: l("Three conditions on the ticket page, and again under the amount in checkout", "Ba điều kiện hiện ở trang vé, và ngay dưới số tiền ở checkout") },
           { label: "Agoda", before: l("A policy can be drawn as a timeline", "Chính sách có thể vẽ thành một đường thời gian"), after: l("The Gate line, from today to the gate", "Gate line, đường thời gian từ hôm nay tới giờ vào cổng") },
@@ -151,7 +151,7 @@ export const ticketmaster: Project = {
       label: l("Card sorting and structure", "Card sorting và IA"),
       title: l("The app sorts by department. Buyers sort by question.", "App xếp theo bộ phận, còn người mua nghĩ theo câu hỏi."),
       body: [
-        l("The 33 cards use the buyer’s words, such as “Which app gets me in?”, and were sorted into six groups inside the project. The groups came out as questions, not as delivery, payment and insurance. The three screens stay; four things moved.", "Bộ 33 thẻ viết bằng lời của người mua, ví dụ “Vào cổng bằng app nào”, dự án tự xếp thành sáu nhóm. Kết quả là sáu câu hỏi, chứ không phải giao vé, thanh toán, bảo hiểm như app đang chia. Ba màn hình vẫn giữ nguyên, chỉ có bốn chỗ được chuyển."),
+        l("The 33 cards use the buyer’s words, such as “Which app gets me in?”, and I sorted them into six groups. The groups came out as questions, not as delivery, payment and insurance. The three screens stay; four things moved.", "Bộ 33 thẻ viết bằng lời của người mua, ví dụ “Vào cổng bằng app nào”, tôi xếp thành sáu nhóm. Kết quả là sáu câu hỏi, chứ không phải giao vé, thanh toán, bảo hiểm như app đang chia. Ba màn hình vẫn giữ nguyên, chỉ có bốn chỗ được chuyển."),
       ],
       groups: [
         { title: l("Will this ticket work? 6 cards", "Vé này có dùng được không? 6 thẻ"), moved: true, items: [l("Arrival, entry app, refunds, now side by side", "Hạn vé, app vào cổng, hoàn tiền, giờ nằm cạnh nhau")] },
@@ -185,7 +185,7 @@ export const ticketmaster: Project = {
           { label: l("The order", "Đơn hàng"), before: l("No screen seen for a resale ticket", "Chưa thấy màn riêng cho vé bán lại"), after: l("Four steps: paid, seller sends, you accept, the gate", "Bốn bước: đã trả, người bán gửi, bạn nhận, ra cổng") },
         ],
       },
-      source: l("33 cards from the function list, sorted within the project. This is an internal sort, not a result with participants, and it has not been validated with users.", "Bộ 33 thẻ lấy từ function list, do dự án tự xếp. Đây là bản xếp nội bộ, không phải kết quả với người tham gia, và chưa kiểm chứng với người dùng."),
+      source: l("33 cards from the function list, which I sorted myself. This is an internal sort, not a result with participants, and it has not been validated with users.", "Bộ 33 thẻ lấy từ function list, do tôi tự xếp. Đây là bản xếp nội bộ, không phải kết quả với người tham gia, và chưa kiểm chứng với người dùng."),
       child: true,
     },
     {
@@ -193,7 +193,7 @@ export const ticketmaster: Project = {
       label: l("Direction", "Định hướng"),
       title: l("The receipt was shorter. The deadline got lost in it.", "Dạng hoá đơn gọn hơn, nhưng hạn vé lại chìm mất."),
       body: [
-        l("I tried checkout two ways. As a receipt, everything fits in tidy rows, and the one thing that matters most becomes one row among ten. So I chose the other: draw the deadline, and let the rest stay quiet.", "Mình thử checkout theo hai cách. Dạng hoá đơn thì mọi thứ gọn trong từng dòng, nhưng điều quan trọng nhất lại thành một dòng lẫn giữa mười dòng khác. Vì vậy mình chọn cách còn lại: vẽ hẳn hạn vé ra, những phần khác lùi về sau."),
+        l("I tried checkout two ways. As a receipt, everything fits in tidy rows, and the one thing that matters most becomes one row among ten. So I chose the other: draw the deadline, and let the rest stay quiet.", "Tôi thử checkout theo hai cách. Dạng hoá đơn thì mọi thứ gọn trong từng dòng, nhưng điều quan trọng nhất lại thành một dòng lẫn giữa mười dòng khác. Vì vậy tôi chọn cách còn lại: vẽ hẳn hạn vé ra, những phần khác lùi về sau."),
       ],
       figures: [
         {
@@ -212,7 +212,7 @@ export const ticketmaster: Project = {
       title: l("Green, amber and red answer one question only.", "Xanh lá, cam và đỏ chỉ trả lời đúng một câu hỏi."),
       body: [
         l("In the current app, the Place Order button and the “Great choice!” praise share the same green. If green can mean “buy” and “well done”, it can’t also mean “your ticket will arrive in time”.", "Ở app hiện tại, nút Place Order và lời khen “Great choice!” dùng chung một màu xanh lá. Xanh lá đã vừa là “mua đi” vừa là “chọn hay lắm” thì không thể nói thêm “vé sẽ về kịp”."),
-        l("So buttons are blue, and green, amber and red are kept for arrival, finished steps and errors. The rest is small on purpose: 16 colours, 12 text styles and 14 components, only what three screens need.", "Vì vậy nút bấm dùng xanh dương, còn xanh lá, cam và đỏ để dành cho hạn vé, bước đã xong và lỗi. Phần còn lại mình cố ý giữ nhỏ: 16 màu, 12 kiểu chữ và 14 component, vừa đủ cho ba màn hình."),
+        l("So buttons are blue, and green, amber and red are kept for arrival, finished steps and errors. The rest is small on purpose: 16 colours, 12 text styles and 14 components, only what three screens need.", "Vì vậy nút bấm dùng xanh dương, còn xanh lá, cam và đỏ để dành cho hạn vé, bước đã xong và lỗi. Phần còn lại tôi cố ý giữ nhỏ: 16 màu, 12 kiểu chữ và 14 component, vừa đủ cho ba màn hình."),
       ],
       figures: [
         {
@@ -260,7 +260,7 @@ export const ticketmaster: Project = {
       label: l("Looking at the ticket", "Xem vé"),
       title: l("Decision 1: draw the deadline next to the game.", "Quyết định 1: đặt hạn vé ngay cạnh giờ đấu."),
       body: [
-        l("I call it the Gate line: a line to scale from today to the start of the game. Anything after the start is striped.", "Mình gọi đây là Gate line: một đường vẽ đúng tỷ lệ từ hôm nay tới giờ đấu. Phần nào nằm sau giờ đấu thì có sọc."),
+        l("I call it the Gate line: a line to scale from today to the start of the game. Anything after the start is striped.", "Tôi gọi đây là Gate line: một đường vẽ đúng tỷ lệ từ hôm nay tới giờ đấu. Phần nào nằm sau giờ đấu thì có sọc."),
       ],
       figures: [
         {
@@ -312,7 +312,7 @@ export const ticketmaster: Project = {
           decision: {
             problem: l("You can’t pay before answering an insurance offer of 211 words.", "Phải trả lời lời mời bảo hiểm dài 211 từ thì mới trả tiền được."),
             choice: l("A switch that starts off, in 19 words. Turn it on and the total becomes $17.00, in two charges.", "Một công tắc tắt sẵn, chỉ 19 từ. Bật lên thì tổng thành $17.00, ghi rõ là hai lần trừ tiền."),
-            dropped: l("Making people choose yes or no, as all six travel apps I reviewed do.", "Bắt chọn có hoặc không, như cả sáu app du lịch mình đã xem."),
+            dropped: l("Making people choose yes or no, as all six travel apps I reviewed do.", "Bắt chọn có hoặc không, như cả sáu app du lịch tôi đã xem."),
             cost: l("The business will probably sell less insurance. How much less is not measured.", "Nhiều khả năng sẽ bán được ít bảo hiểm hơn. Ít hơn bao nhiêu thì chưa đo được."),
           },
         },
@@ -339,7 +339,7 @@ export const ticketmaster: Project = {
       label: l("Waiting for the ticket", "Chờ vé"),
       title: l("Decision 3: paid doesn’t mean you have the ticket.", "Quyết định 3: trả tiền xong chưa có nghĩa là đã có vé."),
       body: [
-        l("My first wireframe ended with “You’re going to Angels vs Astros!”. Nice to read, and possibly untrue: the ticket was still with the seller.", "Wireframe đầu tiên của mình kết thúc bằng câu “You’re going to Angels vs Astros!”. Đọc thì vui, nhưng chưa chắc đúng, vì lúc đó vé vẫn đang ở chỗ người bán."),
+        l("My first wireframe ended with “You’re going to Angels vs Astros!”. Nice to read, and possibly untrue: the ticket was still with the seller.", "Wireframe đầu tiên của tôi kết thúc bằng câu “You’re going to Angels vs Astros!”. Đọc thì vui, nhưng chưa chắc đúng, vì lúc đó vé vẫn đang ở chỗ người bán."),
       ],
       figures: [
         {
@@ -353,7 +353,7 @@ export const ticketmaster: Project = {
             problem: l("After paying, people may think everything is done.", "Trả tiền xong, người mua dễ nghĩ là đã xong hết."),
             choice: l("“You’ve paid. The ticket isn’t here yet.” Then who does what, and by when.", "“You’ve paid. The ticket isn’t here yet.” Sau đó là ai cần làm gì, hạn tới khi nào."),
             dropped: l("The congratulations screen.", "Màn hình chúc mừng."),
-            cost: l("The small celebration is gone. And the late-seller screen only leads to support, because I couldn’t verify the compensation policy.", "Mất đi khoảnh khắc ăn mừng. Màn trễ hạn cũng mới chỉ dẫn tới hỗ trợ, vì mình chưa kiểm chứng được chính sách bồi hoàn."),
+            cost: l("The small celebration is gone. And the late-seller screen only leads to support, because I couldn’t verify the compensation policy.", "Mất đi khoảnh khắc ăn mừng. Màn trễ hạn cũng mới chỉ dẫn tới hỗ trợ, vì tôi chưa kiểm chứng được chính sách bồi hoàn."),
           },
         },
       ],
@@ -364,7 +364,7 @@ export const ticketmaster: Project = {
       label: l("Results and lessons", "Kết quả và bài học"),
       title: l("The prototype works. Do buyers read the line correctly? Not known yet.", "Bản chạy thử đã xong. Người mua có đọc đúng không thì chưa biết."),
       body: [
-        l("Next, I would show both versions to five people who have bought resale tickets and ask: when is the latest it can arrive, which app opens the gate, can you get a refund? The proposed target is four out of five getting all three right.", "Bước tiếp theo, mình muốn đưa cả hai bản cho năm người từng mua vé bán lại rồi hỏi ba câu: vé về chậm nhất khi nào, mở app nào ở cổng, có được hoàn tiền không. Mục tiêu đề xuất là bốn trên năm người trả lời đúng cả ba."),
+        l("Next, I would show both versions to five people who have bought resale tickets and ask: when is the latest it can arrive, which app opens the gate, can you get a refund? The proposed target is four out of five getting all three right.", "Bước tiếp theo, tôi muốn đưa cả hai bản cho năm người từng mua vé bán lại rồi hỏi ba câu: vé về chậm nhất khi nào, mở app nào ở cổng, có được hoàn tiền không. Mục tiêu đề xuất là bốn trên năm người trả lời đúng cả ba."),
       ],
       groups: [
         { title: l("Delivered", "Đã hoàn thành"), items: [l("Audit of six flows", "Audit sáu flow"), l("Prototype with 23 screen states", "Bản chạy thử với 23 trạng thái màn hình"), l("A design system with 14 components", "Design system với 14 component"), l("33 sorted cards and a proposed structure", "33 thẻ đã xếp nhóm và IA đề xuất")] },
