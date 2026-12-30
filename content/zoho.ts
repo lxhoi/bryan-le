@@ -45,6 +45,32 @@ export const zoho: Project = {
   ],
   sections: [
     {
+      id: "overview",
+      label: l("Overview", "Tổng quan"),
+      title: l("Five flags. Three of them on deals already won.", "Năm lá cờ, ba lá nằm ở deal đã thắng."),
+      body: [
+        l("Zoho’s sample list has 14 deals, six of them still open. Four of those six have no flag: $160,000 with nothing planned on the deal, and the screen doesn’t mention it. Meanwhile the red and orange point mostly at finished deals.", "Danh sách mẫu của Zoho có 14 deal, sáu deal còn mở. Bốn trong sáu deal đó không có cờ: tổng cộng $160.000 mà chưa có việc nào gắn với deal, và màn hình không nhắc gì. Trong khi đó, màu đỏ và cam phần lớn lại chỉ vào những deal đã xong."),
+        l("So the redesign follows one rule: an open deal always shows a flag, even when what it has to say is that nothing is planned.", "Vì vậy bản thiết kế lại đi theo một nguyên tắc: deal đang mở thì luôn có cờ, kể cả khi điều cần nói là chưa có việc nào."),
+        l("I made this redesign to learn. It has no connection to the original Zoho CRM or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án Zoho CRM gốc hay công ty đứng sau."),
+      ],
+      source: l("Counted on Zoho CRM’s deals list on Mobbin. This is Zoho’s sample data, so it shows what the screen can hide, not how often it happens.", "Đếm trên danh sách deal của Zoho CRM ở Mobbin. Đây là dữ liệu mẫu của Zoho, nên nó cho thấy màn hình có thể giấu điều gì, chứ không cho biết chuyện này hay xảy ra tới đâu."),
+    },
+    {
+      id: "scope",
+      label: l("Scope", "Phạm vi"),
+      title: l("One flag, one screen, UX only.", "Một lá cờ, một màn hình, chỉ làm UX."),
+      body: [
+        l("Everything I noticed but didn’t touch is listed too, so it is clear where this work stops.", "Những điều tôi thấy nhưng không đụng tới cũng ghi ra đây, để rõ bài này dừng ở đâu."),
+      ],
+      groups: [
+        { title: l("In scope", "Trong phạm vi"), moved: true, items: [l("When the flag appears and what it says", "Khi nào cờ xuất hiện và cờ nói gì"), l("A tab for open deals with no activity", "Tab riêng cho deal đang mở chưa có việc"), l("Adding a task from the flag", "Thêm việc ngay từ lá cờ")] },
+        { title: l("Kept as it is", "Giữ nguyên"), items: [l("Logo, menu, top bar, colours, icons", "Logo, menu, thanh trên cùng, màu, icon"), l("Table columns, row order, filters", "Cột, thứ tự dòng, bộ lọc"), l("What green, orange and red mean on an open deal", "Ý nghĩa của xanh lá, cam và đỏ ở deal đang mở")] },
+        { title: l("Out of scope", "Ngoài phạm vi"), items: [l("Workqueue, Home, the board and the deal page", "Workqueue, Home, board và trang chi tiết deal"), l("The Create Deal form", "Form Create Deal"), l("Mobile", "Bản di động")] },
+        { title: l("Noticed, left open", "Đã thấy, chưa xử lý"), items: [l("Closing dates that have passed look like any other date", "Hạn chốt đã qua trông vẫn như ngày bình thường"), l("Truhlar’s task is due a day after the deal should close, and its flag is still green", "Việc của Truhlar hẹn sau hạn chốt một ngày, mà cờ vẫn xanh")] },
+      ],
+      child: true,
+    },
+    {
       id: "before-after",
       label: l("Before and after", "Trước và sau"),
       title: l("Same Zoho screen. Now the empty space says something.", "Vẫn màn hình Zoho đó, nhưng giờ chỗ trống biết lên tiếng."),
@@ -76,33 +102,6 @@ export const zoho: Project = {
         ],
       },
       source: l("Zoho CRM screens are from Mobbin, viewed December 29, 2026. The redesign is drawn on the same screen, so everything outside the flags, the new tab and the task box is Zoho’s own.", "Màn hình Zoho CRM lấy từ Mobbin, xem ngày 29/12/2026. Bản mới dựng ngay trên màn hình đó, nên ngoài lá cờ, tab mới và khung thêm việc thì mọi thứ đều là của Zoho."),
-    },
-    {
-      id: "overview",
-      label: l("Overview", "Tổng quan"),
-      title: l("Five flags. Three of them on deals already won.", "Năm lá cờ, ba lá nằm ở deal đã thắng."),
-      body: [
-        l("Zoho’s sample list has 14 deals, six of them still open. Four of those six have no flag: $160,000 with nothing planned on the deal, and the screen doesn’t mention it. Meanwhile the red and orange point mostly at finished deals.", "Danh sách mẫu của Zoho có 14 deal, sáu deal còn mở. Bốn trong sáu deal đó không có cờ: tổng cộng $160.000 mà chưa có việc nào gắn với deal, và màn hình không nhắc gì. Trong khi đó, màu đỏ và cam phần lớn lại chỉ vào những deal đã xong."),
-        l("So the redesign follows one rule: an open deal always shows a flag, even when what it has to say is that nothing is planned.", "Vì vậy bản thiết kế lại đi theo một nguyên tắc: deal đang mở thì luôn có cờ, kể cả khi điều cần nói là chưa có việc nào."),
-        l("I made this redesign to learn. It has no connection to the original Zoho CRM or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án Zoho CRM gốc hay công ty đứng sau."),
-      ],
-      facts: true,
-      source: l("Counted on Zoho CRM’s deals list on Mobbin. This is Zoho’s sample data, so it shows what the screen can hide, not how often it happens.", "Đếm trên danh sách deal của Zoho CRM ở Mobbin. Đây là dữ liệu mẫu của Zoho, nên nó cho thấy màn hình có thể giấu điều gì, chứ không cho biết chuyện này hay xảy ra tới đâu."),
-    },
-    {
-      id: "scope",
-      label: l("Scope", "Phạm vi"),
-      title: l("One flag, one screen, UX only.", "Một lá cờ, một màn hình, chỉ làm UX."),
-      body: [
-        l("Everything I noticed but didn’t touch is listed too, so it is clear where this work stops.", "Những điều tôi thấy nhưng không đụng tới cũng ghi ra đây, để rõ bài này dừng ở đâu."),
-      ],
-      groups: [
-        { title: l("In scope", "Trong phạm vi"), moved: true, items: [l("When the flag appears and what it says", "Khi nào cờ xuất hiện và cờ nói gì"), l("A tab for open deals with no activity", "Tab riêng cho deal đang mở chưa có việc"), l("Adding a task from the flag", "Thêm việc ngay từ lá cờ")] },
-        { title: l("Kept as it is", "Giữ nguyên"), items: [l("Logo, menu, top bar, colours, icons", "Logo, menu, thanh trên cùng, màu, icon"), l("Table columns, row order, filters", "Cột, thứ tự dòng, bộ lọc"), l("What green, orange and red mean on an open deal", "Ý nghĩa của xanh lá, cam và đỏ ở deal đang mở")] },
-        { title: l("Out of scope", "Ngoài phạm vi"), items: [l("Workqueue, Home, the board and the deal page", "Workqueue, Home, board và trang chi tiết deal"), l("The Create Deal form", "Form Create Deal"), l("Mobile", "Bản di động")] },
-        { title: l("Noticed, left open", "Đã thấy, chưa xử lý"), items: [l("Closing dates that have passed look like any other date", "Hạn chốt đã qua trông vẫn như ngày bình thường"), l("Truhlar’s task is due a day after the deal should close, and its flag is still green", "Việc của Truhlar hẹn sau hạn chốt một ngày, mà cờ vẫn xanh")] },
-      ],
-      child: true,
     },
     {
       id: "problem",

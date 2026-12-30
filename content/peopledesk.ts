@@ -51,6 +51,15 @@ export const peopledesk: Project = {
   ],
   sections: [
     {
+      id: "overview",
+      label: l("Overview", "Tổng quan"),
+      title: l("Redesigning a real HR app, in use inside a company.", "Thiết kế lại một app nhân sự có thật, đang được dùng nội bộ."),
+      body: [
+        l("peopleDesk is where a company’s employees log hours and ask for leave, and where managers and HR approve requests and set permissions.", "peopleDesk là web app một công ty đang dùng nội bộ. Nhân viên vào đây để ghi giờ làm và xin nghỉ. Quản lý và HR vào để duyệt đơn, xem báo cáo và phân quyền."),
+        l("The brief: turn it from a place that stores records into a place where daily HR work gets done. This case study covers only the parts that had screens in the old version, so every change can be compared.", "Đề bài là biến app từ nơi lưu hồ sơ thành nơi xử lý việc nhân sự hằng ngày. Trong bài này, tôi chỉ kể những phần đã có màn hình ở bản cũ, để thay đổi nào cũng so sánh được."),
+      ],
+    },
+    {
       id: "before-after",
       label: l("Before and after", "Trước và sau"),
       title: l("Same app, same tasks. Now you know enough before you press.", "Vẫn app đó, vẫn việc đó, nhưng giờ bạn biết đủ rồi mới bấm."),
@@ -117,16 +126,6 @@ export const peopledesk: Project = {
         ],
       },
       source: l("Screens of both versions, cropped by the page. The app name and logo in the original ones have been replaced with peopleDesk. New screens use sample data.", "Ảnh màn hình của cả hai bản, phóng to phần đã thay đổi. Tên và logo trong bản cũ đã được thay bằng peopleDesk. Bản mới dùng dữ liệu mẫu."),
-    },
-    {
-      id: "overview",
-      label: l("Overview", "Tổng quan"),
-      title: l("Redesigning a real HR app, in use inside a company.", "Thiết kế lại một app nhân sự có thật, đang được dùng nội bộ."),
-      body: [
-        l("peopleDesk is where a company’s employees log hours and ask for leave, and where managers and HR approve requests and set permissions.", "peopleDesk là web app một công ty đang dùng nội bộ. Nhân viên vào đây để ghi giờ làm và xin nghỉ. Quản lý và HR vào để duyệt đơn, xem báo cáo và phân quyền."),
-        l("The brief: turn it from a place that stores records into a place where daily HR work gets done. This case study covers only the parts that had screens in the old version, so every change can be compared.", "Đề bài là biến app từ nơi lưu hồ sơ thành nơi xử lý việc nhân sự hằng ngày. Trong bài này, tôi chỉ kể những phần đã có màn hình ở bản cũ, để thay đổi nào cũng so sánh được."),
-      ],
-      facts: true,
     },
     {
       id: "problem",

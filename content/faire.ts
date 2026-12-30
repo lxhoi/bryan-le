@@ -45,6 +45,32 @@ export const faire: Project = {
   ],
   sections: [
     {
+      id: "overview",
+      label: l("Overview", "Tổng quan"),
+      title: l("Nothing is ticked, yet the cart asks for $98.", "Chưa tick gì mà giỏ hàng đã đòi $98."),
+      body: [
+        l("On Faire’s cart, all three brands are unticked. The bar below still says two brands are ready, shows $98 and offers to check out both. So the checkbox, the total and the button each tell you something different about what you are buying.", "Trên giỏ hàng của Faire, cả ba thương hiệu đều chưa được tick. Vậy mà thanh bên dưới vẫn báo hai thương hiệu đã sẵn sàng, ghi $98 và mời thanh toán cả hai. Ô tick, tổng tiền và nút thanh toán đang nói ba điều khác nhau về thứ bạn sắp mua."),
+        l("The redesign follows one rule: what is ticked is what is added up, and what is added up is what you pay for.", "Bản thiết kế lại đi theo một nguyên tắc: thứ được tick là thứ được cộng tiền, và thứ được cộng tiền là thứ bạn thanh toán."),
+        l("I made this redesign to learn. It has no connection to the original Faire or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến sản phẩm Faire gốc hay công ty đứng sau."),
+      ],
+      source: l("Read from Faire’s cart on Mobbin. I worked from screenshots, not from the live product, which may have changed since.", "Đọc từ giỏ hàng của Faire trên Mobbin. Tôi làm việc trên ảnh chụp, không thao tác trên sản phẩm thật, và giao diện hiện nay có thể đã khác."),
+    },
+    {
+      id: "scope",
+      label: l("Scope", "Phạm vi"),
+      title: l("From opening the cart to pressing checkout.", "Từ lúc mở giỏ đến khi bấm thanh toán."),
+      body: [
+        l("Everything after the checkout button belongs to Faire. I looked at it only to see what the cart had failed to say earlier.", "Mọi thứ sau nút thanh toán vẫn là của Faire. Tôi chỉ xem các màn đó để biết giỏ hàng đã quên nói gì từ trước."),
+      ],
+      groups: [
+        { title: l("In scope", "Trong phạm vi"), moved: true, items: [l("Ticking brands, the total and the checkout button", "Tick thương hiệu, tổng tiền và nút thanh toán"), l("Brands below their minimum order", "Thương hiệu chưa đủ mức tối thiểu"), l("Shipping estimate, save for later, undo", "Ước tính phí ship, để dành, hoàn tác")] },
+        { title: l("Kept from Faire", "Giữ lại của Faire"), items: [l("Items grouped by brand", "Hàng gom theo thương hiệu"), l("The bar showing progress to the minimum", "Thanh tiến độ tới mức tối thiểu"), l("Charcoal colour, serif headings, open spacing", "Màu than, tiêu đề chữ có chân, bố cục thoáng")] },
+        { title: l("Out of scope", "Ngoài phạm vi"), items: [l("Address, payment and store verification", "Địa chỉ, thanh toán và xác minh cửa hàng"), l("Product and brand pages", "Trang sản phẩm và trang thương hiệu"), l("Faire’s own mobile app", "App di động của Faire")] },
+        { title: l("Not designed yet", "Chưa thiết kế"), items: [l("Searching the cart and choosing a ship date", "Tìm trong giỏ và chọn ngày giao"), l("Promo codes", "Mã khuyến mãi"), l("Carts with more than ten brands", "Giỏ có hơn mười thương hiệu")] },
+      ],
+      child: true,
+    },
+    {
       id: "before-after",
       label: l("Before and after", "Trước và sau"),
       title: l("A cart whose numbers you can add up yourself.", "Một giỏ hàng mà bạn tự cộng lại được."),
@@ -76,33 +102,6 @@ export const faire: Project = {
         ],
       },
       source: l("Faire screens are from Mobbin, dated January 2025 and viewed December 29, 2026. The new screens are from my prototype.", "Màn hình Faire lấy từ Mobbin, ngày trên màn hình là tháng 1/2025, xem ngày 29/12/2026. Màn hình mới chụp từ bản chạy thử của tôi."),
-    },
-    {
-      id: "overview",
-      label: l("Overview", "Tổng quan"),
-      title: l("Nothing is ticked, yet the cart asks for $98.", "Chưa tick gì mà giỏ hàng đã đòi $98."),
-      body: [
-        l("On Faire’s cart, all three brands are unticked. The bar below still says two brands are ready, shows $98 and offers to check out both. So the checkbox, the total and the button each tell you something different about what you are buying.", "Trên giỏ hàng của Faire, cả ba thương hiệu đều chưa được tick. Vậy mà thanh bên dưới vẫn báo hai thương hiệu đã sẵn sàng, ghi $98 và mời thanh toán cả hai. Ô tick, tổng tiền và nút thanh toán đang nói ba điều khác nhau về thứ bạn sắp mua."),
-        l("The redesign follows one rule: what is ticked is what is added up, and what is added up is what you pay for.", "Bản thiết kế lại đi theo một nguyên tắc: thứ được tick là thứ được cộng tiền, và thứ được cộng tiền là thứ bạn thanh toán."),
-        l("I made this redesign to learn. It has no connection to the original Faire or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến sản phẩm Faire gốc hay công ty đứng sau."),
-      ],
-      facts: true,
-      source: l("Read from Faire’s cart on Mobbin. I worked from screenshots, not from the live product, which may have changed since.", "Đọc từ giỏ hàng của Faire trên Mobbin. Tôi làm việc trên ảnh chụp, không thao tác trên sản phẩm thật, và giao diện hiện nay có thể đã khác."),
-    },
-    {
-      id: "scope",
-      label: l("Scope", "Phạm vi"),
-      title: l("From opening the cart to pressing checkout.", "Từ lúc mở giỏ đến khi bấm thanh toán."),
-      body: [
-        l("Everything after the checkout button belongs to Faire. I looked at it only to see what the cart had failed to say earlier.", "Mọi thứ sau nút thanh toán vẫn là của Faire. Tôi chỉ xem các màn đó để biết giỏ hàng đã quên nói gì từ trước."),
-      ],
-      groups: [
-        { title: l("In scope", "Trong phạm vi"), moved: true, items: [l("Ticking brands, the total and the checkout button", "Tick thương hiệu, tổng tiền và nút thanh toán"), l("Brands below their minimum order", "Thương hiệu chưa đủ mức tối thiểu"), l("Shipping estimate, save for later, undo", "Ước tính phí ship, để dành, hoàn tác")] },
-        { title: l("Kept from Faire", "Giữ lại của Faire"), items: [l("Items grouped by brand", "Hàng gom theo thương hiệu"), l("The bar showing progress to the minimum", "Thanh tiến độ tới mức tối thiểu"), l("Charcoal colour, serif headings, open spacing", "Màu than, tiêu đề chữ có chân, bố cục thoáng")] },
-        { title: l("Out of scope", "Ngoài phạm vi"), items: [l("Address, payment and store verification", "Địa chỉ, thanh toán và xác minh cửa hàng"), l("Product and brand pages", "Trang sản phẩm và trang thương hiệu"), l("Faire’s own mobile app", "App di động của Faire")] },
-        { title: l("Not designed yet", "Chưa thiết kế"), items: [l("Searching the cart and choosing a ship date", "Tìm trong giỏ và chọn ngày giao"), l("Promo codes", "Mã khuyến mãi"), l("Carts with more than ten brands", "Giỏ có hơn mười thương hiệu")] },
-      ],
-      child: true,
     },
     {
       id: "problem",

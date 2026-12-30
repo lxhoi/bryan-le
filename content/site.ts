@@ -69,8 +69,6 @@ export type Section = {
   title: Text;
   body: Text[];
   figures?: Figure[];
-  /** Puts the project's facts (role, status, scope) in this section. */
-  facts?: boolean;
   /** The biggest upgrades as close-ups. */
   highlights?: { before: Text; after: Text; items: Highlight[] };
   /** A before and after table. */

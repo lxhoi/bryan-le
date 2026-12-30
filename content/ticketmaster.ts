@@ -47,6 +47,17 @@ export const ticketmaster: Project = {
   ],
   sections: [
     {
+      id: "overview",
+      label: l("Overview", "Tổng quan"),
+      title: l("The game is on Jul 27. The ticket may arrive on Jul 28.", "Trận đấu ngày 27/7. Vé có thể về ngày 28/7."),
+      body: [
+        l("You buy a $10 resale ticket for Angels vs Astros, 6:38 PM on July 27. The ticket page says it arrives by July 27. At checkout, the same ticket says July 28, the day after the game, with no refunds. Neither screen points it out.", "Bạn mua một tấm vé bán lại giá $10 cho trận Angels gặp Astros, 18:38 ngày 27/7. Trang vé ghi vé về chậm nhất 27/7. Sang checkout, vẫn tấm vé đó lại ghi 28/7, tức là sau trận một ngày, mà đơn thì không hoàn tiền. Cả hai màn hình đều không nhắc gì."),
+        l("So this concept follows one rule: anything that could make the ticket useless is shown before you pay.", "Vì vậy, concept này đi theo một nguyên tắc: điều gì có thể khiến tấm vé thành vô dụng thì phải cho người mua thấy trước khi trả tiền."),
+        l("I made this redesign to learn. It has no connection to the original Ticketmaster or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án Ticketmaster gốc hay công ty đứng sau."),
+      ],
+      source: l("Ticketmaster iOS, screens on Mobbin. Why the two dates differ is unknown; a time zone could be the cause.", "Ticketmaster iOS, xem trên Mobbin. Tôi chưa biết vì sao hai ngày khác nhau, cũng có thể là do múi giờ."),
+    },
+    {
       id: "before-after",
       label: l("Before and after", "Trước và sau"),
       title: l("Before, a date. After, an answer: will it arrive in time?", "Trước: một ngày để tự đoán. Sau: câu trả lời vé có kịp không."),
@@ -78,18 +89,6 @@ export const ticketmaster: Project = {
         ],
       },
       source: l("Screens of the current app are from Mobbin, viewed December 28, 2026. In the last picture, insurance has been turned on to show the change.", "Màn hình app hiện tại lấy từ Mobbin, xem ngày 28/12/2026. Ở ảnh cuối, bảo hiểm đã được bật để bạn thấy thay đổi."),
-    },
-    {
-      id: "overview",
-      label: l("Overview", "Tổng quan"),
-      title: l("The game is on Jul 27. The ticket may arrive on Jul 28.", "Trận đấu ngày 27/7. Vé có thể về ngày 28/7."),
-      body: [
-        l("You buy a $10 resale ticket for Angels vs Astros, 6:38 PM on July 27. The ticket page says it arrives by July 27. At checkout, the same ticket says July 28, the day after the game, with no refunds. Neither screen points it out.", "Bạn mua một tấm vé bán lại giá $10 cho trận Angels gặp Astros, 18:38 ngày 27/7. Trang vé ghi vé về chậm nhất 27/7. Sang checkout, vẫn tấm vé đó lại ghi 28/7, tức là sau trận một ngày, mà đơn thì không hoàn tiền. Cả hai màn hình đều không nhắc gì."),
-        l("So this concept follows one rule: anything that could make the ticket useless is shown before you pay.", "Vì vậy, concept này đi theo một nguyên tắc: điều gì có thể khiến tấm vé thành vô dụng thì phải cho người mua thấy trước khi trả tiền."),
-        l("I made this redesign to learn. It has no connection to the original Ticketmaster or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án Ticketmaster gốc hay công ty đứng sau."),
-      ],
-      facts: true,
-      source: l("Ticketmaster iOS, screens on Mobbin. Why the two dates differ is unknown; a time zone could be the cause.", "Ticketmaster iOS, xem trên Mobbin. Tôi chưa biết vì sao hai ngày khác nhau, cũng có thể là do múi giờ."),
     },
     {
       id: "problem",

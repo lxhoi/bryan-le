@@ -47,6 +47,16 @@ export const myfitnesspal: Project = {
   ],
   sections: [
     {
+      id: "overview",
+      label: l("Overview", "Tổng quan"),
+      title: l("One swipe logs ten items. Which ten?", "Vuốt một cái là ghi mười món. Nhưng là mười món nào?"),
+      body: [
+        l("You are having the same breakfast as yesterday. MyFitnessPal offers: “Swipe right to log yesterday’s meal again”, and below it, “Sausage and 9 more”. Handy. But apart from the sausage, do you remember the other nine?", "Sáng nay bạn ăn y như hôm qua. MyFitnessPal gợi ý ngay: “Swipe right to log yesterday’s meal again”, bên dưới là “Sausage and 9 more”. Rất tiện. Nhưng ngoài món xúc xích, bạn có nhớ chín món còn lại là gì không?"),
+        l("So this concept follows one rule: food you logged stays in view, item by item, ready to be used again.", "Vì vậy, tôi thiết kế lại nhật ký theo một nguyên tắc: món đã ghi thì luôn nhìn thấy được, từng món một, và cần là lấy ra dùng lại."),
+        l("I made this redesign to learn. It has no connection to the original MyFitnessPal or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án MyFitnessPal gốc hay công ty đứng sau."),
+      ],
+    },
+    {
       id: "before-after",
       label: l("Before and after", "Trước và sau"),
       title: l("Before, “and 9 more”. After, every item in view.", "Trước: “and 9 more”. Sau: món nào cũng thấy."),
@@ -78,17 +88,6 @@ export const myfitnesspal: Project = {
         ],
       },
       source: l("Screens of the current app are from Mobbin, MyFitnessPal iOS. The redesign uses sample data.", "Màn hình app hiện tại lấy từ Mobbin, MyFitnessPal iOS. Bản thiết kế lại dùng dữ liệu mẫu."),
-    },
-    {
-      id: "overview",
-      label: l("Overview", "Tổng quan"),
-      title: l("One swipe logs ten items. Which ten?", "Vuốt một cái là ghi mười món. Nhưng là mười món nào?"),
-      body: [
-        l("You are having the same breakfast as yesterday. MyFitnessPal offers: “Swipe right to log yesterday’s meal again”, and below it, “Sausage and 9 more”. Handy. But apart from the sausage, do you remember the other nine?", "Sáng nay bạn ăn y như hôm qua. MyFitnessPal gợi ý ngay: “Swipe right to log yesterday’s meal again”, bên dưới là “Sausage and 9 more”. Rất tiện. Nhưng ngoài món xúc xích, bạn có nhớ chín món còn lại là gì không?"),
-        l("So this concept follows one rule: food you logged stays in view, item by item, ready to be used again.", "Vì vậy, tôi thiết kế lại nhật ký theo một nguyên tắc: món đã ghi thì luôn nhìn thấy được, từng món một, và cần là lấy ra dùng lại."),
-        l("I made this redesign to learn. It has no connection to the original MyFitnessPal or the company behind it.", "Đây là dự án redesign tôi làm để học tập, không liên quan gì đến dự án MyFitnessPal gốc hay công ty đứng sau."),
-      ],
-      facts: true,
     },
     {
       id: "problem",

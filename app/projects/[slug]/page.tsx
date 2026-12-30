@@ -166,12 +166,12 @@ export default async function CaseStudy({ params }: Props) {
         {p.video ? <Clip video={p.video.src} image={p.image} ratio={4 / 3} alt={p.video.alt} /> : <Art name={p.art} image={p.image} ratio={4 / 3} />}
         <h1 className="title"><T text={p.title} /></h1>
         <p className="study-summary"><T text={p.summary} /></p>
+        {p.meta.length > 0 && <Facts list={p.meta} />}
         {p.sections.map((s) => (
           <section key={s.id} id={s.id} data-child={s.child || undefined}>
             <p className="study-label"><T text={s.label} /></p>
             <h2 className="title"><T text={s.title} /></h2>
             {s.body.map((b) => <p key={en(b)}><T text={b} /></p>)}
-            {s.facts && <Facts list={p.meta} />}
             {s.highlights && <Highlights {...s.highlights} />}
             {s.upgrades && <Upgrades {...s.upgrades} />}
             <Figures list={s.figures?.filter((f) => f.early)} />
