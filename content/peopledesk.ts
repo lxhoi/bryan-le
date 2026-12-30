@@ -64,7 +64,7 @@ export const peopledesk: Project = {
       label: l("Before and after", "Trước và sau"),
       title: l("Same app, same tasks. Now you know enough before you press.", "Vẫn app đó, vẫn việc đó, nhưng giờ bạn biết đủ rồi mới bấm."),
       body: [
-        l("The old version had buttons, but not the information to use them with confidence. These four changes show the difference best.", "Bản cũ có nút để bấm, nhưng thiếu thông tin để bấm cho yên tâm. Bốn thay đổi dưới đây cho thấy rõ nhất tôi đã sửa điều đó như thế nào."),
+        l("These four close-ups show the main shift: every button now sits beside the context you need.", "Bốn cặp ảnh dưới đây cho thấy thay đổi chính: nút nào cũng đi kèm đủ thông tin trước khi bấm."),
       ],
       highlights: {
         before,
@@ -160,16 +160,16 @@ export const peopledesk: Project = {
       label: l("Audit", "Audit"),
       title: l("144 issues, one cause that kept coming back.", "144 lỗi, nhưng nhiều lỗi có chung một nguyên nhân."),
       body: [
-        l("I audited 91 screens and logged 144 issues. 119 were major, so severity could not tell me where to start. I grouped them into 18 pain points and looked for the cause instead. Four of them come down to the same thing: the app shows a number or a button, without what you need to understand it.", "Tôi audit 91 màn hình và ghi lại 144 lỗi. Có tới 119 lỗi nghiêm trọng, nên nếu chỉ xếp theo mức độ thì lỗi nào cũng phải sửa trước. Vì vậy tôi gom chúng thành 18 pain point rồi tìm nguyên nhân. Bốn pain point dưới đây quy về cùng một chuyện: app đưa ra con số hoặc nút bấm, nhưng không cho biết đủ để hiểu nó."),
+        l("I audited 91 screens and logged 144 issues. With 119 rated major, severity alone could not set priority, so I grouped them into 18 pain points by cause. The core pattern was simple: the app shows a number or a button without the context to understand it.", "Tôi audit 91 màn hình và ghi lại 144 lỗi. Có tới 119 lỗi nghiêm trọng nên không thể xếp ưu tiên chỉ theo mức độ; vì vậy tôi gom thành 18 pain point theo nguyên nhân. Điểm lặp lại nhiều nhất là app đưa con số hoặc nút bấm nhưng thiếu ngữ cảnh đi kèm."),
       ],
       compare: {
-        before: l("In the old version", "Ở bản cũ"),
-        after: l("So people can’t tell", "Nên người dùng không biết"),
+        before: l("Pattern found", "Nhóm lỗi chính"),
+        after: l("Missing context", "Thông tin còn thiếu"),
         rows: [
-          { label: l("Time tracking", "Ghi giờ"), before: l("Tasks that never started have a pause button", "Task chưa bắt đầu đã có nút tạm dừng"), after: l("Which timer is running, and what is saved", "Timer nào đang chạy, giờ nào đã lưu") },
-          { label: l("Leave", "Nghỉ phép"), before: l("Every type of leave says “10 days”", "Loại nghỉ nào cũng ghi “10 days”"), after: l("How many days are left", "Mình còn bao nhiêu ngày") },
-          { label: "Dashboard", before: l("One page for everyone, no requests waiting for approval", "Một trang chung cho mọi người, không có đơn chờ duyệt"), after: l("What needs doing today", "Hôm nay cần làm gì") },
-          { label: l("Permissions", "Phân quyền"), before: l("Switches that don’t say whose data they open", "Công tắc không nói mở dữ liệu của ai"), after: l("Who a change affects", "Thay đổi này ảnh hưởng tới ai") },
+          { label: l("Time tracking", "Ghi giờ"), before: l("Pause icons on unstarted tasks", "Nút tạm dừng trên task chưa chạy"), after: l("Active timer and saved state", "Trạng thái đang chạy hay đã lưu") },
+          { label: l("Leave", "Nghỉ phép"), before: l("Unlabelled “10 days” balances", "Mọi loại nghỉ đều ghi “10 days”"), after: l("Given, used, pending or left", "Được cấp, đã dùng, chờ hay còn lại") },
+          { label: "Dashboard", before: l("Generic home for all roles", "Một trang chung cho mọi vai trò"), after: l("Pending approvals and daily tasks", "Đơn chờ duyệt và việc cần làm") },
+          { label: l("Permissions", "Phân quyền"), before: l("Context-free role switches", "Công tắc quyền không ghi phạm vi"), after: l("Whose data each switch opens", "Thay đổi ảnh hưởng tới ai") },
         ],
       },
       source: l("UX/UI audit of 91 screens: UX-33, UX-59, UX-67, UX-88 to UX-90. Effects on users are hypotheses, not observed.", "Audit UX/UI 91 màn hình: UX-33, UX-59, UX-67, UX-88 đến UX-90. Ảnh hưởng tới người dùng mới là giả thuyết, chưa quan sát thực tế."),
@@ -230,8 +230,17 @@ export const peopledesk: Project = {
       label: l("Discovery", "Khám phá"),
       title: l("Things you do every day shouldn’t be buried in My Info.", "Việc ngày nào cũng làm thì không nên nằm sâu trong My Info."),
       body: [
-        l("I sorted 82 features into seven groups. Time tracking moved next to projects, because hours belong to a project. Leave moved next to the calendar, because before asking you want to know who else is away.", "Tôi làm card sorting với 82 chức năng và chia lại thành bảy nhóm. Ghi giờ chuyển về cạnh dự án, vì giờ làm luôn gắn với một dự án. Nghỉ phép chuyển về cạnh lịch, vì trước khi xin nghỉ, ai cũng muốn biết hôm đó còn ai vắng."),
+        l("I sorted 82 features into seven groups so daily actions sit beside the context people check before acting.", "Tôi làm card sorting nội bộ với 82 chức năng và chia thành bảy nhóm, để việc hằng ngày nằm ngay cạnh thông tin người dùng cần xem trước khi thao tác."),
       ],
+      compare: {
+        before: l("What I noticed", "Điều tôi rút ra"),
+        after: l("What changed in the IA", "Tôi đổi gì trong IA"),
+        rows: [
+          { label: l("Time tracking", "Ghi giờ"), before: l("Buried under My Info / Performance, away from project context", "Nằm sâu trong My Info / Performance, tách khỏi dự án"), after: l("Moved into Projects & time because hours always belong to a project", "Chuyển vào Projects & time vì giờ làm luôn gắn với một dự án") },
+          { label: l("Leave", "Nghỉ phép"), before: l("Separated from the team calendar, forcing guesses on overlap", "Tách khỏi lịch team, khó biết ai nghỉ cùng lúc"), after: l("Moved into Calendar & leave so availability sits beside requests", "Chuyển vào Calendar & leave để xem lịch ngay khi xin nghỉ") },
+          { label: "Overview", before: l("No home for pending approvals or daily actions", "Chưa có chỗ gom việc cần duyệt hay việc hằng ngày"), after: l("Surfaced pending items at the top of Overview by role", "Đưa việc chờ xử lý lên đầu Overview theo từng vai trò") },
+        ],
+      },
       groups: [
         { title: "Overview", items: [l("What needs attention today", "Những việc cần xử lý hôm nay")] },
         { title: "Projects & time", moved: true, items: [l("Projects, tasks", "Dự án, task"), l("Time tracking, moved from My Info", "Ghi giờ (trước đây ở My Info)")] },
@@ -241,7 +250,7 @@ export const peopledesk: Project = {
         { title: "Hiring", items: [l("Jobs, candidates, tests", "Tin tuyển dụng, ứng viên, bài test")] },
         { title: "Administration", items: [l("Users, roles, permissions", "Người dùng, vai trò, phân quyền")] },
       ],
-      source: l("Card sorting and sitemap. Not tested with users yet.", "Card sorting và sitemap. Chưa test với người dùng."),
+      source: l("Internal card sorting and sitemap (82 features). Not tested with users yet.", "Card sorting và sitemap nội bộ (82 chức năng). Chưa kiểm chứng với người dùng."),
     },
     {
       id: "research",
@@ -382,7 +391,7 @@ export const peopledesk: Project = {
           caption: l("A timer left on overnight: check the times, then save. Sample data.", "Quên tắt timer qua đêm: xem lại giờ rồi mới lưu. Dữ liệu mẫu."),
           decision: {
             problem: l("The app knows when you pressed Stop, not when you stopped working.", "App biết bạn bấm Stop lúc nào, nhưng không biết bạn nghỉ tay lúc nào."),
-            choice: l("Save at once on a normal day. Ask for the real times if the timer ran since yesterday or the day passes eight hours.", "Ngày bình thường thì lưu luôn. Nếu timer chạy từ hôm qua, hoặc tổng giờ trong ngày vượt tám tiếng, app hỏi lại giờ thực tế."),
+            choice: l("Save at once on a normal day. Ask for the real times if the timer started yesterday (catches forgotten overnight timers) or if daily hours pass 8 hours (a standard workday), without interrupting routine saves.", "Ngày bình thường thì lưu luôn để không làm phiền. Chỉ hỏi lại giờ thực tế khi timer chạy từ hôm qua (bắt đúng lỗi quên tắt qua đêm) hoặc tổng giờ vượt tám tiếng (mốc ngày làm việc tiêu chuẩn)."),
             dropped: l("My draft saved by itself, and put yesterday’s hours under today.", "Bản nháp tự lưu hết, và tính cả giờ của hôm qua vào hôm nay."),
             cost: l("One more question when you switch tasks.", "Thêm một câu hỏi mỗi khi chuyển task."),
           },
@@ -392,7 +401,7 @@ export const peopledesk: Project = {
           title: l("See the whole week on one screen", "Xem cả tuần trên một màn hình"),
           pair: [
             { ...shot["week-before"], label: before, tone: "old", say: l("“Weekly” is on, but the filter covers all of January and the rows say September.", "Đang xem “Weekly” mà bộ lọc chọn cả tháng 1, dữ liệu lại của tháng 9.") },
-            { ...shot["week-after"], label: after, tone: "new", say: l("Seven days, seven columns, with daily and weekly totals.", "Mỗi ngày một cột, có sẵn tổng theo ngày và theo tuần.") },
+            { ...shot["week-after"], label: after, tone: "new", say: l("Seven days, seven columns, with daily and weekly totals — so one scan checks the week without guessing which dates apply.", "Mỗi ngày một cột, có sẵn tổng ngày và tổng tuần — nhìn một lượt là kiểm được cả tuần, không phải tự đối chiếu bộ lọc.") },
           ],
         },
         {
@@ -400,7 +409,7 @@ export const peopledesk: Project = {
           title: l("Know how the hours were counted", "Hiểu số giờ được tính ra sao"),
           pair: [
             { ...shot["report-before"], label: before, tone: "old", say: l("The hours table is called “Time off history”, and 08:30 to 13:00 counts as 4 hours with no reason.", "Bảng giờ làm lại tên là “Time off history”. Làm từ 08:30 đến 13:00 chỉ tính 4 giờ, không giải thích.") },
-            { ...shot["report-after"], label: after, tone: "new", say: l("The report names its period and its units: 1d is 8 hours, 1w is 5 days.", "Báo cáo ghi rõ khoảng thời gian và cách quy đổi: 1d là 8 giờ, 1w là 5 ngày.") },
+            { ...shot["report-after"], label: after, tone: "new", say: l("The report names its period and units (1d = 8h, 1w = 5d), so employees and HR read the same rule behind every total.", "Báo cáo ghi rõ kỳ và cách quy đổi (1d = 8 giờ, 1w = 5 ngày), giúp nhân viên và HR đọc cùng một công thức khi kiểm tra số tổng.") },
           ],
         },
       ],
